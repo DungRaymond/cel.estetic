@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2080 780" width="2080" height="780">
+  <rect width="2080" height="780" fill="#111111"/>
+
+  <text
+    x="1085"
+    y="360"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    font-family="'Gill Sans', 'Gill Sans MT', 'Calibri', 'Trebuchet MS', sans-serif"
+    font-size="200"
+    font-weight="300"
+    letter-spacing="90"
+    fill="white"
+  >cel·estetic</text>
+
+  <text
+    x="1085"
+    y="560"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    font-family="'Gill Sans', 'Gill Sans MT', 'Calibri', 'Trebuchet MS', sans-serif"
+    font-size="44"
+    font-weight="300"
+    letter-spacing="52"
+    fill="white"
+  >BEAUTY &amp; SKINCARE</text>
+</svg>
