@@ -15,7 +15,7 @@ const CONTACT_BUTTON_COLOR = "#c2996b";
 
 // Hero carousel images + links (Uploadcare)
 const heroBanners = [
-  { url: "https://4e570zq8og.ucarecd.net/cda23bc6-7503-47f9-b951-c5cbe18f22d0/-/preview/", href: "/san-pham/egf-regen-10-ong-x-5ml" },
+  { url: "https://4e570zq8og.ucarecd.net/ecc5f0ed-61d3-4323-b387-ed907c17f55f/-/preview/", href: "/san-pham/egf-regen-10-ong-x-5ml" },
   { url: "https://4e570zq8og.ucarecd.net/10fe7864-885c-4ead-85e9-08e8127cf74e/-/preview/800x1000/", href: "/san-pham/active-peel-50ml" },
   { url: "https://4e570zq8og.ucarecd.net/ddf78850-f5f2-48ff-abcc-4dfeacb5fdc6/-/preview/1000x666/", href: "/san-pham/sensitive-perfect-30ml" },
 ];
