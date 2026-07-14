@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import productsData from "@/app/data/danh-sach.json";
-
-const SITE_URL = "https://www.celestetic.vn";
+import { SITE_URL } from "@/app/data/site";
 
 type ProductData = {
   slug: string;
@@ -19,6 +18,8 @@ type Props = {
 };
 
 const products = productsData as ProductData[];
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));

@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import Header from "@/app/components/Header";
 import HamburgerDrawer from "@/app/components/HamburgerDrawer";
+import SiteFooter from "@/app/components/SiteFooter";
+import { COMPANY } from "@/app/data/site";
 
 const BRAND_COLOR = "#72383D";
 
@@ -11,19 +13,19 @@ const contactItems = [
   {
     icon: MapPin,
     label: "Địa chỉ",
-    value: "Lô TT16-11, KĐT Văn Phú, P. Phú La, Q. Hà Đông, TP Hà Nội",
+    value: COMPANY.address,
   },
   {
     icon: Phone,
     label: "SĐT",
-    value: "0932471988",
-    href: "tel:0932471988",
+    value: COMPANY.phone,
+    href: `tel:${COMPANY.phone}`,
   },
   {
     icon: Mail,
     label: "Email",
-    value: "info@gaiacosmetics.vn",
-    href: "mailto:info@gaiacosmetics.vn",
+    value: COMPANY.email,
+    href: `mailto:${COMPANY.email}`,
   },
 ];
 
@@ -34,6 +36,7 @@ export default function ContactPage() {
     <div style={{ backgroundColor: "#fbfaf8", color: "#1a1a1a", fontFamily: "var(--font-nunito), sans-serif", minHeight: "100vh" }}>
       <HamburgerDrawer open={menuOpen} onClose={() => setMenuOpen(false)} activeLabel="LIÊN HỆ" />
       <Header
+        menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen(true)}
         lineColor={BRAND_COLOR}
         textColor={BRAND_COLOR}
@@ -46,7 +49,7 @@ export default function ContactPage() {
             <p style={{ color: BRAND_COLOR, fontSize: 12, fontWeight: 900, letterSpacing: "0.12em", marginBottom: 14, textTransform: "uppercase" }}>
               GAIA Cosmeceuticals
             </p>
-            <h1 style={{ fontSize: "clamp(34px, 7vw, 62px)", fontWeight: 900, lineHeight: 1.04, margin: "0 0 16px" }}>
+            <h1 style={{ fontSize: 40, fontWeight: 900, lineHeight: 1.04, margin: "0 0 16px" }}>
               Liên hệ
             </h1>
             <p style={{ color: "#555", fontSize: 17, lineHeight: 1.8, margin: 0, maxWidth: 720 }}>
@@ -59,7 +62,7 @@ export default function ContactPage() {
           <div style={{ display: "grid", gap: 18, margin: "0 auto", maxWidth: 980 }}>
             <div style={{ backgroundColor: "#fff", border: "1px solid #eee", borderRadius: 8, padding: 24 }}>
               <ShieldCheck color={BRAND_COLOR} size={28} strokeWidth={2.2} />
-              <h2 style={{ fontSize: 24, fontWeight: 900, margin: "14px 0 6px" }}>CÔNG TY TNHH TM & DV GAIA VIỆT NAM</h2>
+              <h2 style={{ fontSize: 24, fontWeight: 900, margin: "14px 0 6px" }}>{COMPANY.legalName}</h2>
               <p style={{ color: "#555", fontSize: 15, lineHeight: 1.7, margin: 0 }}>
                 Đơn vị phân phối Celestetic chính hãng tại Việt Nam.
               </p>
@@ -100,6 +103,7 @@ export default function ContactPage() {
           </div>
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }

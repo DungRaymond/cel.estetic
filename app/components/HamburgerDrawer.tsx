@@ -1,6 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { Mail, Phone, Search, X } from "lucide-react";
+import { COMPANY, MAIN_NAV } from "@/app/data/site";
 
 const BRAND_COLOR = "#72383D";
 
@@ -18,15 +21,7 @@ type HamburgerDrawerProps = {
   drawerZIndex?: number;
 };
 
-const defaultItems: MenuItem[] = [
-  { label: "TRANG CHỦ", href: "/" },
-  { label: "GIỚI THIỆU", href: "/gioi-thieu" },
-  { label: "SẢN PHẨM", href: "/san-pham" },
-  { label: "LIỆU TRÌNH", href: "/lieu-trinh" },
-  { label: "KIẾN THỨC CHĂM DA", href: "/blog" },
-  { label: "ĐẠI LÝ", href: "/gaia-cosmetics-vietnam" },
-  { label: "LIÊN HỆ", href: "/lien-he" },
-];
+const defaultItems: MenuItem[] = [...MAIN_NAV];
 
 export default function HamburgerDrawer({
   open,
@@ -36,23 +31,69 @@ export default function HamburgerDrawer({
   overlayZIndex = 100,
   drawerZIndex = 101,
 }: HamburgerDrawerProps) {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const previousActiveElement = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+      if (event.key !== "Tab") return;
+
+      const focusableElements = drawerRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (!focusableElements?.length) return;
+
+      const first = focusableElements[0];
+      const last = focusableElements[focusableElements.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousActiveElement?.focus();
+    };
+  }, [onClose, open]);
+
+  if (!open) return null;
+
   return (
     <>
-      {open && (
-        <div
-          onClick={onClose}
-          style={{
-            position: "fixed",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            backgroundColor: "rgba(0,0,0,0.6)",
-            zIndex: overlayZIndex,
-          }}
-        />
-      )}
+      <div
+        ref={drawerRef}
+        aria-hidden="true"
+        onClick={onClose}
+        style={{
+          position: "fixed",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          backgroundColor: "rgba(0,0,0,0.6)",
+          zIndex: overlayZIndex,
+        }}
+      />
 
       <div
+        id="site-navigation-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Điều hướng chính"
         style={{
           position: "fixed",
           top: 0,
@@ -62,8 +103,7 @@ export default function HamburgerDrawer({
           height: "100%",
           backgroundColor: "#fff",
           zIndex: drawerZIndex,
-          transition: "transform 0.4s ease-in-out",
-          transform: open ? "translateX(0)" : "translateX(-100%)",
+          transform: "translateX(0)",
           padding: "24px 20px",
           display: "flex",
           flexDirection: "column",
@@ -72,17 +112,22 @@ export default function HamburgerDrawer({
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ display: "flex", gap: 16 }}>
-            <span style={{ fontSize: 18, color: BRAND_COLOR }}>f</span>
-            <span style={{ fontSize: 18, color: BRAND_COLOR }}>▶</span>
+          <div style={{ display: "flex", gap: 14 }}>
+            <a aria-label="Gọi GAIA Cosmeceuticals" href={`tel:${COMPANY.phone}`} style={{ color: BRAND_COLOR }}>
+              <Phone size={19} />
+            </a>
+            <a aria-label="Gửi email cho GAIA Cosmeceuticals" href={`mailto:${COMPANY.email}`} style={{ color: BRAND_COLOR }}>
+              <Mail size={19} />
+            </a>
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
-            aria-label="Close menu"
+            aria-label="Đóng menu"
             onClick={onClose}
             style={{ background: "none", border: "none", fontSize: 24, padding: 0, cursor: "pointer", color: "#555" }}
           >
-            ✕
+            <X size={24} />
           </button>
         </div>
 
@@ -91,7 +136,7 @@ export default function HamburgerDrawer({
             const active = item.label === activeLabel;
 
             return (
-              <Link key={item.label} href={item.href} onClick={onClose} style={{ textDecoration: "none", color: "inherit" }}>
+              <Link key={`${item.href}-${item.label}`} href={item.href} onClick={onClose} style={{ textDecoration: "none", color: "inherit" }}>
                 <div
                   style={{
                     fontSize: 15,
@@ -115,10 +160,12 @@ export default function HamburgerDrawer({
         </nav>
 
         <div style={{ marginTop: "auto" }}>
-          <div style={{ position: "relative" }}>
+          <form action="/san-pham" method="get" style={{ position: "relative" }} onSubmit={onClose}>
             <input
+              name="q"
               type="text"
               placeholder="TÌM KIẾM SẢN PHẨM..."
+              aria-label="Tìm kiếm sản phẩm"
               style={{
                 width: "100%",
                 padding: "12px 40px 12px 0",
@@ -131,8 +178,14 @@ export default function HamburgerDrawer({
                 fontFamily: "var(--font-nunito), sans-serif",
               }}
             />
-            <span style={{ position: "absolute", right: 0, top: 12 }}>🔍</span>
-          </div>
+            <button
+              type="submit"
+              aria-label="Tìm kiếm"
+              style={{ background: "none", border: 0, color: BRAND_COLOR, cursor: "pointer", padding: 6, position: "absolute", right: 0, top: 6 }}
+            >
+              <Search size={19} />
+            </button>
+          </form>
         </div>
       </div>
     </>

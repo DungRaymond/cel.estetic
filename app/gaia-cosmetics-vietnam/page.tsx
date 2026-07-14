@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, BadgeCheck, Building2, Handshake } from "lucide-react";
 import Header from "@/app/components/Header";
 import HamburgerDrawer from "@/app/components/HamburgerDrawer";
+import SiteFooter from "@/app/components/SiteFooter";
 
 const BRAND_COLOR = "#72383D";
 
@@ -21,6 +22,7 @@ export default function GaiaCosmeticsVietnamPage() {
     <div style={{ backgroundColor: "#fbfaf8", color: "#1a1a1a", fontFamily: "var(--font-nunito), sans-serif", minHeight: "100vh" }}>
       <HamburgerDrawer open={menuOpen} onClose={() => setMenuOpen(false)} activeLabel="ĐẠI LÝ" />
       <Header
+        menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen(true)}
         lineColor={BRAND_COLOR}
         textColor={BRAND_COLOR}
@@ -31,11 +33,11 @@ export default function GaiaCosmeticsVietnamPage() {
         <section style={{ backgroundColor: "#fff", borderBottom: "1px solid #eee", padding: "58px 20px 44px" }}>
           <div style={{ margin: "0 auto", maxWidth: 1080 }}>
             <Building2 color={BRAND_COLOR} size={30} strokeWidth={2.2} />
-            <h1 style={{ fontSize: "clamp(34px, 7vw, 62px)", fontWeight: 900, lineHeight: 1.04, margin: "16px 0 16px", maxWidth: 820 }}>
-              GAIA Cosmetics Vietnam
+            <h1 style={{ fontSize: 40, fontWeight: 900, lineHeight: 1.04, margin: "16px 0 16px", maxWidth: 820 }}>
+              GAIA Cosmeceuticals Vietnam
             </h1>
             <p style={{ color: "#555", fontSize: 17, lineHeight: 1.8, margin: 0, maxWidth: 760 }}>
-              GAIA Cosmetics Vietnam là đơn vị đồng hành cùng Celestetic tại Việt Nam, kết nối sản phẩm dược mỹ phẩm chuẩn Bỉ với hệ thống phòng khám, spa và đối tác phân phối chuyên nghiệp.
+              GAIA Cosmeceuticals Vietnam là đơn vị đồng hành cùng Celestetic tại Việt Nam, kết nối sản phẩm dược mỹ phẩm chuẩn Bỉ với hệ thống phòng khám, spa và đối tác phân phối chuyên nghiệp.
             </p>
           </div>
         </section>
@@ -78,6 +80,7 @@ export default function GaiaCosmeticsVietnamPage() {
           </div>
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }

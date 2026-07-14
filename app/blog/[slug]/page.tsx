@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CoverImage from "@/app/components/CoverImage";
+import SiteFooter from "@/app/components/SiteFooter";
 import { blogPosts, getBlogPost } from "@/app/data/blog-posts";
+import { SITE_URL } from "@/app/data/site";
 
 const BRAND_COLOR = "#72383D";
-const SITE_URL = "https://www.celestetic.vn";
-
 type Props = {
   params: Promise<{ slug: string }>;
 };
@@ -92,16 +93,8 @@ export default async function BlogPostPage({ params }: Props) {
         </Link>
       </header>
 
-      <section
-        style={{
-          background: post.gradient,
-          backgroundImage: `url(${post.image})`,
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-          minHeight: 260,
-          position: "relative",
-        }}
-      >
+      <section style={{ background: post.gradient, minHeight: 360, position: "relative" }}>
+        <CoverImage src={post.image} alt={post.title} sizes="100vw" eager containerStyle={{ inset: 0, position: "absolute" }} />
         <div
           style={{
             background: "linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.58) 100%)",
@@ -171,6 +164,7 @@ export default async function BlogPostPage({ params }: Props) {
           </p>
         </div>
       </article>
+      <SiteFooter />
     </main>
   );
 }

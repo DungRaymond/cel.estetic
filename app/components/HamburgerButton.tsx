@@ -5,6 +5,8 @@ type HamburgerButtonProps = {
   lineColor?: string;
   lineHeight?: number;
   ariaLabel?: string;
+  ariaControls?: string;
+  expanded?: boolean;
 };
 
 export default function HamburgerButton({
@@ -12,11 +14,15 @@ export default function HamburgerButton({
   lineColor = "#000",
   lineHeight = 2,
   ariaLabel = "Open menu",
+  ariaControls = "site-navigation-drawer",
+  expanded = false,
 }: HamburgerButtonProps) {
   return (
     <button
       type="button"
       aria-label={ariaLabel}
+      aria-controls={ariaControls}
+      aria-expanded={expanded}
       onClick={onClick}
       style={{
         width: 40,

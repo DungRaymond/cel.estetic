@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const SITE_URL = "https://www.celestetic.vn";
+import { SITE_URL } from "@/app/data/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -15,6 +14,7 @@ export default function robots(): MetadataRoute.Robots {
           "/blog",
           "/gaia-cosmetics-vietnam",
           "/lien-he",
+          "/ho-tro/",
         ],
       },
     ],

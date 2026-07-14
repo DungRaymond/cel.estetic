@@ -1,17 +1,18 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
+import { useCallback, useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import CoverImage from "@/app/components/CoverImage";
 import Header from "@/app/components/Header";
 import HamburgerDrawer from "@/app/components/HamburgerDrawer";
+import SiteFooter from "@/app/components/SiteFooter";
 import { blogPosts } from "@/app/data/blog-posts";
 import productsData from "@/app/data/danh-sach.json";
+import type { ProductData } from "@/app/data/products";
 
 // ─── CONSTANTS ──────────────────────────────────────────────────────────────
 const BRAND_COLOR = "#72383D";
 const BRAND_ORANGE = "#EFE9E1";
-const CONTACT_BUTTON_COLOR = "#c2996b";
 
 // Hero carousel images + links (Uploadcare)
 const heroBanners = [
@@ -69,65 +70,7 @@ const routines = [
   },
 ];
 
-type ProductData = {
-  slug: string;
-  "img-link": string;
-  "product-name": string;
-  subtitle?: string;
-  volume?: string;
-  description?: string;
-  usage: string[];
-};
-
 const products = (productsData as ProductData[]).slice(0, 8);
-
-const footerCompanyDetails = [
-  "Địa chỉ: Lô TT16-11, KĐT Văn Phú, P. Phú La, Q. Hà Đông, TP Hà Nội",
-  "SĐT: 0932471988",
-  "Email: info@gaiacosmetics.vn",
-  "Mã số thuế / Ngày cấp: Đang cập nhật",
-  "Nơi cấp: Đang cập nhật",
-];
-
-const footerColumns = [
-  {
-    title: "Về chúng tôi",
-    links: [
-      { label: "Thương hiệu", href: "/gioi-thieu" },
-      { label: "Liên hệ", href: "/lien-he" },
-      { label: "Blog", href: "/blog" },
-      { label: "Phòng khám và Spa", href: "/gaia-cosmetics-vietnam" },
-    ],
-  },
-  {
-    title: "Sản phẩm",
-    links: [
-      { label: "Cửa hàng", href: "/san-pham" },
-      { label: "Dòng sản phẩm", href: "/san-pham" },
-      { label: "Đăng ký đối tác", href: "/gaia-cosmetics-vietnam" },
-    ],
-  },
-  {
-    title: "Hỗ trợ",
-    links: [
-      { label: "Câu Hỏi Thường Gặp", href: "/lien-he" },
-      { label: "Chính sách giao hàng và kiểm tra hàng", href: "/lien-he" },
-      { label: "Chính sách bảo mật", href: "/lien-he" },
-      { label: "Chính sách đổi trả", href: "/lien-he" },
-      { label: "Chính sách thanh toán", href: "/lien-he" },
-    ],
-  },
-];
-
-const getProductType = (name: string) => {
-  const normalized = name.toLowerCase();
-
-  if (normalized.includes("perfect")) return "Perfect";
-  if (normalized.includes("peel")) return "Peel";
-  if (normalized.includes("ống") || normalized.includes("ong")) return "Ampoule";
-
-  return "Skincare";
-};
 
 // ─── SUB-COMPONENTS ──────────────────────────────────────────────────────────
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
@@ -154,20 +97,10 @@ const ProductCard = ({ product }: { product: ProductData }) => {
       href={`/san-pham/${product.slug}`}
       style={{ color: "inherit", display: "block", marginBottom: 16, textDecoration: "none", width: "100%" }}
     >
-      <div
-        style={{
-          width: "100%",
-          aspectRatio: "1/1",
-          background: "#f7f7f7",
-          backgroundImage: `url(${product["img-link"]})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          position: "relative",
-        }}
-      />
+      <CoverImage src={product["img-link"]} alt={name} sizes="50vw" imageStyle={{ objectFit: "contain" }} containerStyle={{ aspectRatio: "1/1", background: "#f7f7f7", width: "100%" }} />
       <div style={{ marginTop: 10 }}>
         <p style={{ fontSize: 10, color: BRAND_COLOR, fontWeight: 700, margin: "0 0 4px" }}>
-          {getProductType(name)}
+          {product.category}
         </p>
         <p
           style={{
@@ -246,17 +179,7 @@ const DesktopProductCard = ({ product }: { product: ProductData }) => {
       }}
     >
       <article>
-        <div
-          style={{
-            aspectRatio: "1/1",
-            backgroundColor: "#f6f3ef",
-            backgroundImage: `url(${product["img-link"]})`,
-            backgroundPosition: "center",
-            backgroundSize: "cover",
-            border: "1px solid #eee7e0",
-            width: "100%",
-          }}
-        />
+        <CoverImage src={product["img-link"]} alt={name} sizes="(min-width: 960px) 25vw, 50vw" imageStyle={{ objectFit: "contain" }} containerStyle={{ aspectRatio: "1/1", backgroundColor: "#f6f3ef", border: "1px solid #eee7e0", width: "100%" }} />
         <div style={{ paddingTop: 14 }}>
           <p
             style={{
@@ -268,7 +191,7 @@ const DesktopProductCard = ({ product }: { product: ProductData }) => {
               textTransform: "uppercase",
             }}
           >
-            {getProductType(name)}
+            {product.category}
           </p>
           <h3
             style={{
@@ -341,7 +264,7 @@ const DesktopHome = ({
           zIndex: 40,
         }}
       >
-        <Link href="/" style={{ color: "#1a1a1a", fontSize: 26, fontWeight: 900, letterSpacing: -0.4, textDecoration: "none" }}>
+        <Link href="/" style={{ color: "#1a1a1a", fontSize: 26, fontWeight: 900, letterSpacing: 0, textDecoration: "none" }}>
           cel.estetic
         </Link>
         <nav style={{ alignItems: "center", display: "flex", gap: 30 }}>
@@ -353,7 +276,7 @@ const DesktopHome = ({
             { label: "Kiến thức", href: "/blog" },
           ].map((item) => (
             <Link
-              key={item.label}
+              key={`${item.href}-${item.label}`}
               href={item.href}
               style={{ color: "#333", fontSize: 14, fontWeight: 800, letterSpacing: "0.04em", textDecoration: "none", textTransform: "uppercase" }}
             >
@@ -432,20 +355,20 @@ const DesktopHome = ({
                 width: `${heroBanners.length * 100}%`,
               }}
             >
-              {heroBanners.map((banner) => (
+              {heroBanners.map((banner, index) => (
                 <Link
                   key={banner.href}
                   href={banner.href}
                   style={{
-                    backgroundImage: `url(${banner.url})`,
-                    backgroundPosition: "center",
-                    backgroundSize: "cover",
                     display: "block",
                     flex: "0 0 auto",
                     height: "100%",
+                    position: "relative",
                     width: `${100 / heroBanners.length}%`,
                   }}
-                />
+                >
+                  <CoverImage src={banner.url} alt="Sản phẩm Celestetic nổi bật" sizes="55vw" eager={index === 0} containerStyle={{ height: "100%", width: "100%" }} />
+                </Link>
               ))}
             </div>
             <div style={{ bottom: 34, display: "flex", gap: 10, left: 36, position: "absolute", zIndex: 2 }}>
@@ -476,16 +399,7 @@ const DesktopHome = ({
               {routines.map((routine) => (
                 <Link key={routine.href} href={routine.href} style={{ color: "inherit", textDecoration: "none" }}>
                   <article>
-                    <div
-                      style={{
-                        aspectRatio: "4/3",
-                        backgroundColor: routine.color,
-                        backgroundImage: `url(${routine.img})`,
-                        backgroundPosition: "center",
-                        backgroundSize: "cover",
-                        marginBottom: 18,
-                      }}
-                    />
+                    <CoverImage src={routine.img} alt={routine.title} sizes="33vw" containerStyle={{ aspectRatio: "4/3", backgroundColor: routine.color, marginBottom: 18 }} />
                     <p style={{ color: BRAND_COLOR, fontSize: 11, fontWeight: 900, letterSpacing: "0.1em", margin: "0 0 6px", textTransform: "uppercase" }}>
                       {routine.subtitle}
                     </p>
@@ -529,16 +443,7 @@ const DesktopHome = ({
             <div style={{ display: "grid", gap: 28, gridTemplateColumns: "1.15fr 0.85fr" }}>
               <Link href={`/blog/${activeBlog.slug}`} style={{ color: "inherit", textDecoration: "none" }}>
                 <article>
-                  <div
-                    style={{
-                      aspectRatio: "16/9",
-                      backgroundColor: "#f8f4f1",
-                      backgroundImage: `url(${activeBlog.image})`,
-                      backgroundPosition: "center",
-                      backgroundSize: "cover",
-                      marginBottom: 20,
-                    }}
-                  />
+                  <CoverImage src={activeBlog.image} alt={activeBlog.title} sizes="60vw" containerStyle={{ aspectRatio: "16/9", backgroundColor: "#f8f4f1", marginBottom: 20 }} />
                   <p style={{ color: BRAND_COLOR, fontSize: 12, fontWeight: 900, letterSpacing: "0.12em", margin: "0 0 8px", textTransform: "uppercase" }}>
                     {activeBlog.tag}
                   </p>
@@ -572,89 +477,7 @@ const DesktopHome = ({
         </section>
       </main>
 
-      <footer id="lien-he" style={{ backgroundColor: "#fff", borderTop: "1px solid #eee", color: "#222", padding: "58px 56px 34px" }}>
-        <div
-          style={{
-            alignItems: "start",
-            display: "grid",
-            gap: 42,
-            gridTemplateColumns: "minmax(360px, 1.8fr) minmax(150px, 0.75fr) minmax(150px, 0.75fr) minmax(220px, 1fr)",
-            margin: "0 auto",
-            maxWidth: 1240,
-          }}
-        >
-          <div>
-            <div style={{ marginBottom: 24 }}>
-              <Image
-                src="/gaia_logo_teal.svg"
-                alt="GAIA Cosmeceuticals"
-                width={150}
-                height={146}
-                style={{ display: "block", height: "auto", width: 150 }}
-              />
-            </div>
-
-            <p style={{ color: "#222", fontSize: 14, fontWeight: 800, lineHeight: 1.6, margin: "0 0 18px", textTransform: "uppercase" }}>
-              CÔNG TY TNHH TM & DV GAIA VIỆT NAM
-            </p>
-
-            <div style={{ color: "#333", fontSize: 13, lineHeight: 1.9, marginBottom: 22 }}>
-              {footerCompanyDetails.map((detail) => (
-                <p key={detail} style={{ margin: "0 0 4px" }}>
-                  {detail}
-                </p>
-              ))}
-            </div>
-
-            <Image
-              src="/bocongthuong.png"
-              alt="Đã đăng ký Bộ Công Thương"
-              width={190}
-              height={53}
-              style={{ display: "block", height: "auto", marginBottom: 22, width: 190 }}
-            />
-
-            <div>
-              <a
-                href="tel:0932471988"
-                style={{
-                  backgroundColor: CONTACT_BUTTON_COLOR,
-                  color: "#fff",
-                  display: "inline-flex",
-                  fontSize: 13,
-                  fontWeight: 800,
-                  justifyContent: "center",
-                  minWidth: 132,
-                  padding: "13px 24px",
-                  textDecoration: "none",
-                  textTransform: "uppercase",
-                }}
-              >
-                Liên hệ
-              </a>
-            </div>
-          </div>
-
-          {footerColumns.map((column) => (
-            <div key={column.title}>
-              <h3 style={{ color: "#000", fontSize: 15, fontWeight: 900, margin: "0 0 18px" }}>
-                {column.title}
-              </h3>
-              <nav style={{ display: "flex", flexDirection: "column", gap: 13 }}>
-                {column.links.map((link) => (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    style={{ color: "#333", fontSize: 14, lineHeight: 1.45, textDecoration: "none" }}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </nav>
-            </div>
-          ))}
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 };
@@ -666,6 +489,7 @@ export default function HomePage() {
   const [blogIndex, setBlogIndex] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const touchStartX = useRef<number>(0);
   const isDragging = useRef(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -679,25 +503,35 @@ export default function HomePage() {
     setDragOffset(0);
   };
 
-  const resetTimer = () => {
+  const resetTimer = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);
+    if (reducedMotion) return;
     timerRef.current = setInterval(() => {
       setDotIndex((prev) => (prev + 1) % heroBanners.length);
     }, 4000);
-  };
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setReducedMotion(mediaQuery.matches);
+    updatePreference();
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
 
   useEffect(() => {
     resetTimer();
     return () => { if (timerRef.current) clearInterval(timerRef.current); };
-  }, []);
+  }, [resetTimer]);
 
   const handleDotClick = (i: number) => { goToSlide(i); resetTimer(); };
-  const resetBlogTimer = () => {
+  const resetBlogTimer = useCallback(() => {
     if (blogTimerRef.current) clearInterval(blogTimerRef.current);
+    if (reducedMotion) return;
     blogTimerRef.current = setInterval(() => {
       setBlogIndex((prev) => (prev + 1) % blogPosts.length);
     }, 5000);
-  };
+  }, [reducedMotion]);
   const goToPreviousPost = () => {
     setBlogIndex((prev) => (prev === 0 ? blogPosts.length - 1 : prev - 1));
     resetBlogTimer();
@@ -714,7 +548,7 @@ export default function HomePage() {
   useEffect(() => {
     resetBlogTimer();
     return () => { if (blogTimerRef.current) clearInterval(blogTimerRef.current); };
-  }, []);
+  }, [resetBlogTimer]);
 
   // Touch handlers
   const onTouchStart = (e: React.TouchEvent) => {
@@ -792,24 +626,24 @@ export default function HomePage() {
           }}
         >
           {heroBanners.map((banner, i) => (
-            <a
+            <Link
               key={i}
               href={banner.href}
               style={{
                 width: `${100 / heroBanners.length}%`,
                 flexShrink: 0,
-                backgroundImage: `url(${banner.url})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
                 display: "block",
+                position: "relative",
               }}
-            />
+            >
+              <CoverImage src={banner.url} alt="Sản phẩm Celestetic nổi bật" sizes="100vw" eager={i === 0} containerStyle={{ height: "100%", width: "100%" }} />
+            </Link>
           ))}
         </div>
 
         {/* Header */}
         <div style={{ position: "absolute", top: 0, left: 0, width: "100%", zIndex: 10 }}>
-          <Header onToggleMenu={toggleMenu} lineColor="#000" textColor="#000" style={{ background: "transparent" }} />
+          <Header menuOpen={menuOpen} onToggleMenu={toggleMenu} lineColor="#000" textColor="#000" style={{ background: "transparent" }} />
         </div>
 
         {/* Dot indicators — nền xám mờ + border radius */}
@@ -855,17 +689,7 @@ export default function HomePage() {
               href={routine.href}
               style={{ color: "inherit", display: "block", textDecoration: "none", width: "100%" }}
             >
-              <div
-                style={{
-                  width: "100%",
-                  aspectRatio: "16/9",
-                  backgroundColor: routine.color,
-                  backgroundImage: `url(${routine.img})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                  overflow: "hidden",
-                }}
-              />
+              <CoverImage src={routine.img} alt={routine.title} sizes="100vw" containerStyle={{ aspectRatio: "16/9", backgroundColor: routine.color, width: "100%" }} />
               <div style={{ marginTop: 16 }}>
                 <p
                   style={{
@@ -971,15 +795,15 @@ export default function HomePage() {
                   href={`/blog/${post.slug}`}
                   style={{
                     backgroundColor: "#f8f4f1",
-                    backgroundImage: `url(${post.image})`,
-                    backgroundPosition: "center",
-                    backgroundSize: "cover",
                     display: "block",
                     flex: "0 0 auto",
                     height: "100%",
+                    position: "relative",
                     width: `${100 / blogPosts.length}%`,
                   }}
-                />
+                >
+                  <CoverImage src={post.image} alt={post.title} sizes="100vw" containerStyle={{ height: "100%", width: "100%" }} />
+                </Link>
               ))}
             </div>
           </div>
@@ -1031,82 +855,7 @@ export default function HomePage() {
       </section>
 
       {/* 7. Footer */}
-      <footer style={{ backgroundColor: "#fff", borderTop: "1px solid #eee", color: "#222", padding: "42px 18px 28px" }}>
-        <div style={{ marginBottom: 24 }}>
-          <Image
-            src="/gaia_logo_teal.svg"
-            alt="GAIA Cosmeceuticals"
-            width={132}
-            height={129}
-            style={{ display: "block", height: "auto", width: 132 }}
-          />
-        </div>
-
-        <p style={{ color: "#222", fontSize: 13, fontWeight: 800, lineHeight: 1.55, margin: "0 0 16px", textTransform: "uppercase" }}>
-          CÔNG TY TNHH TM & DV GAIA VIỆT NAM
-        </p>
-
-        <div style={{ color: "#333", fontSize: 12, lineHeight: 1.85, marginBottom: 20 }}>
-          {footerCompanyDetails.map((detail) => (
-            <p key={detail} style={{ margin: "0 0 4px" }}>
-              {detail}
-            </p>
-          ))}
-        </div>
-
-        <Image
-          src="/bocongthuong.png"
-          alt="Đã đăng ký Bộ Công Thương"
-          width={160}
-          height={45}
-          style={{ display: "block", height: "auto", marginBottom: 20, width: 160 }}
-        />
-
-        <div style={{ marginBottom: 30 }}>
-          <a
-            href="tel:0932471988"
-            style={{
-              backgroundColor: CONTACT_BUTTON_COLOR,
-              color: "#fff",
-              display: "inline-flex",
-              fontSize: 12,
-              fontWeight: 800,
-              justifyContent: "center",
-              minWidth: 122,
-              padding: "12px 22px",
-              textDecoration: "none",
-              textTransform: "uppercase",
-            }}
-          >
-            Liên hệ
-          </a>
-        </div>
-
-        <div style={{ display: "grid", gap: 28, marginBottom: 30 }}>
-          {footerColumns.map((column) => (
-            <div key={column.title}>
-              <h3 style={{ color: "#000", fontSize: 15, fontWeight: 900, margin: "0 0 14px" }}>
-                {column.title}
-              </h3>
-              <nav style={{ display: "flex", flexDirection: "column", gap: 11 }}>
-                {column.links.map((link) => (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    style={{ color: "#333", fontSize: 13, lineHeight: 1.45, textDecoration: "none" }}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </nav>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ borderTop: "1px solid #eee", color: "#777", fontSize: 10, paddingTop: 18, textAlign: "center" }}>
-          © 2026 GAIA COSMECEUTICALS. ALL RIGHTS RESERVED.
-        </div>
-      </footer>
+      <SiteFooter />
       </div>
     </>
   );

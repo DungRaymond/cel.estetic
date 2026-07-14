@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Nunito } from "next/font/google";
+import { COMPANY, SITE_URL } from "@/app/data/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,7 +23,7 @@ const DEFAULT_OG_IMAGE =
   "https://4e570zq8og.ucarecd.net/0090f45e-c830-440f-b1fe-bb4ced5cec2e/-/preview/1000x562/";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.celestetic.vn"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Celestetic Vietnam | GAIA Cosmeceuticals",
     template: "%s | Celestetic Vietnam",
@@ -64,7 +65,7 @@ export const metadata: Metadata = {
     title: "Celestetic Vietnam | GAIA Cosmeceuticals",
     description:
       "GAIA Cosmeceuticals là nhà phân phối độc quyền Celestetic tại Việt Nam, cung cấp sản phẩm và liệu trình chăm sóc da chuyên sâu chuẩn Bỉ.",
-    url: "https://www.celestetic.vn",
+    url: SITE_URL,
     siteName: "Celestetic Vietnam",
     locale: "vi_VN",
     type: "website",
@@ -89,16 +90,16 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "CÔNG TY TNHH TM & DV GAIA VIỆT NAM",
-  alternateName: "GAIA COSMECEUTICALS",
-  url: "https://www.celestetic.vn",
-  email: "info@gaiacosmetics.vn",
-  telephone: "0932471988",
+  name: COMPANY.legalName,
+  alternateName: COMPANY.brandName,
+  url: SITE_URL,
+  email: COMPANY.email,
+  telephone: COMPANY.phone,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Lô TT16-11, KĐT Văn Phú",
-    addressLocality: "P. Phú La, Q. Hà Đông",
-    addressRegion: "TP Hà Nội",
+    streetAddress: COMPANY.address,
+    addressLocality: "Hà Đông",
+    addressRegion: "Hà Nội",
     addressCountry: "VN",
   },
   brand: {

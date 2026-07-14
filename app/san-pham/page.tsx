@@ -1,42 +1,26 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import CoverImage from "@/app/components/CoverImage";
 import Header from "@/app/components/Header";
 import HamburgerDrawer from "@/app/components/HamburgerDrawer";
+import SiteFooter from "@/app/components/SiteFooter";
 import productsData from "@/app/data/danh-sach.json";
+import type { ProductCategory, ProductData } from "@/app/data/products";
 
 const BRAND_COLOR = "#72383D";
 const SOFT_BG = "#F7F3EF";
 
-type ProductData = {
-  slug: string;
-  "img-link": string;
-  "product-name": string;
-  subtitle?: string;
-  volume?: string;
-  description?: string;
-  usage: string[];
-};
-
 const PRODUCTS = productsData as ProductData[];
 
-const filters = [
+const filters: { label: string; value: "all" | ProductCategory }[] = [
   { label: "Tất cả", value: "all" },
-  { label: "Perfect", value: "perfect" },
-  { label: "Peel", value: "peel" },
-  { label: "Ampoule", value: "ong" },
+  { label: "Perfect", value: "Perfect" },
+  { label: "Peel", value: "Peel" },
+  { label: "Ampoule", value: "Ampoule" },
 ];
-
-const getProductType = (name: string) => {
-  const normalized = name.toLowerCase();
-
-  if (normalized.includes("perfect")) return "Perfect";
-  if (normalized.includes("peel")) return "Peel";
-  if (normalized.includes("ống") || normalized.includes("ong")) return "Ampoule";
-
-  return "Skincare";
-};
 
 const ProductCard = ({ product }: { product: ProductData }) => {
   const name = product["product-name"];
@@ -52,18 +36,12 @@ const ProductCard = ({ product }: { product: ProductData }) => {
       }}
     >
       <article>
-        <div
-          style={{
-            aspectRatio: "1/1",
-            backgroundColor: "#f6f6f6",
-            backgroundImage: `url(${product["img-link"]})`,
-            backgroundPosition: "center",
-            backgroundSize: "cover",
-            border: "1px solid #eee",
-            borderRadius: 8,
-            overflow: "hidden",
-            width: "100%",
-          }}
+        <CoverImage
+          src={product["img-link"]}
+          alt={name}
+          sizes="(min-width: 1100px) 260px, (min-width: 720px) 33vw, 50vw"
+          imageStyle={{ objectFit: "contain" }}
+          containerStyle={{ aspectRatio: "1/1", backgroundColor: "#f6f6f6", border: "1px solid #eee", borderRadius: 8, width: "100%" }}
         />
         <div style={{ paddingTop: 10 }}>
           <p
@@ -76,7 +54,7 @@ const ProductCard = ({ product }: { product: ProductData }) => {
               textTransform: "uppercase",
             }}
           >
-            {getProductType(name)}
+            {product.category}
           </p>
           <h2
             style={{
@@ -115,10 +93,11 @@ const ProductCard = ({ product }: { product: ProductData }) => {
   );
 };
 
-export default function ProductsPage() {
+function ProductsContent() {
+  const searchParams = useSearchParams();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [activeFilter, setActiveFilter] = useState("all");
+  const [query, setQuery] = useState(() => searchParams.get("q") ?? "");
+  const [activeFilter, setActiveFilter] = useState<"all" | ProductCategory>("all");
 
   const visibleProducts = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -134,10 +113,7 @@ export default function ProductsPage() {
         subtitle.includes(normalizedQuery) ||
         description.includes(normalizedQuery) ||
         usage.includes(normalizedQuery);
-      const matchesFilter =
-        activeFilter === "all" ||
-        name.includes(activeFilter) ||
-        (activeFilter === "ong" && name.includes("ống"));
+      const matchesFilter = activeFilter === "all" || product.category === activeFilter;
 
       return matchesQuery && matchesFilter;
     });
@@ -156,6 +132,7 @@ export default function ProductsPage() {
     >
       <HamburgerDrawer open={menuOpen} onClose={() => setMenuOpen(false)} activeLabel="SẢN PHẨM" />
       <Header
+        menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen((open) => !open)}
         lineColor={BRAND_COLOR}
         textColor={BRAND_COLOR}
@@ -163,7 +140,7 @@ export default function ProductsPage() {
       />
 
       <main>
-        <section style={{ backgroundColor: SOFT_BG, padding: "28px 16px 24px" }}>
+        <section className="catalog-container" style={{ backgroundColor: SOFT_BG, padding: "28px 16px 24px" }}>
           <p
             style={{
               color: BRAND_COLOR,
@@ -252,17 +229,16 @@ export default function ProductsPage() {
           </div>
         </section>
 
-        <section style={{ padding: "12px 16px 48px" }}>
+        <section className="catalog-container" style={{ padding: "12px 16px 48px" }}>
           <div style={{ color: "#777", fontSize: 12, marginBottom: 14 }}>
             {visibleProducts.length} sản phẩm
           </div>
 
           {visibleProducts.length > 0 ? (
-            <div
+            <div className="product-grid"
               style={{
                 display: "grid",
                 gap: "22px 12px",
-                gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
               }}
             >
               {visibleProducts.map((product) => (
@@ -281,6 +257,15 @@ export default function ProductsPage() {
           )}
         </section>
       </main>
+      <SiteFooter />
     </div>
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense fallback={<div style={{ minHeight: "100vh", background: "#fff" }} />}>
+      <ProductsContent />
+    </Suspense>
   );
 }

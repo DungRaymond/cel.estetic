@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/app/data/blog-posts";
 import productsData from "@/app/data/danh-sach.json";
+import { SITE_URL } from "@/app/data/site";
+import { supportPages } from "@/app/data/support-pages";
 
-const SITE_URL = "https://www.celestetic.vn";
-const LAST_MODIFIED = new Date("2026-07-06");
+const LAST_MODIFIED = new Date("2026-07-14");
 
 type ProductData = {
   slug: string;
+  "img-link": string;
 };
 
 const products = productsData as ProductData[];
@@ -62,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: LAST_MODIFIED,
     changeFrequency: "monthly",
     priority: 0.7,
+    images: [product["img-link"]],
   }));
 
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
@@ -69,7 +72,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: LAST_MODIFIED,
     changeFrequency: "monthly",
     priority: post.slug.startsWith("lieu-trinh-") ? 0.75 : 0.6,
+    images: [post.image],
   }));
 
-  return [...staticRoutes, ...productRoutes, ...blogRoutes];
+  const supportRoutes: MetadataRoute.Sitemap = supportPages.map((page) => ({
+    url: `${SITE_URL}/ho-tro/${page.slug}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: "yearly",
+    priority: 0.4,
+  }));
+
+  return [...staticRoutes, ...productRoutes, ...blogRoutes, ...supportRoutes];
 }

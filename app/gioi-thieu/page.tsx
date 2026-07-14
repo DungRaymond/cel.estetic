@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Header from "@/app/components/Header";
 import HamburgerDrawer from "@/app/components/HamburgerDrawer";
+import SiteFooter from "@/app/components/SiteFooter";
 
 const BRAND_COLOR = "#72383D";
 const BRAND_ORANGE = "#EFE9E1";
@@ -186,6 +187,7 @@ export default function AboutPage() {
         }}
       >
         <Header
+          menuOpen={menuOpen}
           onToggleMenu={() => setMenuOpen(true)}
           lineColor="#fff"
           textColor="#fff"
@@ -316,7 +318,7 @@ export default function AboutPage() {
               margin: "0 0 6px",
               fontSize: 64,
               fontWeight: 900,
-              letterSpacing: -2,
+              letterSpacing: 0,
               lineHeight: 1,
               fontFamily: "var(--font-nunito), sans-serif",
               background: `linear-gradient(135deg, ${BRAND_COLOR} 0%, ${BRAND_ORANGE} 100%)`,
@@ -465,7 +467,7 @@ export default function AboutPage() {
             margin: "0 0 6px",
             fontSize: 26,
             fontWeight: 900,
-            letterSpacing: -0.5,
+            letterSpacing: 0,
             color: "#1a1a1a",
             fontFamily: "var(--font-nunito), sans-serif",
           }}
@@ -604,93 +606,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── Footer ── */}
-      <footer style={{ background: "#1a1a1a", padding: "40px 20px 24px" }}>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 14,
-            marginBottom: 20,
-          }}
-        >
-          <div
-            style={{
-              width: 48,
-              height: 48,
-              borderRadius: "50%",
-              border: "2px solid #fff",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexShrink: 0,
-            }}
-          >
-            <span
-              style={{
-                fontSize: 10,
-                fontWeight: 900,
-                color: BRAND_COLOR,
-                fontFamily: "var(--font-nunito), sans-serif",
-              }}
-            >
-              cel.
-            </span>
-          </div>
-          <div>
-            <div
-              style={{
-                fontSize: 13,
-                fontWeight: 800,
-                color: "#fff",
-                fontFamily: "var(--font-nunito), sans-serif",
-              }}
-            >
-              GAIA COSMECEUTICALS
-            </div>
-            <div
-              style={{
-                fontSize: 11,
-                color: "rgba(255,255,255,0.5)",
-                fontFamily: "var(--font-nunito), sans-serif",
-              }}
-            >
-              EXCLUSIVE DISTRIBUTOR
-            </div>
-          </div>
-        </div>
-
-        <div
-          style={{
-            fontSize: 12,
-            color: "rgba(255,255,255,0.5)",
-            lineHeight: 1.9,
-            marginBottom: 24,
-            fontFamily: "var(--font-nunito), sans-serif",
-          }}
-        >
-          <div>📍 Lô TT16-11, KĐT Văn Phú, P. Phú La, Q. Hà Đông, TP Hà Nội</div>
-          <div>
-            📞{" "}
-            <span style={{ color: BRAND_COLOR, fontWeight: 700 }}>
-              0932471988
-            </span>
-          </div>
-          <div>✉️ info@gaiacosmetics.vn</div>
-        </div>
-
-        <div
-          style={{
-            textAlign: "center",
-            fontSize: 11,
-            color: "rgba(255,255,255,0.3)",
-            fontFamily: "var(--font-nunito), sans-serif",
-            borderTop: "1px solid rgba(255,255,255,0.08)",
-            paddingTop: 20,
-          }}
-        >
-          © 2026 CEL • By GAIA Cosmeceuticals
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

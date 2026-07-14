@@ -3,8 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import CoverImage from "@/app/components/CoverImage";
 import Header from "@/app/components/Header";
 import HamburgerDrawer from "@/app/components/HamburgerDrawer";
+import SiteFooter from "@/app/components/SiteFooter";
 import { blogPosts } from "@/app/data/blog-posts";
 
 const BRAND_COLOR = "#72383D";
@@ -23,6 +25,7 @@ export default function TreatmentsPage() {
     <div style={{ backgroundColor: "#fbfaf8", color: "#1a1a1a", fontFamily: "var(--font-nunito), sans-serif", minHeight: "100vh" }}>
       <HamburgerDrawer open={menuOpen} onClose={() => setMenuOpen(false)} activeLabel="LIỆU TRÌNH" />
       <Header
+        menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen(true)}
         lineColor={BRAND_COLOR}
         textColor={BRAND_COLOR}
@@ -35,7 +38,7 @@ export default function TreatmentsPage() {
             <p style={{ color: BRAND_COLOR, fontSize: 12, fontWeight: 900, letterSpacing: "0.12em", marginBottom: 14, textTransform: "uppercase" }}>
               Celestetic Treatment
             </p>
-            <h1 style={{ fontSize: "clamp(34px, 7vw, 64px)", fontWeight: 900, lineHeight: 1.02, margin: "0 0 18px", maxWidth: 820 }}>
+            <h1 style={{ fontSize: 40, fontWeight: 900, lineHeight: 1.02, margin: "0 0 18px", maxWidth: 820 }}>
               Liệu trình chăm da chuyên sâu theo từng tình trạng da
             </h1>
             <p style={{ color: "#555", fontSize: 17, lineHeight: 1.8, margin: 0, maxWidth: 760 }}>
@@ -52,7 +55,7 @@ export default function TreatmentsPage() {
                 href={`/blog/${post.slug}`}
                 style={{ backgroundColor: "#fff", border: "1px solid #eee", borderRadius: 8, color: "inherit", display: "flex", flexDirection: "column", minHeight: 410, overflow: "hidden", textDecoration: "none" }}
               >
-                <div style={{ backgroundImage: `url(${post.image})`, backgroundPosition: "center", backgroundSize: "cover", minHeight: 190 }} />
+                <CoverImage src={post.image} alt={post.title} sizes="(min-width: 900px) 33vw, 100vw" containerStyle={{ minHeight: 190 }} />
                 <div style={{ display: "flex", flex: 1, flexDirection: "column", padding: 20 }}>
                   <p style={{ color: BRAND_COLOR, fontSize: 11, fontWeight: 900, letterSpacing: "0.08em", marginBottom: 12, textTransform: "uppercase" }}>
                     {post.readTime}
@@ -88,6 +91,7 @@ export default function TreatmentsPage() {
           </div>
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }
