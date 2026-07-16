@@ -109,7 +109,7 @@ const ProductCard = ({ product }: { product: HomeProduct }) => {
       href={`/san-pham/${product.slug}`}
       style={{ color: "inherit", display: "block", marginBottom: 16, textDecoration: "none", width: "100%" }}
     >
-      <CoverImage src={product["img-link"]} alt={name} sizes="50vw" imageStyle={{ objectFit: "contain" }} containerStyle={{ aspectRatio: "1/1", background: "#f7f7f7", width: "100%" }} />
+      <CoverImage src={product["img-link"]} alt={name} sizes="50vw" imageStyle={{ objectFit: "contain" }} containerStyle={{ aspectRatio: "1/1", background: "#fff", width: "100%" }} />
       <div style={{ marginTop: 10 }}>
         <p style={{ fontSize: 10, color: BRAND_COLOR, fontWeight: 700, margin: "0 0 4px" }}>
           {product.category}
@@ -193,7 +193,7 @@ const DesktopProductCard = ({ product }: { product: HomeProduct }) => {
       }}
     >
       <article>
-        <CoverImage src={product["img-link"]} alt={name} sizes="(min-width: 960px) 25vw, 50vw" imageStyle={{ objectFit: "contain" }} containerStyle={{ aspectRatio: "1/1", backgroundColor: "#f6f3ef", border: "1px solid #eee7e0", width: "100%" }} />
+        <CoverImage src={product["img-link"]} alt={name} sizes="(min-width: 960px) 25vw, 50vw" imageStyle={{ objectFit: "contain" }} containerStyle={{ aspectRatio: "1/1", backgroundColor: "#fff", border: "1px solid #eee7e0", width: "100%" }} />
         <div style={{ paddingTop: 14 }}>
           <p
             style={{

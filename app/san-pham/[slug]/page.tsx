@@ -39,7 +39,7 @@ const RelatedProductCard = ({ p }: { p: ProductData }) => (
       alt={p["product-name"]}
       sizes="(min-width: 960px) 25vw, 50vw"
       imageStyle={{ objectFit: "contain" }}
-      containerStyle={{ aspectRatio: "1/1", background: "#f7f7f7", width: "100%" }}
+      containerStyle={{ aspectRatio: "1/1", background: "#fff", width: "100%" }}
     />
     <div style={{ marginTop: 10 }}>
       <p style={{ fontSize: 13, fontWeight: 400, margin: "0 0 6px", height: 36, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>
@@ -172,7 +172,7 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
           sizes="(min-width: 960px) 52vw, 100vw"
           eager
           imageStyle={{ objectFit: "contain" }}
-          containerStyle={{ aspectRatio: "1/1", backgroundColor: "#f7f7f7", width: "100%" }}
+          containerStyle={{ aspectRatio: "1/1", backgroundColor: "#fff", width: "100%" }}
         />
       </section>
 

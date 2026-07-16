@@ -41,7 +41,7 @@ const ProductCard = ({ product }: { product: ProductData }) => {
           alt={name}
           sizes="(min-width: 1100px) 260px, (min-width: 720px) 33vw, 50vw"
           imageStyle={{ objectFit: "contain" }}
-          containerStyle={{ aspectRatio: "1/1", backgroundColor: "#f6f6f6", border: "1px solid #eee", borderRadius: 8, width: "100%" }}
+          containerStyle={{ aspectRatio: "1/1", backgroundColor: "#fff", border: "1px solid #eee", borderRadius: 8, width: "100%" }}
         />
         <div style={{ paddingTop: 10 }}>
           <p
