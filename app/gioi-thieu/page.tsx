@@ -1,9 +1,5 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Link from "next/link";
-import Header from "@/app/components/Header";
-import HamburgerDrawer from "@/app/components/HamburgerDrawer";
+import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
 
 const BRAND_COLOR = "#72383D";
@@ -45,18 +41,10 @@ function WaveDivider({ flip = false }: { flip?: boolean }) {
 function CriterionCard({
   icon,
   text,
-  delay,
 }: {
   icon: string;
   text: string;
-  delay: number;
 }) {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(true), delay);
-    return () => clearTimeout(t);
-  }, [delay]);
-
   return (
     <div
       style={{
@@ -68,9 +56,6 @@ function CriterionCard({
         gap: 12,
         boxShadow: "0 2px 12px rgba(114,56,61,0.07)",
         border: "1px solid #EFE9E1",
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(16px)",
-        transition: "opacity 0.5s ease, transform 0.5s ease",
       }}
     >
       <span style={{ fontSize: 22, lineHeight: 1 }}>{icon}</span>
@@ -148,14 +133,6 @@ function VisionMissionCard({
 
 // ─── Main Page ───────────────────────────────────────────────────────
 export default function AboutPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [heroVisible, setHeroVisible] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setHeroVisible(true), 80);
-    return () => clearTimeout(t);
-  }, []);
-
   const criteria = [
     { icon: "🌍", text: "Hiệu quả đã được kiểm chứng trên toàn cầu" },
     { icon: "🏅", text: "Chất lượng đạt chứng nhận từ các tổ chức uy tín quốc tế" },
@@ -165,14 +142,6 @@ export default function AboutPage() {
 
   return (
     <div style={{ width: "100%", background: "#fafafa", overflowX: "hidden" }}>
-      <HamburgerDrawer
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        activeLabel="GIỚI THIỆU"
-        overlayZIndex={40}
-        drawerZIndex={50}
-      />
-
       {/* ── Topbar ── */}
       <header
         style={{
@@ -186,11 +155,13 @@ export default function AboutPage() {
           justifyContent: "space-between",
         }}
       >
-        <Header
-          menuOpen={menuOpen}
-          onToggleMenu={() => setMenuOpen(true)}
+        <HeaderWithMenu
+          activeLabel="GIỚI THIỆU"
           lineColor="#fff"
           textColor="#fff"
+          overlayZIndex={40}
+          drawerZIndex={50}
+          style={{ padding: 0 }}
           right={
             <svg
               width="26"
@@ -288,9 +259,6 @@ export default function AboutPage() {
 
         <div
           style={{
-            opacity: heroVisible ? 1 : 0,
-            transform: heroVisible ? "translateY(0)" : "translateY(24px)",
-            transition: "opacity 0.7s ease, transform 0.7s ease",
             position: "relative",
           }}
         >
@@ -414,8 +382,8 @@ export default function AboutPage() {
           4 Tiêu chí tuyển chọn thương hiệu
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          {criteria.map((c, i) => (
-            <CriterionCard key={i} icon={c.icon} text={c.text} delay={i * 120} />
+          {criteria.map((c) => (
+            <CriterionCard key={c.text} icon={c.icon} text={c.text} />
           ))}
         </div>
       </section>

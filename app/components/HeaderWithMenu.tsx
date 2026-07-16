@@ -1,25 +1,47 @@
 "use client";
 
 import { useState } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Header from "@/app/components/Header";
 import HamburgerDrawer from "@/app/components/HamburgerDrawer";
 
 type HeaderWithMenuProps = {
   activeLabel?: string;
+  lineColor?: string;
+  textColor?: string;
+  right?: ReactNode;
+  style?: CSSProperties;
+  overlayZIndex?: number;
+  drawerZIndex?: number;
 };
 
-export default function HeaderWithMenu({ activeLabel }: HeaderWithMenuProps) {
+export default function HeaderWithMenu({
+  activeLabel,
+  lineColor = "#72383D",
+  textColor = "#72383D",
+  right,
+  style = { backgroundColor: "#fff", borderBottom: "1px solid #eee", position: "sticky", top: 0, zIndex: 50 },
+  overlayZIndex,
+  drawerZIndex,
+}: HeaderWithMenuProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <>
-      <HamburgerDrawer open={menuOpen} onClose={() => setMenuOpen(false)} activeLabel={activeLabel} />
+      <HamburgerDrawer
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        activeLabel={activeLabel}
+        overlayZIndex={overlayZIndex}
+        drawerZIndex={drawerZIndex}
+      />
       <Header
         menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen(true)}
-        lineColor="#72383D"
-        textColor="#72383D"
-        style={{ backgroundColor: "#fff", borderBottom: "1px solid #eee", position: "sticky", top: 0, zIndex: 50 }}
+        lineColor={lineColor}
+        textColor={textColor}
+        right={right}
+        style={style}
       />
     </>
   );

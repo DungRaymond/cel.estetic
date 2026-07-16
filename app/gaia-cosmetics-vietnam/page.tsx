@@ -1,10 +1,6 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Building2, Handshake } from "lucide-react";
-import Header from "@/app/components/Header";
-import HamburgerDrawer from "@/app/components/HamburgerDrawer";
+import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
 
 const BRAND_COLOR = "#72383D";
@@ -16,18 +12,9 @@ const commitments = [
 ];
 
 export default function GaiaCosmeticsVietnamPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
     <div style={{ backgroundColor: "#fbfaf8", color: "#1a1a1a", fontFamily: "var(--font-nunito), sans-serif", minHeight: "100vh" }}>
-      <HamburgerDrawer open={menuOpen} onClose={() => setMenuOpen(false)} activeLabel="ĐẠI LÝ" />
-      <Header
-        menuOpen={menuOpen}
-        onToggleMenu={() => setMenuOpen(true)}
-        lineColor={BRAND_COLOR}
-        textColor={BRAND_COLOR}
-        style={{ backgroundColor: "#fff", borderBottom: "1px solid #eee", position: "sticky", top: 0, zIndex: 50 }}
-      />
+      <HeaderWithMenu activeLabel="ĐẠI LÝ" />
 
       <main>
         <section style={{ backgroundColor: "#fff", borderBottom: "1px solid #eee", padding: "58px 20px 44px" }}>

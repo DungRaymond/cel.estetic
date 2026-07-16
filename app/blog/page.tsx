@@ -1,31 +1,19 @@
-"use client";
-
-import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import CoverImage from "@/app/components/CoverImage";
-import Header from "@/app/components/Header";
-import HamburgerDrawer from "@/app/components/HamburgerDrawer";
+import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
 import { blogPosts } from "@/app/data/blog-posts";
 
 const BRAND_COLOR = "#72383D";
 
 export default function BlogPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const featured = blogPosts[0];
-  const posts = useMemo(() => blogPosts.slice(1), []);
+  const posts = blogPosts.slice(1);
 
   return (
     <div style={{ backgroundColor: "#fbfaf8", color: "#1a1a1a", fontFamily: "var(--font-nunito), sans-serif", minHeight: "100vh" }}>
-      <HamburgerDrawer open={menuOpen} onClose={() => setMenuOpen(false)} activeLabel="KIẾN THỨC CHĂM DA" />
-      <Header
-        menuOpen={menuOpen}
-        onToggleMenu={() => setMenuOpen(true)}
-        lineColor={BRAND_COLOR}
-        textColor={BRAND_COLOR}
-        style={{ backgroundColor: "#fff", borderBottom: "1px solid #eee", position: "sticky", top: 0, zIndex: 50 }}
-      />
+      <HeaderWithMenu activeLabel="KIẾN THỨC CHĂM DA" />
 
       <main>
         <section style={{ backgroundColor: "#fff", borderBottom: "1px solid #eee", padding: "54px 20px 34px" }}>

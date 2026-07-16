@@ -1,12 +1,7 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
 import { Mail, Phone } from "lucide-react";
 import CoverImage from "@/app/components/CoverImage";
-import HamburgerButton from "@/app/components/HamburgerButton";
-import HamburgerDrawer from "@/app/components/HamburgerDrawer";
+import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
 import productsData from "@/app/data/danh-sach.json";
 import type { ProductData } from "@/app/data/products";
@@ -67,18 +62,14 @@ const NotFoundPage = () => (
 );
 
 // ─── MAIN PAGE ───────────────────────────────────────────────────────────────
-export default function ProductSlugPage() {
-  const params = useParams();
-  const slug = typeof params?.slug === "string" ? params.slug : Array.isArray(params?.slug) ? params.slug[0] : "";
+type ProductSlugPageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+export default async function ProductSlugPage({ params }: ProductSlugPageProps) {
+  const { slug } = await params;
 
   const product = PRODUCTS.find((p) => p.slug === slug);
-
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [openSection, setOpenSection] = useState<string | null>(null);
-
-  const toggleMenu = () => setMenuOpen((v) => !v);
-  const toggleSection = (key: string) =>
-    setOpenSection((prev) => (prev === key ? null : key));
 
   if (!product) return <NotFoundPage />;
 
@@ -120,8 +111,6 @@ export default function ProductSlugPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
-      <HamburgerDrawer open={menuOpen} onClose={() => setMenuOpen(false)} activeLabel="SẢN PHẨM" />
-
       {/* ── TOPBAR ──────────────────────────────────────────────────────── */}
       <header
         style={{
@@ -137,49 +126,21 @@ export default function ProductSlugPage() {
           boxSizing: "border-box",
         }}
       >
-        <HamburgerButton onClick={toggleMenu} lineColor="#fff" lineHeight={3} expanded={menuOpen} />
-
-        <div
-          style={{
-            background: "transparent",
-            width: 180,
-            height: 50,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <span
-            style={{
-              color: "#fff",
-              fontSize: 20,
-              fontWeight: 900,
-              letterSpacing: 0,
-              lineHeight: 1.1,
-              textAlign: "center",
-            }}
-          >
-            cel.estetic
-          </span>
-        </div>
-
-        <Link
-          href={`/lien-he?san-pham=${product.slug}`}
-          aria-label={`Liên hệ tư vấn ${productName}`}
-          style={{
-            width: 40,
-            height: 40,
-            border: "none",
-            background: "none",
-            cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 0,
-          }}
-        >
-          <Mail color="#fff" size={24} />
-        </Link>
+        <HeaderWithMenu
+          activeLabel="SẢN PHẨM"
+          lineColor="#fff"
+          textColor="#fff"
+          style={{ padding: 0 }}
+          right={
+            <Link
+              href={`/lien-he?san-pham=${product.slug}`}
+              aria-label={`Liên hệ tư vấn ${productName}`}
+              style={{ alignItems: "center", display: "flex", height: 40, justifyContent: "center", width: 40 }}
+            >
+              <Mail color="#fff" size={24} />
+            </Link>
+          }
+        />
       </header>
 
       {/* ── BREADCRUMB ───────────────────────────────────────────────────── */}
@@ -296,7 +257,7 @@ export default function ProductSlugPage() {
             ),
           },
         ].map(({ key, label, content }) => (
-          <div
+          <details
             key={key}
             style={{
               backgroundColor: "#f5f5f5",
@@ -305,11 +266,7 @@ export default function ProductSlugPage() {
               overflow: "hidden",
             }}
           >
-            <button
-              type="button"
-              aria-expanded={openSection === key}
-              aria-controls={`product-section-${key}`}
-              onClick={() => toggleSection(key)}
+            <summary
               style={{
                 width: "100%",
                 padding: "18px 20px",
@@ -322,6 +279,7 @@ export default function ProductSlugPage() {
                 fontWeight: 400,
                 color: "#1a1a1a",
                 cursor: "pointer",
+                listStyle: "none",
                 textAlign: "left",
               }}
             >
@@ -330,19 +288,15 @@ export default function ProductSlugPage() {
                 style={{
                   fontSize: 16,
                   color: "#555",
-                  transition: "transform 0.2s",
-                  transform: openSection === key ? "rotate(180deg)" : "rotate(0deg)",
                   display: "inline-block",
                   lineHeight: 1,
                 }}
               >
                 ﹀
               </span>
-            </button>
-            {openSection === key && (
-              <div id={`product-section-${key}`} style={{ padding: "0 20px 18px" }}>{content}</div>
-            )}
-          </div>
+            </summary>
+            <div style={{ padding: "0 20px 18px" }}>{content}</div>
+          </details>
         ))}
       </section>
 

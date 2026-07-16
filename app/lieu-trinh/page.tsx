@@ -1,11 +1,7 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import CoverImage from "@/app/components/CoverImage";
-import Header from "@/app/components/Header";
-import HamburgerDrawer from "@/app/components/HamburgerDrawer";
+import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
 import { blogPosts } from "@/app/data/blog-posts";
 
@@ -19,18 +15,9 @@ const principles = [
 ];
 
 export default function TreatmentsPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
     <div style={{ backgroundColor: "#fbfaf8", color: "#1a1a1a", fontFamily: "var(--font-nunito), sans-serif", minHeight: "100vh" }}>
-      <HamburgerDrawer open={menuOpen} onClose={() => setMenuOpen(false)} activeLabel="LIỆU TRÌNH" />
-      <Header
-        menuOpen={menuOpen}
-        onToggleMenu={() => setMenuOpen(true)}
-        lineColor={BRAND_COLOR}
-        textColor={BRAND_COLOR}
-        style={{ backgroundColor: "#fff", borderBottom: "1px solid #eee", position: "sticky", top: 0, zIndex: 50 }}
-      />
+      <HeaderWithMenu activeLabel="LIỆU TRÌNH" />
 
       <main>
         <section style={{ backgroundColor: "#fff", borderBottom: "1px solid #eee", padding: "58px 20px 44px" }}>

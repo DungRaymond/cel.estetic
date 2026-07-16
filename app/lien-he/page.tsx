@@ -1,9 +1,5 @@
-"use client";
-
-import { useState } from "react";
 import { Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
-import Header from "@/app/components/Header";
-import HamburgerDrawer from "@/app/components/HamburgerDrawer";
+import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
 import { COMPANY } from "@/app/data/site";
 
@@ -30,18 +26,9 @@ const contactItems = [
 ];
 
 export default function ContactPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
     <div style={{ backgroundColor: "#fbfaf8", color: "#1a1a1a", fontFamily: "var(--font-nunito), sans-serif", minHeight: "100vh" }}>
-      <HamburgerDrawer open={menuOpen} onClose={() => setMenuOpen(false)} activeLabel="LIÊN HỆ" />
-      <Header
-        menuOpen={menuOpen}
-        onToggleMenu={() => setMenuOpen(true)}
-        lineColor={BRAND_COLOR}
-        textColor={BRAND_COLOR}
-        style={{ backgroundColor: "#fff", borderBottom: "1px solid #eee", position: "sticky", top: 0, zIndex: 50 }}
-      />
+      <HeaderWithMenu activeLabel="LIÊN HỆ" />
 
       <main>
         <section style={{ backgroundColor: "#fff", borderBottom: "1px solid #eee", padding: "58px 20px 44px" }}>
