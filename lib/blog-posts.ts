@@ -177,9 +177,7 @@ function rowPayloadFromInput(input: BlogPostInput, existing?: BlogPost) {
   if (input.status === 'published' && !publishedAt) {
     publishedAt = new Date().toISOString();
   }
-  if (input.status === 'draft') {
-    publishedAt = null;
-  }
+  if (input.status !== 'published') {\r\n    publishedAt = null;\r\n  }
 
   return {
     slug: input.slug,
