@@ -1,579 +1,102 @@
 import Link from "next/link";
+import { ArrowUpRight, Award, FlaskConical, Leaf, ShieldCheck } from "lucide-react";
 import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
 
-const BRAND_COLOR = "#080400";
-const BRAND_ORANGE = "#FFFFFF";
+const BLACK = "#080400";
+const BROWN = "#9B704D";
+const SILVER = "#BFBFBF";
+const LIGHT = "#EAEAEA";
 
-// ─── Wave Divider SVG ───────────────────────────────────────────────
-function WaveDivider({ flip = false }: { flip?: boolean }) {
-  return (
-    <div
-      style={{
-        width: "100%",
-        lineHeight: 0,
-        transform: flip ? "scaleY(-1)" : "none",
-        margin: "0",
-      }}
-    >
-      <svg
-        viewBox="0 0 390 28"
-        xmlns="http://www.w3.org/2000/svg"
-        style={{ width: "100%", display: "block" }}
-        preserveAspectRatio="none"
-      >
-        <defs>
-          <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor={BRAND_COLOR} />
-            <stop offset="100%" stopColor={BRAND_ORANGE} />
-          </linearGradient>
-        </defs>
-        <path
-          d="M0,14 C65,28 130,0 195,14 C260,28 325,0 390,14 L390,28 L0,28 Z"
-          fill="url(#waveGrad)"
-        />
-      </svg>
-    </div>
-  );
-}
+const criteria = [
+  { icon: ShieldCheck, number: "01", title: "Hiệu quả có cơ sở", text: "Hiệu quả được kiểm chứng qua tiêu chuẩn nghiên cứu và trải nghiệm thực tế trên nhiều nền da." },
+  { icon: Award, number: "02", title: "Chuẩn mực quốc tế", text: "Sản phẩm đạt chứng nhận từ các tổ chức uy tín, với quy trình kiểm soát chất lượng nghiêm ngặt." },
+  { icon: FlaskConical, number: "03", title: "Khoa học tiên tiến", text: "Công nghệ dược mỹ phẩm hiện đại được chọn lọc để tạo ra giải pháp điều trị có định hướng." },
+  { icon: Leaf, number: "04", title: "Lành tính và phù hợp", text: "Cân bằng giữa hiệu quả và sự an toàn, phù hợp với đặc điểm làn da người Việt." },
+];
 
-// ─── Criterion Card ──────────────────────────────────────────────────
-function CriterionCard({
-  icon,
-  text,
-}: {
-  icon: string;
-  text: string;
-}) {
-  return (
-    <div
-      style={{
-        background: "#FFFFFF",
-        borderRadius: 14,
-        padding: "18px 16px",
-        display: "flex",
-        alignItems: "flex-start",
-        gap: 12,
-        boxShadow: "0 2px 12px rgba(114,56,61,0.07)",
-        border: "1px solid #FFFFFF",
-      }}
-    >
-      <span style={{ fontSize: 22, lineHeight: 1 }}>{icon}</span>
-      <p
-        style={{
-          margin: 0,
-          fontSize: 13.5,
-          lineHeight: 1.6,
-          color: "#080400",
-          fontFamily: "var(--font-nunito), sans-serif",
-        }}
-      >
-        {text}
-      </p>
-    </div>
-  );
-}
-
-// ─── Vision / Mission Row ────────────────────────────────────────────
-function VisionMissionCard({
-  label,
-  icon,
-  text,
-}: {
-  label: string;
-  icon: string;
-  text: string;
-}) {
-  return (
-    <div
-      style={{
-        flex: 1,
-        background: "rgba(255,255,255,0.08)",
-        border: "1px solid rgba(255,255,255,0.18)",
-        borderRadius: 16,
-        padding: "22px 18px",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 8,
-          marginBottom: 12,
-        }}
-      >
-        <span style={{ fontSize: 20 }}>{icon}</span>
-        <span
-          style={{
-            fontSize: 11,
-            fontWeight: 700,
-            letterSpacing: 1.5,
-            color: BRAND_ORANGE,
-            textTransform: "uppercase",
-            fontFamily: "var(--font-nunito), sans-serif",
-          }}
-        >
-          {label}
-        </span>
-      </div>
-      <p
-        style={{
-          margin: 0,
-          fontSize: 14,
-          lineHeight: 1.7,
-          color: "rgba(255,255,255,0.88)",
-          fontFamily: "var(--font-nunito), sans-serif",
-        }}
-      >
-        {text}
-      </p>
-    </div>
-  );
-}
-
-// ─── Main Page ───────────────────────────────────────────────────────
 export default function AboutPage() {
-  const criteria = [
-    { icon: "🌍", text: "Hiệu quả đã được kiểm chứng trên toàn cầu" },
-    { icon: "🏅", text: "Chất lượng đạt chứng nhận từ các tổ chức uy tín quốc tế" },
-    { icon: "🔬", text: "Ứng dụng công nghệ khoa học tiên tiến trong điều trị da" },
-    { icon: "🌿", text: "An toàn, lành tính và phù hợp với làn da người Việt" },
-  ];
-
   return (
-    <div style={{ width: "100%", background: "#FFFFFF", overflowX: "hidden" }}>
-      {/* ── Topbar ── */}
-      <header
-        style={{
-          position: "sticky",
-          top: 0,
-          zIndex: 30,
-          background: BRAND_COLOR,
-          padding: "14px 16px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
-        <HeaderWithMenu
-          activeLabel="GIỚI THIỆU"
-          lineColor="#FFFFFF"
-          textColor="#FFFFFF"
-          overlayZIndex={40}
-          drawerZIndex={50}
-          style={{ padding: 0 }}
-          right={
-            <svg
-              width="26"
-              height="26"
-              viewBox="0 0 26 26"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M5 12 C5 9 11.5 7 13 7 C14.5 7 21 9 21 12"
-                stroke="white"
-                strokeWidth="1.5"
-                fill="none"
-              />
-              <path
-                d="M10.5 11.5 C10.5 8.5 11.5 7 13 7 C14.5 7 15.5 8.5 15.5 11.5"
-                stroke="white"
-                strokeWidth="1.4"
-                fill="none"
-              />
-              <path
-                d="M3.5 12 L5 24 L21 24 L22.5 12 Z"
-                stroke="white"
-                strokeWidth="1.5"
-                fill="none"
-              />
-              <line
-                x1="3.5"
-                y1="19.5"
-                x2="22.5"
-                y2="19.5"
-                stroke="white"
-                strokeWidth="1"
-                strokeOpacity="0.3"
-              />
-              <circle cx="13" cy="21.5" r="1.1" fill="white" fillOpacity="0.35" />
-            </svg>
-          }
-        />
+    <div style={{ background: "#fff", color: BLACK, minHeight: "100vh", overflowX: "hidden" }}>
+      <header style={{ background: BLACK, padding: "13px 20px" }}>
+        <HeaderWithMenu activeLabel="GIỚI THIỆU" lineColor="#fff" textColor="#fff" overlayZIndex={40} drawerZIndex={50} style={{ padding: 0 }} />
       </header>
 
-      {/* ── Breadcrumb ── */}
-      <div
-        style={{
-          padding: "10px 16px",
-          fontSize: 12,
-          color: "#888",
-          fontFamily: "var(--font-nunito), sans-serif",
-        }}
-      >
-        <Link href="/" style={{ color: "#888", textDecoration: "none" }}>
-          Trang chủ
-        </Link>
-        {" › "}
-        <span style={{ color: BRAND_COLOR, fontWeight: 600 }}>Về chúng tôi</span>
-      </div>
-
-      {/* ══════════════════════════════════════════════
-          HERO – GAIA
-      ══════════════════════════════════════════════ */}
-      <section
-        style={{
-          background: `linear-gradient(160deg, #FFFFFF 0%, #FFFFFF 100%)`,
-          padding: "48px 24px 0",
-          textAlign: "center",
-          position: "relative",
-          overflow: "hidden",
-        }}
-      >
-        {/* Decorative circle bg */}
-        <div
-          style={{
-            position: "absolute",
-            top: -60,
-            right: -60,
-            width: 220,
-            height: 220,
-            borderRadius: "50%",
-            background: `radial-gradient(circle, ${BRAND_ORANGE}18, transparent 70%)`,
-            pointerEvents: "none",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            bottom: 20,
-            left: -40,
-            width: 160,
-            height: 160,
-            borderRadius: "50%",
-            background: `radial-gradient(circle, ${BRAND_COLOR}12, transparent 70%)`,
-            pointerEvents: "none",
-          }}
-        />
-
-        <div
-          style={{
-            position: "relative",
-          }}
-        >
-          {/* Eyebrow */}
-          <div
-            style={{
-              display: "inline-block",
-              background: `linear-gradient(90deg, ${BRAND_COLOR}, ${BRAND_ORANGE})`,
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              fontSize: 11,
-              fontWeight: 800,
-              letterSpacing: 3,
-              textTransform: "uppercase",
-              marginBottom: 10,
-              fontFamily: "var(--font-nunito), sans-serif",
-            }}
-          >
-            Nhà phân phối độc quyền
+      <main>
+        <section style={{ background: "#fff", borderBottom: "1px solid #e5e5e5", padding: "clamp(44px, 8vw, 108px) 20px 76px" }}>
+          <div style={{ margin: "0 auto", maxWidth: 1180 }}>
+            <div style={{ alignItems: "flex-start", display: "grid", gap: 44, gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+              <div>
+                <p style={{ color: BROWN, fontSize: 11, fontWeight: 800, letterSpacing: ".22em", margin: "0 0 25px", textTransform: "uppercase" }}>GAIA Cosmeceuticals · Vietnam</p>
+                <h1 style={{ fontFamily: "Arial, Helvetica, sans-serif", fontSize: "clamp(48px, 9vw, 116px)", fontWeight: 800, letterSpacing: "-.075em", lineHeight: .86, margin: 0, maxWidth: 760 }}>
+                  Đẹp hơn<br /><span style={{ color: BROWN }}>từ nền da.</span>
+                </h1>
+              </div>
+              <div style={{ borderLeft: "1px solid #d4d4d4", marginTop: 8, paddingLeft: 25 }}>
+                <p style={{ color: "#777", fontSize: 11, fontWeight: 800, letterSpacing: ".18em", lineHeight: 1.5, margin: "0 0 35px", textTransform: "uppercase" }}>Sứ mệnh<br />& tầm nhìn</p>
+                <p style={{ color: "#4d4d4d", fontSize: 15, lineHeight: 1.75, margin: 0 }}>Dược mỹ phẩm có định hướng. Khoa học, minh bạch và được thiết kế cho làn da Việt.</p>
+              </div>
+            </div>
+            <div style={{ alignItems: "flex-end", borderTop: "1px solid #d8d8d8", display: "flex", gap: 20, justifyContent: "space-between", marginTop: 72, paddingTop: 16 }}>
+              <span style={{ color: "#777", fontSize: 11, letterSpacing: ".16em", textTransform: "uppercase" }}>01 — About Gaia</span>
+              <span style={{ color: SILVER, fontSize: 11, letterSpacing: ".12em" }}>CEL ESTETIC VIETNAM</span>
+            </div>
           </div>
+        </section>
 
-          {/* GAIA wordmark */}
-          <h1
-            style={{
-              margin: "0 0 6px",
-              fontSize: 64,
-              fontWeight: 900,
-              letterSpacing: 0,
-              lineHeight: 1,
-              fontFamily: "var(--font-nunito), sans-serif",
-              background: `linear-gradient(135deg, ${BRAND_COLOR} 0%, ${BRAND_ORANGE} 100%)`,
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            GAIA
-          </h1>
+        <section style={{ background: BLACK, color: "#fff", padding: "clamp(52px, 8vw, 105px) 20px" }}>
+          <div style={{ margin: "0 auto", maxWidth: 1180 }}>
+            <div style={{ display: "grid", gap: "55px 90px", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+              <div>
+                <p style={{ color: BROWN, fontSize: 11, fontWeight: 800, letterSpacing: ".2em", margin: "0 0 22px", textTransform: "uppercase" }}>The point of difference</p>
+                <h2 style={{ fontSize: "clamp(32px, 4vw, 54px)", fontWeight: 500, letterSpacing: "-.05em", lineHeight: 1.02, margin: 0 }}>Một tiêu chuẩn<br />được chọn lọc.</h2>
+              </div>
+              <div>
+                <p style={{ color: "#fff", fontSize: "clamp(19px, 2.3vw, 28px)", fontWeight: 400, letterSpacing: "-.025em", lineHeight: 1.35, margin: 0, maxWidth: 720 }}>Mang trong mình sứ mệnh nâng tầm vẻ đẹp và sức khỏe làn da Việt, Gaia hướng tới việc trở thành thương hiệu dược mỹ phẩm dẫn đầu về chất lượng và sự tin cậy.</p>
+                <p style={{ color: "#a7a3a0", fontSize: 14, lineHeight: 1.85, margin: "26px 0 0", maxWidth: 630 }}>Từ những công thức được nghiên cứu kỹ lưỡng đến trải nghiệm chăm sóc được cá nhân hóa, mỗi lựa chọn đều bắt đầu từ một câu hỏi đơn giản: điều gì thực sự tốt cho làn da?</p>
+              </div>
+            </div>
 
-          <p
-            style={{
-              margin: "0 0 36px",
-              fontSize: 14,
-              color: "#7F7F7F",
-              lineHeight: 1.6,
-              fontFamily: "var(--font-nunito), sans-serif",
-              maxWidth: 300,
-              marginLeft: "auto",
-              marginRight: "auto",
-            }}
-          >
-            Nâng tầm vẻ đẹp và sức khỏe làn da Việt
-          </p>
-        </div>
-      </section>
+            <div style={{ borderTop: "1px solid rgba(255,255,255,.22)", display: "grid", gap: 0, gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", marginTop: 86 }}>
+              {criteria.map(({ icon: Icon, number, title, text }) => (
+                <article key={number} style={{ borderRight: "1px solid rgba(255,255,255,.16)", minHeight: 230, padding: "24px 22px 20px 0" }}>
+                  <div style={{ alignItems: "center", color: BROWN, display: "flex", justifyContent: "space-between", marginBottom: 44 }}>
+                    <span style={{ fontSize: 11, letterSpacing: ".14em" }}>{number}</span>
+                    <Icon size={20} strokeWidth={1.25} />
+                  </div>
+                  <h3 style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.25, margin: "0 0 12px" }}>{title}</h3>
+                  <p style={{ color: "#9b9793", fontSize: 13, lineHeight: 1.65, margin: 0, maxWidth: 220 }}>{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      <WaveDivider />
+        <section style={{ padding: "clamp(58px, 9vw, 110px) 20px" }}>
+          <div style={{ alignItems: "start", display: "grid", gap: "50px 100px", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", margin: "0 auto", maxWidth: 1180 }}>
+            <div>
+              <p style={{ color: BROWN, fontSize: 11, fontWeight: 800, letterSpacing: ".2em", margin: "0 0 18px", textTransform: "uppercase" }}>Our brands</p>
+              <h2 style={{ fontSize: "clamp(32px, 5vw, 60px)", fontWeight: 700, letterSpacing: "-.065em", lineHeight: .95, margin: 0 }}>Khoa học<br />cho làn da.</h2>
+            </div>
+            <div>
+              <div style={{ borderBottom: "1px solid #d4d4d4", paddingBottom: 25 }}>
+                <p style={{ color: BROWN, fontSize: 12, fontWeight: 800, letterSpacing: ".18em", margin: "0 0 12px", textTransform: "uppercase" }}>Celestetic · Belgium</p>
+                <p style={{ color: "#4d4d4d", fontSize: 17, lineHeight: 1.75, margin: 0, maxWidth: 670 }}>Dược mỹ phẩm cao cấp đến từ Bỉ, kết hợp hoạt chất tiên tiến với các liệu trình chăm sóc da chuyên sâu, cá nhân hóa theo từng tình trạng da.</p>
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 25 }}>
+                {["Phục hồi", "Làm sáng", "Chống lão hóa", "Điều trị mụn"].map((item) => <span key={item} style={{ border: "1px solid #bfbfbf", borderRadius: 999, color: "#555", fontSize: 12, padding: "10px 15px" }}>{item}</span>)}
+              </div>
+            </div>
+          </div>
+        </section>
 
-      {/* ══════════════════════════════════════════════
-          SỨ MỆNH & TẦM NHÌN GAIA
-      ══════════════════════════════════════════════ */}
-      <section
-        style={{
-          background: BRAND_COLOR,
-          padding: "40px 20px 48px",
-          color: "#FFFFFF",
-        }}
-      >
-        <div
-          style={{
-            fontSize: 10,
-            fontWeight: 800,
-            letterSpacing: 2.5,
-            textTransform: "uppercase",
-            color: "rgba(255,255,255,0.6)",
-            marginBottom: 6,
-            fontFamily: "var(--font-nunito), sans-serif",
-          }}
-        >
-          Sứ mệnh &amp; Tầm nhìn
-        </div>
-        <h2
-          style={{
-            margin: "0 0 20px",
-            fontSize: 22,
-            fontWeight: 900,
-            color: "#FFFFFF",
-            lineHeight: 1.3,
-            fontFamily: "var(--font-nunito), sans-serif",
-          }}
-        >
-          Thương hiệu dẫn đầu về dược mỹ phẩm tại Việt Nam
-        </h2>
-        <p
-          style={{
-            margin: "0 0 32px",
-            fontSize: 14,
-            lineHeight: 1.8,
-            color: "rgba(255,255,255,0.88)",
-            fontFamily: "var(--font-nunito), sans-serif",
-          }}
-        >
-          Mang trong mình sứ mệnh nâng tầm vẻ đẹp và sức khỏe làn da Việt. Chúng tôi
-          hướng tới việc trở thành thương hiệu dẫn đầu, uy tín về chất lượng bền vững và
-          xây dựng niềm tin thông qua các sản phẩm dược mỹ phẩm an toàn, chất lượng cao.
-          Gaia chính thức ra đời trở thành một thương hiệu uy tín phân phối độc quyền
-          Celestetic tại thị trường Việt Nam.
-        </p>
-
-        {/* 4 criteria */}
-        <div
-          style={{
-            fontSize: 11,
-            fontWeight: 700,
-            letterSpacing: 1.5,
-            textTransform: "uppercase",
-            color: BRAND_ORANGE,
-            marginBottom: 14,
-            fontFamily: "var(--font-nunito), sans-serif",
-          }}
-        >
-          4 Tiêu chí tuyển chọn thương hiệu
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          {criteria.map((c) => (
-            <CriterionCard key={c.text} icon={c.icon} text={c.text} />
-          ))}
-        </div>
-      </section>
-
-      <WaveDivider flip />
-
-      {/* ══════════════════════════════════════════════
-          CELESTETIC SECTION
-      ══════════════════════════════════════════════ */}
-      <section style={{ background: "#FFFFFF", padding: "48px 20px 0" }}>
-        {/* Brand badge */}
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 8,
-            background: "#FFFFFF",
-            border: `1px solid ${BRAND_COLOR}30`,
-            borderRadius: 24,
-            padding: "6px 14px",
-            marginBottom: 18,
-          }}
-        >
-          <span
-            style={{
-              width: 8,
-              height: 8,
-              borderRadius: "50%",
-              background: `linear-gradient(135deg, ${BRAND_COLOR}, ${BRAND_ORANGE})`,
-              display: "inline-block",
-            }}
-          />
-          <span
-            style={{
-              fontSize: 10,
-              fontWeight: 700,
-              letterSpacing: 2,
-              textTransform: "uppercase",
-              color: BRAND_COLOR,
-              fontFamily: "var(--font-nunito), sans-serif",
-            }}
-          >
-            Thương hiệu flagship
-          </span>
-        </div>
-
-        <h2
-          style={{
-            margin: "0 0 6px",
-            fontSize: 26,
-            fontWeight: 900,
-            letterSpacing: 0,
-            color: "#080400",
-            fontFamily: "var(--font-nunito), sans-serif",
-          }}
-        >
-          CELESTETIC
-        </h2>
-        <div
-          style={{
-            fontSize: 12,
-            color: "#888",
-            marginBottom: 18,
-            fontFamily: "var(--font-nunito), sans-serif",
-            fontStyle: "italic",
-          }}
-        >
-          Dược mỹ phẩm cao cấp · Xuất xứ Bỉ
-        </div>
-
-        {/* Thin gradient rule */}
-        <div
-          style={{
-            height: 2,
-            borderRadius: 2,
-            background: `linear-gradient(90deg, ${BRAND_COLOR}, ${BRAND_ORANGE}, transparent)`,
-            marginBottom: 20,
-          }}
-        />
-
-        <p
-          style={{
-            margin: "0 0 32px",
-            fontSize: 14,
-            lineHeight: 1.8,
-            color: "#444",
-            fontFamily: "var(--font-nunito), sans-serif",
-          }}
-        >
-          CELESTETIC Việt Nam là thương hiệu dược mỹ phẩm cao cấp đến từ Bỉ. Chúng tôi
-          cam kết cung cấp các giải pháp chăm sóc da chuyên sâu với các hoạt chất tiên
-          tiến đạt tiêu chuẩn an toàn quốc tế, đồng thời cá nhân hóa theo từng tình
-          trạng da. CELESTETIC Việt Nam đồng hành cùng bác sĩ và đối tác nhằm mang lại
-          hiệu quả điều trị tối ưu và bền vững.
-        </p>
-      </section>
-
-      {/* Vision & Mission cards */}
-      <section
-        style={{
-          background: "#080400",
-          padding: "36px 20px 48px",
-        }}
-      >
-        <div
-          style={{
-            fontSize: 10,
-            fontWeight: 800,
-            letterSpacing: 2.5,
-            textTransform: "uppercase",
-            color: "rgba(255,255,255,0.4)",
-            marginBottom: 18,
-            fontFamily: "var(--font-nunito), sans-serif",
-          }}
-        >
-          CELESTETIC — Định hướng
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          <VisionMissionCard
-            icon="🔭"
-            label="Tầm nhìn"
-            text="Trở thành thương hiệu dược mỹ phẩm cao cấp hàng đầu tại Việt Nam, tiên phong mang đến các giải pháp chăm sóc da chuyên sâu đạt chuẩn quốc tế, giúp nâng tầm chất lượng làn da và sự tự tin cho khách hàng."
-          />
-          <VisionMissionCard
-            icon="💡"
-            label="Sứ mệnh"
-            text="Mang đến sự chăm sóc vượt trội, bắt nguồn từ khoa học — được chứng minh bằng kết quả với sự minh bạch tuyệt đối."
-          />
-        </div>
-      </section>
-
-      {/* ── CTA strip ── */}
-      <section
-        style={{
-          background: `linear-gradient(90deg, ${BRAND_COLOR}, ${BRAND_ORANGE})`,
-          padding: "28px 20px",
-          textAlign: "center",
-        }}
-      >
-        <p
-          style={{
-            margin: "0 0 16px",
-            fontSize: 15,
-            fontWeight: 700,
-            color: "#FFFFFF",
-            fontFamily: "var(--font-nunito), sans-serif",
-          }}
-        >
-          Trải nghiệm sản phẩm ngay hôm nay
-        </p>
-        <div style={{ display: "flex", gap: 10, justifyContent: "center" }}>
-          <Link
-            href="/san-pham"
-            style={{
-              display: "inline-block",
-              background: "#FFFFFF",
-              color: BRAND_COLOR,
-              fontWeight: 800,
-              fontSize: 13,
-              padding: "12px 24px",
-              borderRadius: 28,
-              textDecoration: "none",
-              letterSpacing: 0.5,
-              fontFamily: "var(--font-nunito), sans-serif",
-            }}
-          >
-            XEM SẢN PHẨM
-          </Link>
-          <a
-            href="/lien-he"
-            style={{
-              display: "inline-block",
-              background: "rgba(255,255,255,0.15)",
-              color: "#FFFFFF",
-              fontWeight: 700,
-              fontSize: 13,
-              padding: "12px 24px",
-              borderRadius: 28,
-              textDecoration: "none",
-              border: "1.5px solid rgba(255,255,255,0.5)",
-              letterSpacing: 0.5,
-              fontFamily: "var(--font-nunito), sans-serif",
-            }}
-          >
-            LIÊN HỆ
-          </a>
-        </div>
-      </section>
-
-      {/* ── Footer ── */}
+        <section style={{ background: "#EAEAEA", padding: "48px 20px" }}>
+          <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: 20, justifyContent: "space-between", margin: "0 auto", maxWidth: 1180 }}>
+            <p style={{ color: BLACK, fontSize: 18, fontWeight: 500, letterSpacing: "-.02em", margin: 0 }}>Bắt đầu từ một nền da khỏe.</p>
+            <Link href="/san-pham" style={{ alignItems: "center", color: BLACK, display: "inline-flex", fontSize: 12, fontWeight: 800, gap: 8, letterSpacing: ".12em", textDecoration: "none", textTransform: "uppercase" }}>Khám phá sản phẩm <ArrowUpRight size={16} /></Link>
+          </div>
+        </section>
+      </main>
       <SiteFooter />
     </div>
   );

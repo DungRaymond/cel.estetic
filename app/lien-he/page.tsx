@@ -27,7 +27,7 @@ const contactItems = [
 
 export default function ContactPage() {
   return (
-    <div style={{ backgroundColor: "#FFFFFF", color: "#080400", fontFamily: "var(--font-nunito), sans-serif", minHeight: "100vh" }}>
+    <div style={{ backgroundColor: "#FFFFFF", color: "#080400", fontFamily: "Arial, Helvetica, sans-serif", minHeight: "100vh" }}>
       <HeaderWithMenu activeLabel="LIÊN HỆ" />
 
       <main>

@@ -68,7 +68,7 @@ export default async function BlogPostPage({ params }: Props) {
       style={{
         backgroundColor: "#FFFFFF",
         color: "#080400",
-        fontFamily: "var(--font-nunito), sans-serif",
+        fontFamily: "Arial, Helvetica, sans-serif",
         minHeight: "100vh",
       }}
     >

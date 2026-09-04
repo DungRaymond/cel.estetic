@@ -262,7 +262,7 @@ const DesktopHome = ({
       style={{
         backgroundColor: "#FFFFFF",
         color: "#080400",
-        fontFamily: "var(--font-nunito), sans-serif",
+        fontFamily: "Arial, Helvetica, sans-serif",
         minHeight: "100vh",
       }}
     >
@@ -636,7 +636,7 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
         style={{
           width: "100%",
           overflowX: "hidden",
-          fontFamily: "var(--font-nunito), sans-serif",
+          fontFamily: "Arial, Helvetica, sans-serif",
           color: "#080400",
           backgroundColor: "#FFFFFF",
         }}

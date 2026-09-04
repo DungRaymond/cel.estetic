@@ -83,19 +83,6 @@ export function UploadcareImageField({ value, onChange }: Props) {
         />
       </div>
 
-      <textarea
-        value={value}
-        onChange={(event) => {
-          const nextUrl = event.target.value;
-          setImageSize(extractSize(nextUrl));
-          onChange(nextUrl);
-        }}
-        placeholder="Dán URL ảnh Uploadcare hoặc URL ảnh khác..."
-        rows={3}
-        spellCheck={false}
-        className="w-full resize-y rounded-xl border border-[#ded4cc] bg-white px-3 py-2.5 font-mono text-xs leading-6 text-[#332d2a] outline-none transition focus:border-[#9a7768] focus:ring-2 focus:ring-[#f1e5de]"
-      />
-
       <div className="flex flex-wrap items-center gap-3">
         <label className="text-xs font-semibold text-[#6f625b]">Kích thước preview</label>
         <input

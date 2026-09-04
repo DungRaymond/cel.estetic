@@ -124,7 +124,7 @@ function ProductsContent() {
       style={{
         backgroundColor: "#FFFFFF",
         color: "#080400",
-        fontFamily: "var(--font-nunito), sans-serif",
+        fontFamily: "Arial, Helvetica, sans-serif",
         minHeight: "100vh",
         overflowX: "hidden",
         width: "100%",

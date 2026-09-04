@@ -13,7 +13,7 @@ export default async function BlogPage() {
   const posts = postsFromRepository.slice(1);
 
   return (
-    <div style={{ backgroundColor: "#FFFFFF", color: "#080400", fontFamily: "var(--font-nunito), sans-serif", minHeight: "100vh" }}>
+    <div style={{ backgroundColor: "#FFFFFF", color: "#080400", fontFamily: "Arial, Helvetica, sans-serif", minHeight: "100vh" }}>
       <HeaderWithMenu activeLabel="KIẾN THỨC CHĂM DA" />
 
       <main>

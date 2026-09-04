@@ -49,7 +49,7 @@ export function BlogPostForm({ mode, id, initialPost }: Props) {
       {state && !state.ok && <div style={noticeError}>{state.error}</div>}
       {state && state.ok && <div style={noticeSuccess}>Đã lưu nội dung thành công.</div>}
 
-      <div style={{ display: 'grid', gap: 30, gridTemplateColumns: 'minmax(0, 1fr) minmax(270px, 330px)' }}>
+      <div style={{ display: 'grid', gap: 30, gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))' }}>
         <div style={{ display: 'grid', gap: 22 }}>
           <div style={sectionTitle}><span>01</span><div><b>Thông tin bài viết</b><small>Title, slug và thông tin hiển thị</small></div></div>
           <Field label="Tiêu đề"><input name="title" value={title} onChange={(e) => change(setTitle)(e.target.value)} required className={inputClass} /></Field>
@@ -83,7 +83,7 @@ export function BlogPostForm({ mode, id, initialPost }: Props) {
 
 function LivePreview({ title, tag, desc, image, gradient, readTime, intro, sections }: { title: string; tag: string; desc: string; image: string; gradient: string; readTime: string; intro: string; sections: BlogSection[] }) {
   return (
-    <aside style={{ alignSelf: 'start', background: '#EAEAEA', border: '1px solid #EAEAEA', borderRadius: 20, overflow: 'hidden', position: 'sticky', top: 22 }}>
+    <aside style={{ alignSelf: 'start', background: '#EAEAEA', border: '1px solid #EAEAEA', borderRadius: 20, overflow: 'hidden', position: 'static', top: 22 }}>
       <div style={{ alignItems: 'center', borderBottom: '1px solid #EAEAEA', color: '#7F7F7F', display: 'flex', fontSize: 11, fontWeight: 900, gap: 8, letterSpacing: '0.12em', padding: '14px 16px', textTransform: 'uppercase' }}><Eye size={15} /> Preview bài viết</div>
       <div style={{ background: gradient || '#BFBFBF', minHeight: 170, overflow: 'hidden', position: 'relative' }}>
         {image && <div style={{ backgroundImage: `url("${image}")`, backgroundPosition: 'center', backgroundSize: 'cover', inset: 0, position: 'absolute' }} />}

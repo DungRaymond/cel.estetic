@@ -51,7 +51,7 @@ const RelatedProductCard = ({ p }: { p: ProductData }) => (
 
 // ─── NOT FOUND PAGE ──────────────────────────────────────────────────────────
 const NotFoundPage = () => (
-  <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-nunito), sans-serif", padding: 32, textAlign: "center" }}>
+  <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: "Arial, Helvetica, sans-serif", padding: 32, textAlign: "center" }}>
     <p style={{ fontSize: 48, margin: "0 0 16px" }}>🔍</p>
     <h1 style={{ fontSize: 20, fontWeight: 700, margin: "0 0 12px" }}>Không tìm thấy sản phẩm</h1>
     <p style={{ fontSize: 14, color: "#888", margin: "0 0 24px" }}>Sản phẩm bạn tìm kiếm không tồn tại hoặc đã bị gỡ.</p>
@@ -102,7 +102,7 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
       style={{
         width: "100%",
         overflowX: "hidden",
-        fontFamily: "var(--font-nunito), sans-serif",
+        fontFamily: "Arial, Helvetica, sans-serif",
         color: "#080400",
         backgroundColor: "#FFFFFF",
       }}
