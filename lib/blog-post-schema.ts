@@ -8,9 +8,7 @@ const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const blogSectionSchema = z.object({
   heading: z.string().trim().min(1, 'Tiêu đề phần không được để trống'),
   body: z.string().trim().min(1, 'Nội dung phần không được để trống'),
-  image: z.string().trim().optional().refine((value) => value === '' || /^https?:\/\/.+/i.test(value), {
-    message: 'URL ảnh phần không hợp lệ',
-  }),
+  image: z.string().trim().optional(),
 });
 export type BlogSection = z.infer<typeof blogSectionSchema>;
 
