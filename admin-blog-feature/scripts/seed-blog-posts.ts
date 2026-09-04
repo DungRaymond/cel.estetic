@@ -9,7 +9,7 @@
  * Cần trong env: NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
  */
 import { createClient } from '@supabase/supabase-js';
-import { blogPosts } from '../app/data/blog-posts';
+import { blogPosts } from '@/app/data/blog-posts';
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;

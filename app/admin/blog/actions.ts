@@ -41,6 +41,7 @@ function inputFromFormData(formData: FormData) {
 }
 
 function revalidateBlogPaths(slug?: string) {
+  revalidatePath('/');
   revalidatePath('/blog');
   if (slug) revalidatePath(`/blog/${slug}`);
 }

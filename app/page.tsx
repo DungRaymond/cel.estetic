@@ -2,11 +2,11 @@ import HomeClient, {
   type HomeBlogPost,
   type HomeProduct,
 } from "@/app/components/HomeClient";
-import { blogPosts } from "@/app/data/blog-posts";
+import { getPublishedBlogPosts } from "@/lib/blog-posts";
 import productsData from "@/app/data/danh-sach.json";
 import type { ProductData } from "@/app/data/products";
 
-export default function HomePage() {
+export default async function HomePage() {
   const products: HomeProduct[] = (productsData as ProductData[])
     .slice(0, 8)
     .map((product) => ({
@@ -18,6 +18,7 @@ export default function HomePage() {
       usage: product.usage.slice(0, 1),
     }));
 
+  const blogPosts = await getPublishedBlogPosts();
   const posts: HomeBlogPost[] = blogPosts.map((post) => ({
     slug: post.slug,
     tag: post.tag,
