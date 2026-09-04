@@ -35,7 +35,7 @@ export function SectionsEditor({ sections, onChange }: Props) {
               <button type="button" onClick={() => remove(index)} style={{ ...iconButton, color: '#a65252' }} aria-label="Xóa phần"><Trash2 size={15} /></button>
             </div>
           </div>
-          <input value={section.heading} onChange={(e) => update(index, { heading: e.target.value })} placeholder="Tiêu đề phần" className={inputClass} style={{ fontFamily: 'Georgia, Times New Roman, serif', fontSize: 18, marginBottom: 10 }} />
+          <input value={section.heading} onChange={(e) => update(index, { heading: e.target.value })} placeholder="Tiêu đề phần" className={inputClass} style={{ fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 18, marginBottom: 10 }} />
           <textarea value={section.body} onChange={(e) => update(index, { body: e.target.value })} placeholder="Nội dung phần..." rows={5} className={inputClass} style={{ lineHeight: 1.65, marginBottom: 14 }} />
           <div style={{ borderTop: '1px solid #eee5de', paddingTop: 14 }}>
             <div style={{ alignItems: 'center', color: '#857a72', display: 'flex', fontSize: 11, fontWeight: 800, gap: 7, letterSpacing: '0.08em', marginBottom: 9, textTransform: 'uppercase' }}><ImagePlus size={14} /> Ảnh minh họa</div>

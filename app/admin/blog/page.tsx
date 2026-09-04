@@ -40,7 +40,7 @@ export default async function AdminBlogListPage() {
               {/* <Sparkles size={15} strokeWidth={1.8} /> */}
               Content studio
             </div>
-            <h1 style={{ color: '#2e2926', fontFamily: 'Georgia, Times New Roman, serif', fontSize: 'clamp(42px, 7vw, 72px)', fontWeight: 400, letterSpacing: '-0.055em', lineHeight: 0.96, margin: '18px 0 16px' }}>
+            <h1 style={{ color: '#2e2926', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 'clamp(42px, 7vw, 72px)', fontWeight: 400, letterSpacing: '-0.055em', lineHeight: 0.96, margin: '18px 0 16px' }}>
               Journal éditorial
             </h1>
             <p style={{ color: '#7c746d', fontSize: 15, lineHeight: 1.7, margin: 0, maxWidth: 480 }}>
@@ -66,7 +66,7 @@ export default async function AdminBlogListPage() {
             <div key={label} style={{ background: '#fff', border: '1px solid #ebe5df', borderRadius: 18, display: 'flex', justifyContent: 'space-between', padding: '19px 20px' }}>
               <div>
                 <p style={{ color: '#918981', fontSize: 11, fontWeight: 800, letterSpacing: '0.12em', margin: '0 0 11px', textTransform: 'uppercase' }}>{label}</p>
-                <p style={{ color: '#302a27', fontFamily: 'Georgia, Times New Roman, serif', fontSize: 31, lineHeight: 1, margin: 0 }}>{value}</p>
+                <p style={{ color: '#302a27', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 31, lineHeight: 1, margin: 0 }}>{value}</p>
               </div>
               <Icon color={accent} size={21} strokeWidth={1.7} />
             </div>
@@ -76,14 +76,14 @@ export default async function AdminBlogListPage() {
         {posts.length === 0 ? (
           <section style={{ background: '#fff', border: '1px solid #ebe5df', borderRadius: 22, padding: '76px 24px', textAlign: 'center' }}>
             <BookOpen color="#9a7768" size={30} strokeWidth={1.5} />
-            <h2 style={{ color: '#332d2a', fontFamily: 'Georgia, Times New Roman, serif', fontSize: 30, fontWeight: 400, margin: '18px 0 9px' }}>Chưa có bài viết</h2>
+            <h2 style={{ color: '#332d2a', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 30, fontWeight: 400, margin: '18px 0 9px' }}>Chưa có bài viết</h2>
             <p style={{ color: '#89817a', fontSize: 14, margin: '0 auto 22px' }}>Bắt đầu xây dựng bài viết đầu tiên cho Journal.</p>
             <Link href="/admin/blog/new" style={{ color: '#72383d', fontSize: 13, fontWeight: 800, textDecoration: 'none' }}>Tạo bài viết <ArrowUpRight size={14} style={{ verticalAlign: 'middle' }} /></Link>
           </section>
         ) : (
           <section>
             <div style={{ alignItems: 'center', display: 'flex', justifyContent: 'space-between', marginBottom: 14 }}>
-              <h2 style={{ color: '#3b3430', fontFamily: 'Georgia, Times New Roman, serif', fontSize: 25, fontWeight: 400, margin: 0 }}>Tất cả bài viết</h2>
+              <h2 style={{ color: '#3b3430', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 25, fontWeight: 400, margin: 0 }}>Tất cả bài viết</h2>
               <span style={{ color: '#9a918a', fontSize: 12 }}>{posts.length} stories</span>
             </div>
 
@@ -107,7 +107,7 @@ export default async function AdminBlogListPage() {
 
                     <div style={{ display: 'flex', flex: 1, flexDirection: 'column', padding: '19px 19px 18px' }}>
                       <p style={{ color: '#9a7768', fontSize: 10, fontWeight: 900, letterSpacing: '0.13em', margin: '0 0 11px', textTransform: 'uppercase' }}>{post.tag || 'Chưa phân loại'}</p>
-                      <h3 style={{ color: '#332d2a', fontFamily: 'Georgia, Times New Roman, serif', fontSize: 23, fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.14, margin: 0 }}>{post.title}</h3>
+                      <h3 style={{ color: '#332d2a', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 23, fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.14, margin: 0 }}>{post.title}</h3>
                       <p style={{ color: '#817972', display: '-webkit-box', fontSize: 13, lineHeight: 1.55, margin: '12px 0 17px', overflow: 'hidden', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2 }}>{post.desc}</p>
                       <div style={{ alignItems: 'center', borderTop: '1px solid #f0ebe6', color: '#a09790', display: 'flex', fontSize: 11, justifyContent: 'space-between', marginTop: 'auto', paddingTop: 13 }}>
                         <span>Cập nhật {formatDate(post.updatedAt)}</span>

@@ -23,7 +23,7 @@ export default async function EditBlogPostPage({ params }: { params: Promise<{ i
                 {/* <Sparkles size={14} strokeWidth={1.8} /> */}
                 Edit story
               </div>
-              <h1 style={{ color: '#302a27', fontFamily: 'Georgia, Times New Roman, serif', fontSize: 'clamp(40px, 6vw, 62px)', fontWeight: 400, letterSpacing: '-0.05em', lineHeight: 0.98, margin: '15px 0 12px' }}>
+              <h1 style={{ color: '#302a27', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 'clamp(40px, 6vw, 62px)', fontWeight: 400, letterSpacing: '-0.05em', lineHeight: 0.98, margin: '15px 0 12px' }}>
                 Chỉnh sửa bài viết
               </h1>
               <p style={{ color: '#837a73', fontSize: 14, lineHeight: 1.7, margin: 0, maxWidth: 620 }}>

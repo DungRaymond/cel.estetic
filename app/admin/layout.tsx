@@ -6,7 +6,7 @@ import Link from 'next/link';
 // group khác, di chuyển file này cho phù hợp.
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-900">
+    <div className="min-h-screen bg-neutral-50 text-neutral-900" style={{ fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif' }}>
       <header className="border-b border-neutral-200 bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <Link href="/admin/blog" className="font-semibold">
