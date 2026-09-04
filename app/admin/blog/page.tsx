@@ -122,5 +122,6 @@ export default async function AdminBlogListPage() {
         )}
       </div>
     </main>
+    
   );
 }
