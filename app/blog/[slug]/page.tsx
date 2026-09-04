@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CoverImage from "@/app/components/CoverImage";
 import SiteFooter from "@/app/components/SiteFooter";
-import { blogPosts, getBlogPost } from "@/app/data/blog-posts";
+import { blogPosts } from "@/app/data/blog-posts";
+import { getPublishedBlogPostBySlug } from "@/lib/blog-posts";
 import { SITE_URL } from "@/app/data/site";
 
 const BRAND_COLOR = "#72383D";
@@ -17,7 +18,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogPost(slug);
+  const post = await getPublishedBlogPostBySlug(slug);
 
   if (!post) {
     return {
@@ -58,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = getBlogPost(slug);
+  const post = await getPublishedBlogPostBySlug(slug);
 
   if (!post) notFound();
 

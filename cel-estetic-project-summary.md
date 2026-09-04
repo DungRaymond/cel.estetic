@@ -1,86 +1,112 @@
-# Cel.estetic Project Summary
+# CEL ESTETIC — PROJECT SUMMARY
 
-## Overview
+## Mục tiêu
 
-Celestetic Vietnam is a static-first Next.js App Router website operated by GAIA Cosmeceuticals, the exclusive Celestetic distributor in Vietnam.
+Handoff cho Claude: xây trang quản trị chỉnh sửa blog và lưu vào Supabase, giữ nguyên public routes và slug. `app/data/blog-posts.ts` hiện là seed/fallback tĩnh, không phải database lâu dài.
 
-- Domain: `https://www.celestetic.vn`
-- Stack: Next.js 16.2.4, React 19.2.4, TypeScript, Tailwind CSS 4
-- Main color: `#72383D`
-- Content model: local JSON/TypeScript data, no backend or CMS
-- Validation: Node tests, ESLint, TypeScript production build, GitHub Actions CI
+## Project
 
-## Routes
+- Next.js App Router + TypeScript + React.
+- Public routes: `/`, `/blog`, `/blog/[slug]`, `/san-pham`, `/san-pham/[slug]`, `/lieu-trinh`, `/gioi-thieu`, `/lien-he`, `/ho-tro/[slug]`, `/gaia-cosmetics-vietnam`.
+- Shared UI: `app/components/`; CSS: `app/globals.css`; assets: `public/`.
+- Static data: `app/data/blog-posts.ts`, `products.ts`, `support-pages.ts`, `site.ts`, `danh-sach.json`.
+- Content tests: `tests/content.test.mjs`.
+- Đọc `node_modules/next/dist/docs/` trước khi dùng API Next mới theo `AGENTS.md`.
+- Không đổi URL public/slug nếu chưa có migration.
 
-| Route | Purpose |
-|---|---|
-| `/` | Responsive homepage |
-| `/gioi-thieu` | GAIA and Celestetic introduction |
-| `/san-pham` | Searchable and filterable product catalog |
-| `/san-pham/[slug]` | Static product detail pages |
-| `/lieu-trinh` | Treatment overview |
-| `/blog` | Skincare knowledge index |
-| `/blog/[slug]` | Static blog articles |
-| `/gaia-cosmetics-vietnam` | Distributor and agency cooperation |
-| `/lien-he` | Official contact information |
-| `/ho-tro/[slug]` | FAQ and customer policies |
-| `/robots.txt` | Generated crawler rules |
-| `/sitemap.xml` | Static, product, blog, support and image sitemap entries |
+## Blog data hiện tại
 
-## Data Sources
+Nguồn: `app/data/blog-posts.ts`.
 
-- `app/data/danh-sach.json`: six Celestetic products.
-- `app/data/blog-posts.ts`: seven skincare and treatment articles.
-- `app/data/site.ts`: canonical company details, navigation and footer links.
-- `app/data/support-pages.ts`: FAQ, shipping, privacy, returns and payment content.
-- `info-data.txt`: owner-provided source copy used to enrich matching products.
+    {
+      id: number,
+      slug: string,
+      tag: string,
+      title: string,
+      desc: string,
+      gradient: string,
+      image: string,
+      readTime: string,
+      intro: string,
+      sections: Array<{ heading: string; body: string }>
+    }
 
-Product categories are explicit: `Perfect`, `Peel`, and `Ampoule`. Product filters use this field instead of inferring categories from product names.
+Field semantics:
 
-## Shared UI
+- `id`: legacy numeric id; migrate thành `legacy_id`, thêm UUID primary key.
+- `slug`: unique kebab-case không dấu; không tự đổi theo title sau khi đã tồn tại.
+- `tag`: nhãn/chuyên mục, thường uppercase tiếng Việt.
+- `title`: tiêu đề; `desc`: mô tả ngắn card/listing/SEO.
+- `gradient`: CSS gradient fallback/overlay, không phải HTML.
+- `image`: cover URL ngoài (có Uploadcare), cho phép rỗng để fallback gradient.
+- `readTime`: chuỗi tương thích, ví dụ `4 phút đọc`.
+- `intro`: đoạn mở đầu.
+- `sections`: array tuần tự; mỗi item chỉ có `heading` và `body`; body là plain text.
 
-- `Header`, `HamburgerButton`, and `HamburgerDrawer`: accessible site navigation.
-- `CoverImage`: optimized local/Uploadcare images through `next/image`.
-- `SiteFooter`: shared legal/contact details, Bộ Công Thương badge and support navigation.
-- `HeaderWithMenu`: self-contained menu header for server-rendered support pages.
+Post mẫu: slug `da-mong-yeu-nen-dung-gi`, tag `PHỤC HỒI DA`, title `DA MỎNG YẾU NÊN DÙNG GÌ?`, readTime `4 phút đọc`, gồm 4 sections: `Dấu hiệu da đang yếu`, `Nên ưu tiên thành phần nào?`, `Cách dùng an toàn`, `Nên tránh tạm thời`.
 
-The hamburger supports Escape-to-close, restores focus, locks background scrolling, exposes dialog/expanded ARIA state, and submits product searches to `/san-pham?q=...`.
+Database mapping: `description -> desc`, `image_url -> image`, `read_time -> readTime`. Adapter luôn trả camelCase cho UI.
 
-## Product Experience
+## Supabase
 
-The product catalog supports text search and category filters at mobile and desktop sizes. Product detail pages provide description, results, ingredients, benefits, usage instructions and related products.
+Bảng `public.blog_posts` nên có:
 
-The site is a consultation catalog, not a checkout system. Calls to action use the official phone/contact route; no fake cart, pricing, stock or payment UI is shown.
+    id uuid primary key default gen_random_uuid()
+    legacy_id integer
+    slug text not null unique
+    tag text not null default ''
+    title text not null
+    description text not null default ''
+    gradient text not null default ''
+    image_url text not null default ''
+    read_time text not null default ''
+    intro text not null default ''
+    sections jsonb not null default '[]'::jsonb
+    status text not null default 'draft'
+      check (status in ('draft', 'published', 'archived'))
+    published_at timestamptz
+    created_at timestamptz not null default now()
+    updated_at timestamptz not null default now()
 
-Unknown product and support slugs are rejected with static 404 behavior through `dynamicParams = false`.
+Thêm indexes status/published_at/updated_at và trigger updated_at. Bật RLS: public chỉ select `published`; write chỉ qua authenticated admin/server route. Service-role key chỉ ở server.
 
-## SEO
+    type BlogSection = { heading: string; body: string };
+    type BlogPost = {
+      id: string | number; slug: string; tag: string; title: string;
+      desc: string; gradient: string; image: string; readTime: string;
+      intro: string; sections: BlogSection[];
+      status?: 'draft' | 'published' | 'archived';
+    };
 
-- Root and route-level metadata with canonical URLs.
-- Open Graph and Twitter metadata.
-- Organization and Product JSON-LD.
-- Product/blog static params.
-- Sitemap entries for every public route plus product/blog images.
-- Sitemap last updated: 2026-07-14.
+## Admin editor
 
-## Company Data
+Routes gợi ý: `/admin/blog`, `/admin/blog/new`, `/admin/blog/[id]`; cần auth + authorization.
 
-Canonical company data is stored only in `app/data/site.ts`:
+Editor sửa được title, slug (generate nhưng cho override), tag, desc, image URL + preview, gradient, read time, intro, sections động (thêm/xóa/sửa/đổi thứ tự), status.
 
-- CÔNG TY TNHH TM & DV GAIA VIỆT NAM
-- Lô TT16-11, KĐT Văn Phú, P. Phú La, Q. Hà Đông, TP Hà Nội
-- 0932471988
-- info@gaiacosmetics.vn
+UX: list title/tag/status/updated_at/slug; create/edit/save draft/publish/archive; field validation; duplicate-slug error; dirty-form warning; success/error state; không mất form khi save lỗi.
 
-Unknown tax information and unverified social/payment links are intentionally not displayed.
+Body giữ plain text, newline bằng CSS/text nodes. Không dùng `dangerouslySetInnerHTML`. Rich text/Markdown chỉ khi có sanitizer, renderer và migration đồng bộ.
 
-## Commands
+## Implementation boundary
 
-```bash
-npm run dev
-npm test
-npm run lint
-npm run build
-```
+- Tạo `lib/blog-posts.ts` repository/adapter.
+- Tạo `lib/supabase/server.ts`, `lib/supabase/client.ts`, `lib/blog-post-schema.ts`.
+- Public đọc ở server component để SEO/credentials; mutation dùng server action hoặc route handler.
+- Env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`; không commit secrets.
+- Public query lọc status published ở data layer.
+- Sau mutation revalidate `/blog` và `/blog/[slug]` theo API version Next hiện tại.
+- Chưa có Supabase config thì fallback có chủ đích về seed, không làm build/dev crash.
+- Validate cả client/server: title bắt buộc; slug lowercase kebab-case không dấu + unique; URL ảnh hợp lệ hoặc rỗng; sections array với heading/body string; status đúng enum; gradient không render HTML.
 
-CI runs install, tests, lint and production build for pushes to `main` and pull requests.
+## Migration/checklist
+
+1. SQL migration + RLS + updated-at trigger.
+2. Seed toàn bộ `app/data/blog-posts.ts`, giữ legacy_id.
+3. Chuyển public data access sang repository, giữ nguyên public shape.
+4. Kiểm tra mọi slug, not-found, ảnh/gradient fallback.
+5. Xây admin list/create/edit, reorder sections và publish flow.
+6. Auth/authorization, validation, duplicate slug, revalidation.
+7. Chạy content tests, lint/typecheck/build và kiểm tra trực quan blog routes.
+
+Không sửa products, support pages hoặc visual identity trong task blog editor.

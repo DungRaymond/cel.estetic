@@ -3,13 +3,14 @@ import { ArrowRight, BookOpen } from "lucide-react";
 import CoverImage from "@/app/components/CoverImage";
 import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
-import { blogPosts } from "@/app/data/blog-posts";
+import { getPublishedBlogPosts } from "@/lib/blog-posts";
 
 const BRAND_COLOR = "#72383D";
 
-export default function BlogPage() {
-  const featured = blogPosts[0];
-  const posts = blogPosts.slice(1);
+export default async function BlogPage() {
+  const postsFromRepository = await getPublishedBlogPosts();
+  const featured = postsFromRepository[0];
+  const posts = postsFromRepository.slice(1);
 
   return (
     <div style={{ backgroundColor: "#fbfaf8", color: "#1a1a1a", fontFamily: "var(--font-nunito), sans-serif", minHeight: "100vh" }}>
