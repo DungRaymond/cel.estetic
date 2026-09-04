@@ -12,7 +12,7 @@ type Props = {
 /**
  * Upload trực tiếp từ trình duyệt lên Uploadcare (REST base upload API),
  * không cần thêm package npm nào. Sau khi upload xong, lưu URL CDN
- * (https://ucarecdn.com/<uuid>/) vào field `image` — URL này được submit
+ * (https://4e570zq8og.ucarecd.net/<uuid>/) vào field `image` — URL này được submit
  * cùng toàn bộ nội dung bài viết qua server action, lưu vào Supabase.
  *
  * Yêu cầu: NEXT_PUBLIC_UPLOADCARE_PUBLIC_KEY trong .env (khóa public, an
@@ -47,7 +47,7 @@ export function UploadcareImageField({ value, onChange }: Props) {
       const data = (await res.json()) as { file?: string };
       if (!data.file) throw new Error('Không nhận được file id từ Uploadcare.');
 
-      onChange(`https://ucarecdn.com/${data.file}/`);
+      onChange(`https://4e570zq8og.ucarecd.net/${data.file}/-/preview/`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Upload thất bại, thử lại.');
     } finally {
@@ -81,7 +81,7 @@ export function UploadcareImageField({ value, onChange }: Props) {
           type="url"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="https://ucarecdn.com/… hoặc dán URL ảnh khác"
+          placeholder="https://4e570zq8og.ucarecd.net/… hoặc dán URL ảnh khác"
           className="flex-1 rounded-md border border-neutral-300 px-3 py-1.5 text-sm focus:border-neutral-500 focus:outline-none focus:ring-1 focus:ring-neutral-500"
         />
       </div>

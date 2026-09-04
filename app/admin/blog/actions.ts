@@ -19,7 +19,7 @@ function parseSections(formData: FormData): BlogSection[] {
     if (!Array.isArray(parsed)) return [];
     return parsed
       .filter((s) => s && typeof s === 'object')
-      .map((s) => ({ heading: String(s.heading ?? ''), body: String(s.body ?? '') }));
+      .map((s) => ({ heading: String(s.heading ?? ''), body: String(s.body ?? ''), image: String(s.image ?? '') }));
   } catch {
     return [];
   }

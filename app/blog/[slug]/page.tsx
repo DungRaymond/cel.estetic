@@ -3,8 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CoverImage from "@/app/components/CoverImage";
 import SiteFooter from "@/app/components/SiteFooter";
-import { blogPosts } from "@/app/data/blog-posts";
-import { getPublishedBlogPostBySlug } from "@/lib/blog-posts";
+import { getPublishedBlogPosts, getPublishedBlogPostBySlug } from "@/lib/blog-posts";
 import { SITE_URL } from "@/app/data/site";
 
 const BRAND_COLOR = "#72383D";
@@ -12,8 +11,9 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return blogPosts.map((post) => ({ slug: post.slug }));
+export async function generateStaticParams() {
+  const posts = await getPublishedBlogPosts();
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -143,6 +143,8 @@ export default async function BlogPostPage({ params }: Props) {
               {section.heading}
             </h2>
             <p style={{ color: "#444", fontSize: 15, lineHeight: 1.8, margin: 0 }}>
+              {section.image && <img src={section.image} alt={section.heading} />}
+              {section.image && <img src={section.image} alt={section.heading} />}
               {section.body}
             </p>
           </section>

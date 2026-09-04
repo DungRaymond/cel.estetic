@@ -7,6 +7,19 @@ import { NextRequest, NextResponse } from 'next/server';
 // ⚠️ Nếu project đã có middleware.ts riêng, hãy MERGE nội dung dưới đây vào
 // thay vì ghi đè file hiện tại.
 
+// Middleware chạy trên Edge Runtime — KHÔNG có `Buffer` (Node API).
+// Dùng atob (Web API chuẩn, có sẵn ở Edge Runtime) để decode base64,
+// rồi decode UTF-8 thủ công để an toàn với user/pass có dấu tiếng Việt.
+function decodeBasicAuthHeader(base64: string): string {
+  const binary = atob(base64);
+  try {
+    const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+    return new TextDecoder('utf-8').decode(bytes);
+  } catch {
+    return binary;
+  }
+}
+
 function isAuthorized(request: NextRequest): boolean {
   const header = request.headers.get('authorization');
   if (!header) return false;
@@ -14,7 +27,13 @@ function isAuthorized(request: NextRequest): boolean {
   const [scheme, encoded] = header.split(' ');
   if (scheme !== 'Basic' || !encoded) return false;
 
-  const decoded = Buffer.from(encoded, 'base64').toString('utf-8');
+  let decoded: string;
+  try {
+    decoded = decodeBasicAuthHeader(encoded);
+  } catch {
+    return false;
+  }
+
   const separatorIndex = decoded.indexOf(':');
   if (separatorIndex === -1) return false;
 
@@ -23,6 +42,17 @@ function isAuthorized(request: NextRequest): boolean {
 
   const expectedUser = process.env.ADMIN_BASIC_AUTH_USER;
   const expectedPass = process.env.ADMIN_BASIC_AUTH_PASSWORD;
+
+  // ---- DEBUG TẠM THỜI: xóa khối này sau khi xác định xong nguyên nhân ----
+  console.log('[admin-auth-debug]', {
+    envUserLoaded: expectedUser !== undefined,
+    envPassLoaded: expectedPass !== undefined,
+    envUserValue: JSON.stringify(expectedUser), // in ra để lộ khoảng trắng/ký tự lạ nếu có
+    receivedUser: JSON.stringify(user),
+    userMatches: user === expectedUser,
+    passMatches: pass === expectedPass,
+  });
+  // ---- HẾT DEBUG ----
 
   if (!expectedUser || !expectedPass) {
     // Chưa cấu hình env => chặn hết, tránh mở admin công khai vì thiếu config.

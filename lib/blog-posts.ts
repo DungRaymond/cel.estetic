@@ -82,7 +82,7 @@ function seedToBlogPost(seed: (typeof seedBlogPosts)[number]): BlogPost {
 /** Chỉ bài đã published. Fallback về seed nếu chưa cấu hình Supabase hoặc lỗi/rỗng. */
 export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
   const supabase = getSupabaseServerClient();
-  if (!supabase) return seedBlogPosts.map(seedToBlogPost);
+  if (!supabase) return [];
 
   const { data, error } = await supabase
     .from(TABLE)
@@ -92,10 +92,10 @@ export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
 
   if (error) {
     console.error('[blog-posts] getPublishedBlogPosts lỗi, dùng seed:', error.message);
-    return seedBlogPosts.map(seedToBlogPost);
+    return [];
   }
   if (!data || data.length === 0) {
-    return seedBlogPosts.map(seedToBlogPost);
+    return [];
   }
   return data.map((row) => rowToBlogPost(row as BlogPostRow));
 }
@@ -118,10 +118,7 @@ export async function getPublishedBlogPostBySlug(slug: string): Promise<BlogPost
   if (error) {
     console.error('[blog-posts] getPublishedBlogPostBySlug lỗi:', error.message);
   }
-  if (data) return rowToBlogPost(data as BlogPostRow);
-
-  const seed = seedBlogPosts.find((p) => p.slug === slug);
-  return seed ? seedToBlogPost(seed) : null;
+  return data ? rowToBlogPost(data as BlogPostRow) : null;
 }
 
 /* -------------------------------------------------------------------- */

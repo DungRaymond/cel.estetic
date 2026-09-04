@@ -1,25 +1,19 @@
 'use client';
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { ArrowUpRight, Eye, Save, Smartphone } from 'lucide-react';
 import { useFormState, useFormStatus } from 'react-dom';
-// Next.js 15 / React 19: đổi 2 dòng trên thành
-//   import { useActionState as useFormState } from 'react';
-//   import { useFormStatus } from 'react-dom';
 import { createBlogPostAction, updateBlogPostAction, type FormState } from './actions';
 import { slugify, type BlogPost, type BlogSection, type BlogStatus } from '@/lib/blog-post-schema';
 import { UploadcareImageField } from './components/UploadcareField';
 import { SectionsEditor } from './components/SectionsEditor';
 
-type Props =
-  | { mode: 'create'; id?: undefined; initialPost?: undefined }
-  | { mode: 'edit'; id: string; initialPost: BlogPost };
-
+type Props = { mode: 'create' | 'edit'; id?: string; initialPost?: BlogPost };
 const initialState: FormState = null;
 
 export function BlogPostForm({ mode, id, initialPost }: Props) {
-  const action = mode === 'create' ? createBlogPostAction : updateBlogPostAction.bind(null, id);
+  const action = mode === 'create' ? createBlogPostAction : updateBlogPostAction.bind(null, id as string);
   const [state, formAction] = useFormState(action, initialState);
-
   const [title, setTitle] = useState(initialPost?.title ?? '');
   const [slug, setSlug] = useState(initialPost?.slug ?? '');
   const [slugTouched, setSlugTouched] = useState(mode === 'edit');
@@ -33,172 +27,82 @@ export function BlogPostForm({ mode, id, initialPost }: Props) {
   const [status, setStatus] = useState<BlogStatus>(initialPost?.status ?? 'draft');
   const [dirty, setDirty] = useState(false);
 
-  // Auto-gen slug từ title cho đến khi người dùng tự sửa slug.
   useEffect(() => {
     if (!slugTouched) setSlug(slugify(title));
   }, [title, slugTouched]);
 
-  // Cảnh báo mất dữ liệu nếu rời trang khi form đang dirty (đóng tab/reload).
   useEffect(() => {
-    const handler = (e: BeforeUnloadEvent) => {
+    const handler = (event: BeforeUnloadEvent) => {
       if (!dirty) return;
-      e.preventDefault();
-      e.returnValue = '';
+      event.preventDefault();
+      event.returnValue = '';
     };
     window.addEventListener('beforeunload', handler);
     return () => window.removeEventListener('beforeunload', handler);
   }, [dirty]);
 
-  function markDirty<T>(setter: (v: T) => void) {
-    return (v: T) => {
-      setDirty(true);
-      setter(v);
-    };
-  }
-
+  const change = <T,>(setter: (value: T) => void) => (value: T) => { setDirty(true); setter(value); };
   const sectionsJson = useMemo(() => JSON.stringify(sections), [sections]);
 
   return (
-    <form action={formAction} onSubmit={() => setDirty(false)} className="space-y-6">
-      {state && !state.ok && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          {state.error}
+    <form action={formAction} onSubmit={() => setDirty(false)} style={{ display: 'grid', gap: 30 }}>
+      {state && !state.ok && <div style={noticeError}>{state.error}</div>}
+      {state && state.ok && <div style={noticeSuccess}>Đã lưu nội dung thành công.</div>}
+
+      <div style={{ display: 'grid', gap: 30, gridTemplateColumns: 'minmax(0, 1fr) minmax(270px, 330px)' }}>
+        <div style={{ display: 'grid', gap: 22 }}>
+          <div style={sectionTitle}><span>01</span><div><b>Thông tin bài viết</b><small>Title, slug và thông tin hiển thị</small></div></div>
+          <Field label="Tiêu đề"><input name="title" value={title} onChange={(e) => change(setTitle)(e.target.value)} required className={inputClass} /></Field>
+          <Field label="Slug" hint="Kebab-case, không dấu; hạn chế đổi sau khi đã public."><input name="slug" value={slug} onChange={(e) => { setSlugTouched(true); change(setSlug)(e.target.value); }} required pattern="[a-z0-9]+(-[a-z0-9]+)*" className={inputClass + ' font-mono'} /></Field>
+          <div style={{ display: 'grid', gap: 14, gridTemplateColumns: '1fr 1fr' }}>
+            <Field label="Chuyên mục"><input name="tag" value={tag} onChange={(e) => change(setTag)(e.target.value)} className={inputClass} /></Field>
+            <Field label="Thời gian đọc"><input name="readTime" value={readTime} onChange={(e) => change(setReadTime)(e.target.value)} placeholder="4 phút đọc" className={inputClass} /></Field>
+          </div>
+          <Field label="Mô tả ngắn"><textarea name="desc" value={desc} onChange={(e) => change(setDesc)(e.target.value)} rows={3} className={inputClass} /></Field>
+          <Field label="Ảnh cover"><UploadcareImageField value={image} onChange={change(setImage)} /><input type="hidden" name="image" value={image} /></Field>
+          <Field label="Gradient fallback"><input name="gradient" value={gradient} onChange={(e) => change(setGradient)(e.target.value)} placeholder="linear-gradient(135deg, #f5d0c5, #e8a598)" className={inputClass + ' font-mono'} /><div style={{ background: gradient || '#f1ebe6', borderRadius: 12, height: 54, marginTop: 9, maxWidth: 300 }} /></Field>
+          <Field label="Đoạn mở đầu"><textarea name="intro" value={intro} onChange={(e) => change(setIntro)(e.target.value)} rows={5} className={inputClass} /></Field>
         </div>
-      )}
-      {state && state.ok && (
-        <div className="rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
-          Đã lưu.
-        </div>
-      )}
 
-      <Field label="Tiêu đề">
-        <input
-          name="title"
-          value={title}
-          onChange={(e) => markDirty(setTitle)(e.target.value)}
-          required
-          className={inputClass}
-        />
-      </Field>
-
-      <Field label="Slug" hint="Tự tạo từ tiêu đề — có thể sửa tay, nhưng tránh đổi slug đã public.">
-        <input
-          name="slug"
-          value={slug}
-          onChange={(e) => {
-            setSlugTouched(true);
-            markDirty(setSlug)(e.target.value);
-          }}
-          required
-          pattern="[a-z0-9]+(-[a-z0-9]+)*"
-          className={inputClass + ' font-mono'}
-        />
-      </Field>
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field label="Chuyên mục (tag)">
-          <input
-            name="tag"
-            value={tag}
-            onChange={(e) => markDirty(setTag)(e.target.value)}
-            className={inputClass}
-          />
-        </Field>
-        <Field label="Thời gian đọc">
-          <input
-            name="readTime"
-            value={readTime}
-            onChange={(e) => markDirty(setReadTime)(e.target.value)}
-            placeholder="4 phút đọc"
-            className={inputClass}
-          />
-        </Field>
+        <LivePreview title={title} tag={tag} desc={desc} image={image} gradient={gradient} readTime={readTime} intro={intro} sections={sections} />
       </div>
 
-      <Field label="Mô tả ngắn (desc)" hint="Hiện ở card danh sách blog và trong SEO.">
-        <textarea
-          name="desc"
-          value={desc}
-          onChange={(e) => markDirty(setDesc)(e.target.value)}
-          rows={2}
-          className={inputClass}
-        />
-      </Field>
-
-      <Field label="Ảnh cover">
-        <UploadcareImageField value={image} onChange={markDirty(setImage)} />
-        <input type="hidden" name="image" value={image} />
-      </Field>
-
-      <Field label="Gradient fallback" hint="CSS gradient — dùng khi không có ảnh cover.">
-        <input
-          name="gradient"
-          value={gradient}
-          onChange={(e) => markDirty(setGradient)(e.target.value)}
-          placeholder="linear-gradient(135deg, #f5d0c5, #e8a598)"
-          className={inputClass + ' font-mono'}
-        />
-        <div
-          className="mt-2 h-16 w-full max-w-xs rounded-md border border-neutral-200"
-          style={{ background: gradient || undefined }}
-        />
-      </Field>
-
-      <Field label="Đoạn mở đầu (intro)">
-        <textarea
-          name="intro"
-          value={intro}
-          onChange={(e) => markDirty(setIntro)(e.target.value)}
-          rows={3}
-          className={inputClass}
-        />
-      </Field>
-
-      <Field label="Nội dung (sections)">
-        <SectionsEditor sections={sections} onChange={markDirty(setSections)} />
+      <div style={{ borderTop: '1px solid #eee5de', paddingTop: 26 }}>
+        <div style={sectionTitle}><span>02</span><div><b>Nội dung chi tiết</b><small>Thêm ảnh minh họa cho từng phần</small></div></div>
+        <SectionsEditor sections={sections} onChange={change(setSections)} />
         <input type="hidden" name="sections" value={sectionsJson} />
-      </Field>
+      </div>
 
-      <Field label="Trạng thái">
-        <select
-          name="status"
-          value={status}
-          onChange={(e) => markDirty(setStatus)(e.target.value as BlogStatus)}
-          className={inputClass}
-        >
-          <option value="draft">Nháp</option>
-          <option value="published">Đăng bài</option>
-          <option value="archived">Lưu trữ</option>
-        </select>
-      </Field>
-
-      <SubmitButton />
+      <div style={{ alignItems: 'center', borderTop: '1px solid #eee5de', display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-between', paddingTop: 22 }}>
+        <Field label="Trạng thái"><select name="status" value={status} onChange={(e) => change(setStatus)(e.target.value as BlogStatus)} className={inputClass}><option value="draft">Bản nháp</option><option value="published">Đăng bài</option><option value="archived">Lưu trữ</option></select></Field>
+        <SubmitButton />
+      </div>
     </form>
   );
 }
 
-function SubmitButton() {
-  const { pending } = useFormStatus();
+function LivePreview({ title, tag, desc, image, gradient, readTime, intro, sections }: { title: string; tag: string; desc: string; image: string; gradient: string; readTime: string; intro: string; sections: BlogSection[] }) {
   return (
-    <button
-      type="submit"
-      disabled={pending}
-      className="rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-700 disabled:opacity-50"
-    >
-      {pending ? 'Đang lưu…' : 'Lưu'}
-    </button>
+    <aside style={{ alignSelf: 'start', background: '#f7f2ee', border: '1px solid #eadfd7', borderRadius: 20, overflow: 'hidden', position: 'sticky', top: 22 }}>
+      <div style={{ alignItems: 'center', borderBottom: '1px solid #eadfd7', color: '#806e63', display: 'flex', fontSize: 11, fontWeight: 900, gap: 8, letterSpacing: '0.12em', padding: '14px 16px', textTransform: 'uppercase' }}><Eye size={15} /> Preview bài viết</div>
+      <div style={{ background: gradient || '#d8c6bb', minHeight: 170, overflow: 'hidden', position: 'relative' }}>
+        {image && <div style={{ backgroundImage: `url("${image}")`, backgroundPosition: 'center', backgroundSize: 'cover', inset: 0, position: 'absolute' }} />}
+        <div style={{ background: 'linear-gradient(180deg, transparent 20%, rgba(34,22,18,0.78))', inset: 0, position: 'absolute' }} />
+        <div style={{ bottom: 0, color: '#fff', padding: 16, position: 'absolute' }}><div style={{ fontSize: 10, fontWeight: 900, letterSpacing: '0.13em', marginBottom: 7, textTransform: 'uppercase' }}>{tag || 'CHUYÊN MỤC'}</div><h2 style={{ fontFamily: 'Georgia, Times New Roman, serif', fontSize: 23, fontWeight: 400, lineHeight: 1.08, margin: 0 }}>{title || 'Tiêu đề bài viết'}</h2><div style={{ fontSize: 11, marginTop: 8, opacity: 0.8 }}>{readTime || 'Thời gian đọc'}</div></div>
+      </div>
+      <div style={{ maxHeight: 520, overflowY: 'auto', padding: 18 }}>
+        <p style={{ color: '#81756e', fontSize: 12, lineHeight: 1.65, margin: '0 0 18px' }}>{intro || desc || 'Phần mở đầu sẽ hiển thị tại đây...'}</p>
+        {sections.map((section, index) => <section key={index} style={{ borderTop: '1px solid #e7dbd2', padding: '15px 0' }}><h3 style={{ color: '#72383d', fontFamily: 'Georgia, Times New Roman, serif', fontSize: 17, fontWeight: 400, margin: '0 0 7px' }}>{section.heading || 'Tiêu đề phần'}</h3>{section.image && <div style={{ backgroundImage: `url("${section.image}")`, backgroundPosition: 'center', backgroundSize: 'cover', borderRadius: 9, height: 105, marginBottom: 9 }} />}<p style={{ color: '#81756e', fontSize: 12, lineHeight: 1.65, margin: 0 }}>{section.body || 'Nội dung phần sẽ hiển thị tại đây...'}</p></section>)}
+      </div>
+      <div style={{ alignItems: 'center', borderTop: '1px solid #eadfd7', color: '#9b8c83', display: 'flex', fontSize: 11, gap: 7, padding: '12px 16px' }}><Smartphone size={14} /> Xem như trên trang public</div>
+    </aside>
   );
 }
 
-function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
-  return (
-    <label className="block">
-      <span className="mb-1 block text-sm font-medium text-neutral-800">{label}</span>
-      {hint && <span className="mb-1 block text-xs text-neutral-500">{hint}</span>}
-      {children}
-    </label>
-  );
-}
+function SubmitButton() { const { pending } = useFormStatus(); return <button type="submit" disabled={pending} style={{ alignItems: 'center', background: '#72383d', border: 0, borderRadius: 999, color: '#fff', cursor: pending ? 'wait' : 'pointer', display: 'inline-flex', fontSize: 13, fontWeight: 800, gap: 9, padding: '13px 20px' }}><Save size={16} />{pending ? 'Đang lưu...' : 'Lưu bài viết'}<ArrowUpRight size={15} /></button>; }
+function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) { return <label style={{ display: 'block' }}><span style={{ color: '#4b403a', display: 'block', fontSize: 12, fontWeight: 800, letterSpacing: '0.04em', marginBottom: 7 }}>{label}</span>{hint && <span style={{ color: '#948881', display: 'block', fontSize: 11, lineHeight: 1.5, marginBottom: 7 }}>{hint}</span>}{children}</label>; }
 
-const inputClass =
-  'w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:border-neutral-500 focus:outline-none focus:ring-1 focus:ring-neutral-500';
+const inputClass = 'w-full rounded-xl border border-[#ded4cc] bg-white px-3 py-2.5 text-sm text-[#332d2a] outline-none transition focus:border-[#9a7768] focus:ring-2 focus:ring-[#f1e5de]';
+const sectionTitle = { alignItems: 'center', display: 'flex', gap: 12, marginBottom: 4 };
+const noticeError = { background: '#fff0ee', border: '1px solid #f0c6c0', borderRadius: 12, color: '#a0473d', fontSize: 13, padding: '12px 14px' };
+const noticeSuccess = { background: '#edf7f0', border: '1px solid #cbe6d2', borderRadius: 12, color: '#39704d', fontSize: 13, padding: '12px 14px' };
