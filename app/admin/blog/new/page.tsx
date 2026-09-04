@@ -17,7 +17,7 @@ export default function NewBlogPostPage() {
                 {/* <Sparkles size={14} strokeWidth={1.8} /> */}
                 New story
               </div>
-              <h1 style={{ color: '#080400', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 'clamp(40px, 6vw, 62px)', fontWeight: 400, letterSpacing: '-0.05em', lineHeight: 0.98, margin: '15px 0 12px' }}>
+              <h1 style={{ color: '#080400', fontFamily: 'var(--font-be-vietnam-pro), sans-serif', fontSize: 'clamp(40px, 6vw, 62px)', fontWeight: 400, letterSpacing: '-0.05em', lineHeight: 0.98, margin: '15px 0 12px' }}>
                 Bài viết mới
               </h1>
               <p style={{ color: '#7F7F7F', fontSize: 14, lineHeight: 1.7, margin: 0 }}>

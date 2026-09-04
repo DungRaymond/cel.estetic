@@ -13,7 +13,7 @@ const commitments = [
 
 export default function GaiaCosmeticsVietnamPage() {
   return (
-    <div style={{ backgroundColor: "#FFFFFF", color: "#080400", fontFamily: "Arial, Helvetica, sans-serif", minHeight: "100vh" }}>
+    <div style={{ backgroundColor: "#FFFFFF", color: "#080400", fontFamily: "var(--font-be-vietnam-pro), sans-serif", minHeight: "100vh" }}>
       <HeaderWithMenu activeLabel="ĐẠI LÝ" />
 
       <main>

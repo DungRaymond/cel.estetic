@@ -28,7 +28,7 @@ export default function AboutPage() {
             <div style={{ alignItems: "flex-start", display: "grid", gap: 44, gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
               <div>
                 <p style={{ color: BROWN, fontSize: 11, fontWeight: 800, letterSpacing: ".22em", margin: "0 0 25px", textTransform: "uppercase" }}>GAIA Cosmeceuticals · Vietnam</p>
-                <h1 style={{ fontFamily: "Arial, Helvetica, sans-serif", fontSize: "clamp(48px, 9vw, 116px)", fontWeight: 800, letterSpacing: "-.075em", lineHeight: .86, margin: 0, maxWidth: 760 }}>
+                <h1 style={{ fontFamily: "var(--font-be-vietnam-pro), sans-serif", fontSize: "clamp(48px, 9vw, 116px)", fontWeight: 800, letterSpacing: "-.075em", lineHeight: .86, margin: 0, maxWidth: 760 }}>
                   Đẹp hơn<br /><span style={{ color: BROWN }}>từ nền da.</span>
                 </h1>
               </div>

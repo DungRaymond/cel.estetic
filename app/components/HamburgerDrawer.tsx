@@ -148,7 +148,7 @@ export default function HamburgerDrawer({
                     borderBottom: "1px solid #EAEAEA",
                     paddingBottom: 12,
                     cursor: "pointer",
-                    fontFamily: "Arial, Helvetica, sans-serif",
+                    fontFamily: "var(--font-be-vietnam-pro), sans-serif",
                   }}
                 >
                   {item.label}
@@ -175,7 +175,7 @@ export default function HamburgerDrawer({
                 outline: "none",
                 borderRadius: 0,
                 boxSizing: "border-box",
-                fontFamily: "Arial, Helvetica, sans-serif",
+                fontFamily: "var(--font-be-vietnam-pro), sans-serif",
               }}
             />
             <button

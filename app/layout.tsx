@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Nunito } from "next/font/google";
+import { Be_Vietnam_Pro } from "next/font/google";
 import { COMPANY, SITE_URL } from "@/app/data/site";
 import "./globals.css";
 
-const nunito = Nunito({
+const beVietnamPro = Be_Vietnam_Pro({
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
   subsets: ["latin", "vietnamese"],
-  variable: "--font-nunito",
+  variable: "--font-be-vietnam-pro",
   display: "swap",
 });
 
@@ -108,7 +109,7 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${nunito.variable} h-full antialiased`}
+      className={`${beVietnamPro.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <script

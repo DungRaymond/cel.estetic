@@ -16,7 +16,7 @@ const principles = [
 
 export default function TreatmentsPage() {
   return (
-    <div style={{ backgroundColor: "#FFFFFF", color: "#080400", fontFamily: "Arial, Helvetica, sans-serif", minHeight: "100vh" }}>
+    <div style={{ backgroundColor: "#FFFFFF", color: "#080400", fontFamily: "var(--font-be-vietnam-pro), sans-serif", minHeight: "100vh" }}>
       <HeaderWithMenu activeLabel="LIỆU TRÌNH" />
 
       <main>
