@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useActionState, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ArrowUpRight, Eye, Save, Smartphone } from 'lucide-react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import { createBlogPostAction, updateBlogPostAction, type FormState } from './actions';
 import { slugify, type BlogPost, type BlogSection, type BlogStatus } from '@/lib/blog-post-schema';
 import { UploadcareImageField } from './components/UploadcareField';
@@ -13,7 +13,7 @@ const initialState: FormState = null;
 
 export function BlogPostForm({ mode, id, initialPost }: Props) {
   const action = mode === 'create' ? createBlogPostAction : updateBlogPostAction.bind(null, id as string);
-  const [state, formAction] = useFormState(action, initialState);
+  const [state, formAction] = useActionState(action, initialState);
   const [title, setTitle] = useState(initialPost?.title ?? '');
   const [slug, setSlug] = useState(initialPost?.slug ?? '');
   const [slugTouched, setSlugTouched] = useState(mode === 'edit');
@@ -45,7 +45,7 @@ export function BlogPostForm({ mode, id, initialPost }: Props) {
   const sectionsJson = useMemo(() => JSON.stringify(sections), [sections]);
 
   return (
-    <form action={formAction} onSubmit={() => setDirty(false)} style={{ display: 'grid', gap: 30 }}>
+    <form className="admin-blog-editor" action={formAction} onSubmit={() => setDirty(false)} style={{ display: 'grid', gap: 30 }}>
       {state && !state.ok && <div style={noticeError}>{state.error}</div>}
       {state && state.ok && <div style={noticeSuccess}>Đã lưu nội dung thành công.</div>}
 

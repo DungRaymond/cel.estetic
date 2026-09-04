@@ -236,3 +236,15 @@ input:focus-visible {
     animation-iteration-count: 1 !important;
   }
 }
+
+.admin-blog-editor input:not([type="hidden"]),
+.admin-blog-editor textarea,
+.admin-blog-editor select {
+  padding: 7px 8px !important;
+}
+
+.admin-blog-editor textarea {
+  min-height: 116px;
+  line-height: 1.65 !important;
+  resize: vertical;
+}
