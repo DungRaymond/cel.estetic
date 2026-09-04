@@ -3,7 +3,7 @@ import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
 import { COMPANY } from "@/app/data/site";
 
-const BRAND_COLOR = "#72383D";
+const BRAND_COLOR = "#080400";
 
 const contactItems = [
   {
@@ -27,11 +27,11 @@ const contactItems = [
 
 export default function ContactPage() {
   return (
-    <div style={{ backgroundColor: "#fbfaf8", color: "#1a1a1a", fontFamily: "var(--font-nunito), sans-serif", minHeight: "100vh" }}>
+    <div style={{ backgroundColor: "#FFFFFF", color: "#080400", fontFamily: "var(--font-nunito), sans-serif", minHeight: "100vh" }}>
       <HeaderWithMenu activeLabel="LIÊN HỆ" />
 
       <main>
-        <section style={{ backgroundColor: "#fff", borderBottom: "1px solid #eee", padding: "58px 20px 44px" }}>
+        <section style={{ backgroundColor: "#FFFFFF", borderBottom: "1px solid #EAEAEA", padding: "58px 20px 44px" }}>
           <div style={{ margin: "0 auto", maxWidth: 980 }}>
             <p style={{ color: BRAND_COLOR, fontSize: 12, fontWeight: 900, letterSpacing: "0.12em", marginBottom: 14, textTransform: "uppercase" }}>
               GAIA Cosmeceuticals
@@ -39,7 +39,7 @@ export default function ContactPage() {
             <h1 style={{ fontSize: 40, fontWeight: 900, lineHeight: 1.04, margin: "0 0 16px" }}>
               Liên hệ
             </h1>
-            <p style={{ color: "#555", fontSize: 17, lineHeight: 1.8, margin: 0, maxWidth: 720 }}>
+            <p style={{ color: "#7F7F7F", fontSize: 17, lineHeight: 1.8, margin: 0, maxWidth: 720 }}>
               Kết nối với GAIA Cosmeceuticals để được tư vấn sản phẩm Celestetic, liệu trình chăm da chuyên sâu hoặc thông tin hợp tác đại lý.
             </p>
           </div>
@@ -47,10 +47,10 @@ export default function ContactPage() {
 
         <section style={{ padding: "34px 20px 62px" }}>
           <div style={{ display: "grid", gap: 18, margin: "0 auto", maxWidth: 980 }}>
-            <div style={{ backgroundColor: "#fff", border: "1px solid #eee", borderRadius: 8, padding: 24 }}>
+            <div style={{ backgroundColor: "#FFFFFF", border: "1px solid #EAEAEA", borderRadius: 8, padding: 24 }}>
               <ShieldCheck color={BRAND_COLOR} size={28} strokeWidth={2.2} />
               <h2 style={{ fontSize: 24, fontWeight: 900, margin: "14px 0 6px" }}>{COMPANY.legalName}</h2>
-              <p style={{ color: "#555", fontSize: 15, lineHeight: 1.7, margin: 0 }}>
+              <p style={{ color: "#7F7F7F", fontSize: 15, lineHeight: 1.7, margin: 0 }}>
                 Đơn vị phân phối Celestetic chính hãng tại Việt Nam.
               </p>
             </div>
@@ -73,7 +73,7 @@ export default function ContactPage() {
                     <a
                       key={item.label}
                       href={item.href}
-                      style={{ backgroundColor: "#fff", border: "1px solid #eee", borderRadius: 8, color: "inherit", minHeight: 176, padding: 22, textDecoration: "none" }}
+                      style={{ backgroundColor: "#FFFFFF", border: "1px solid #EAEAEA", borderRadius: 8, color: "inherit", minHeight: 176, padding: 22, textDecoration: "none" }}
                     >
                       {content}
                     </a>
@@ -81,7 +81,7 @@ export default function ContactPage() {
                 }
 
                 return (
-                  <div key={item.label} style={{ backgroundColor: "#fff", border: "1px solid #eee", borderRadius: 8, minHeight: 176, padding: 22 }}>
+                  <div key={item.label} style={{ backgroundColor: "#FFFFFF", border: "1px solid #EAEAEA", borderRadius: 8, minHeight: 176, padding: 22 }}>
                     {content}
                   </div>
                 );

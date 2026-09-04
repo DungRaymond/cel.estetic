@@ -6,7 +6,7 @@ import SiteFooter from "@/app/components/SiteFooter";
 import { getPublishedBlogPosts, getPublishedBlogPostBySlug } from "@/lib/blog-posts";
 import { SITE_URL } from "@/app/data/site";
 
-const BRAND_COLOR = "#72383D";
+const BRAND_COLOR = "#080400";
 type Props = {
   params: Promise<{ slug: string }>;
 };
@@ -66,8 +66,8 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <main
       style={{
-        backgroundColor: "#fff",
-        color: "#1a1a1a",
+        backgroundColor: "#FFFFFF",
+        color: "#080400",
         fontFamily: "var(--font-nunito), sans-serif",
         minHeight: "100vh",
       }}
@@ -75,8 +75,8 @@ export default async function BlogPostPage({ params }: Props) {
       <header
         style={{
           alignItems: "center",
-          backgroundColor: "#fff",
-          borderBottom: "1px solid #f0ece8",
+          backgroundColor: "#FFFFFF",
+          borderBottom: "1px solid #EAEAEA",
           boxSizing: "border-box",
           display: "flex",
           justifyContent: "space-between",
@@ -89,7 +89,7 @@ export default async function BlogPostPage({ params }: Props) {
         <Link href="/" style={{ color: BRAND_COLOR, fontSize: 13, fontWeight: 800, textDecoration: "none" }}>
           ← Trang chủ
         </Link>
-        <Link href="/san-pham" style={{ color: "#555", fontSize: 13, fontWeight: 700, textDecoration: "none" }}>
+        <Link href="/san-pham" style={{ color: "#7F7F7F", fontSize: 13, fontWeight: 700, textDecoration: "none" }}>
           Sản phẩm
         </Link>
       </header>
@@ -107,7 +107,7 @@ export default async function BlogPostPage({ params }: Props) {
           style={{
             bottom: 0,
             boxSizing: "border-box",
-            color: "#fff",
+            color: "#FFFFFF",
             left: 0,
             padding: "28px 18px",
             position: "absolute",
@@ -152,17 +152,17 @@ export default async function BlogPostPage({ params }: Props) {
 
         <div
           style={{
-            backgroundColor: "#f8f4f1",
+            backgroundColor: "#EAEAEA",
             borderLeft: `4px solid ${BRAND_COLOR}`,
             borderRadius: 8,
             marginTop: 34,
             padding: "18px 16px",
           }}
         >
-          <p style={{ color: "#1a1a1a", fontSize: 14, fontWeight: 800, margin: "0 0 6px" }}>
+          <p style={{ color: "#080400", fontSize: 14, fontWeight: 800, margin: "0 0 6px" }}>
             Gợi ý từ GAIA Cosmeceuticals
           </p>
-          <p style={{ color: "#555", fontSize: 14, lineHeight: 1.7, margin: 0 }}>
+          <p style={{ color: "#7F7F7F", fontSize: 14, lineHeight: 1.7, margin: 0 }}>
             Nếu da đang kích ứng kéo dài hoặc có bệnh lý da liễu, hãy gặp chuyên gia trước khi thêm hoạt chất mới vào routine.
           </p>
         </div>

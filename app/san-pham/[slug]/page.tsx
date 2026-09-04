@@ -8,7 +8,7 @@ import type { ProductData } from "@/app/data/products";
 import { COMPANY, SITE_URL } from "@/app/data/site";
 
 // ─── CONSTANTS ───────────────────────────────────────────────────────────────
-const BRAND_COLOR = "#72383D";
+const BRAND_COLOR = "#080400";
 
 const PRODUCTS = productsData as ProductData[];
 
@@ -39,7 +39,7 @@ const RelatedProductCard = ({ p }: { p: ProductData }) => (
       alt={p["product-name"]}
       sizes="(min-width: 960px) 25vw, 50vw"
       imageStyle={{ objectFit: "contain" }}
-      containerStyle={{ aspectRatio: "1/1", background: "#fff", width: "100%" }}
+      containerStyle={{ aspectRatio: "1/1", background: "#FFFFFF", width: "100%" }}
     />
     <div style={{ marginTop: 10 }}>
       <p style={{ fontSize: 13, fontWeight: 400, margin: "0 0 6px", height: 36, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>
@@ -103,8 +103,8 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
         width: "100%",
         overflowX: "hidden",
         fontFamily: "var(--font-nunito), sans-serif",
-        color: "#1a1a1a",
-        backgroundColor: "#fff",
+        color: "#080400",
+        backgroundColor: "#FFFFFF",
       }}
     >
       <script
@@ -128,8 +128,8 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
       >
         <HeaderWithMenu
           activeLabel="SẢN PHẨM"
-          lineColor="#fff"
-          textColor="#fff"
+          lineColor="#FFFFFF"
+          textColor="#FFFFFF"
           style={{ padding: 0 }}
           right={
             <Link
@@ -137,7 +137,7 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
               aria-label={`Liên hệ tư vấn ${productName}`}
               style={{ alignItems: "center", display: "flex", height: 40, justifyContent: "center", width: 40 }}
             >
-              <Mail color="#fff" size={24} />
+              <Mail color="#FFFFFF" size={24} />
             </Link>
           }
         />
@@ -172,7 +172,7 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
           sizes="(min-width: 960px) 52vw, 100vw"
           eager
           imageStyle={{ objectFit: "contain" }}
-          containerStyle={{ aspectRatio: "1/1", backgroundColor: "#fff", width: "100%" }}
+          containerStyle={{ aspectRatio: "1/1", backgroundColor: "#FFFFFF", width: "100%" }}
         />
       </section>
 
@@ -196,7 +196,7 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
         )}
 
         {(productDescription || product.result) && (
-          <div style={{ color: "#555", fontSize: 13, lineHeight: 1.75, marginBottom: 20 }}>
+          <div style={{ color: "#7F7F7F", fontSize: 13, lineHeight: 1.75, marginBottom: 20 }}>
             {productDescription && <p style={{ margin: "0 0 8px" }}>{productDescription}</p>}
             {product.result && <p style={{ margin: 0 }}>{product.result}</p>}
           </div>
@@ -219,10 +219,10 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
               <div>
                 {product.ingredients.map((ing, i) => (
                   <div key={i} style={{ marginBottom: 14 }}>
-                    <p style={{ fontSize: 13, fontWeight: 700, margin: "0 0 4px", color: "#1a1a1a" }}>
+                    <p style={{ fontSize: 13, fontWeight: 700, margin: "0 0 4px", color: "#080400" }}>
                       {ing.name}
                     </p>
-                    <p style={{ fontSize: 13, color: "#555", lineHeight: 1.7, margin: 0 }}>
+                    <p style={{ fontSize: 13, color: "#7F7F7F", lineHeight: 1.7, margin: 0 }}>
                       {ing.detail}
                     </p>
                   </div>
@@ -236,7 +236,7 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
             content: (
               <ul style={{ margin: 0, paddingLeft: 18 }}>
                 {product.usage.map((item, i) => (
-                  <li key={i} style={{ fontSize: 13, color: "#555", lineHeight: 1.8, marginBottom: 4 }}>
+                  <li key={i} style={{ fontSize: 13, color: "#7F7F7F", lineHeight: 1.8, marginBottom: 4 }}>
                     {item}
                   </li>
                 ))}
@@ -249,7 +249,7 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
             content: (
               <ol style={{ margin: 0, paddingLeft: 20 }}>
                 {product.application.map((step, i) => (
-                  <li key={i} style={{ fontSize: 13, color: "#555", lineHeight: 1.8, marginBottom: 4 }}>
+                  <li key={i} style={{ fontSize: 13, color: "#7F7F7F", lineHeight: 1.8, marginBottom: 4 }}>
                     {step}
                   </li>
                 ))}
@@ -260,7 +260,7 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
           <details
             key={key}
             style={{
-              backgroundColor: "#f5f5f5",
+              backgroundColor: "#EAEAEA",
               borderRadius: 12,
               marginBottom: 10,
               overflow: "hidden",
@@ -277,7 +277,7 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
                 border: "none",
                 fontSize: 15,
                 fontWeight: 400,
-                color: "#1a1a1a",
+                color: "#080400",
                 cursor: "pointer",
                 listStyle: "none",
                 textAlign: "left",
@@ -287,7 +287,7 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
               <span
                 style={{
                   fontSize: 16,
-                  color: "#555",
+                  color: "#7F7F7F",
                   display: "inline-block",
                   lineHeight: 1,
                 }}
@@ -319,8 +319,8 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
           bottom: 0,
           left: 0,
           width: "100%",
-          backgroundColor: "#fff",
-          borderTop: "1px solid #eee",
+          backgroundColor: "#FFFFFF",
+          borderTop: "1px solid #EAEAEA",
           padding: "12px 16px",
           display: "flex",
           gap: 10,
@@ -341,7 +341,7 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
             flex: 2,
             height: 46,
             backgroundColor: BRAND_COLOR,
-            color: "#fff",
+            color: "#FFFFFF",
             border: "none",
             fontSize: 13,
             fontWeight: 700,

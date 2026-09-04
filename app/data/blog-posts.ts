@@ -21,7 +21,7 @@ export const blogPosts: BlogPost[] = [
     tag: "PHỤC HỒI DA",
     title: "DA MỎNG YẾU NÊN DÙNG GÌ?",
     desc: "Ưu tiên serum cấp ẩm, phục hồi hàng rào bảo vệ và làm dịu đỏ rát. Tránh peel mạnh, retinoid nồng độ cao và routine quá nhiều bước khi da đang nhạy cảm.",
-    gradient: "linear-gradient(135deg, #EFE9E1 0%, #72383D 100%)",
+    gradient: "linear-gradient(135deg, #FFFFFF 0%, #080400 100%)",
     image: "https://4e570zq8og.ucarecd.net/ddf78850-f5f2-48ff-abcc-4dfeacb5fdc6/-/preview/1000x666/",
     readTime: "4 phút đọc",
     intro:
@@ -55,7 +55,7 @@ export const blogPosts: BlogPost[] = [
     tag: "TẨY TẾ BÀO CHẾT",
     title: "PEEL DA TẠI NHÀ: BAO NHIÊU LÀ ĐỦ?",
     desc: "Da khỏe có thể bắt đầu với tần suất thấp, theo dõi cảm giác châm chích và luôn chống nắng kỹ. Khi da khô căng hoặc đỏ kéo dài, hãy giảm tần suất ngay.",
-    gradient: "linear-gradient(135deg, #F7F3EF 0%, #A9635E 100%)",
+    gradient: "linear-gradient(135deg, #EAEAEA 0%, #9B704D 100%)",
     image: "https://4e570zq8og.ucarecd.net/10fe7864-885c-4ead-85e9-08e8127cf74e/-/preview/800x1000/",
     readTime: "3 phút đọc",
     intro:
@@ -84,7 +84,7 @@ export const blogPosts: BlogPost[] = [
     tag: "SÁNG DA",
     title: "DA XỈN MÀU CẦN CẤP ẨM HAY LÀM SÁNG?",
     desc: "Nền da thiếu nước thường khiến bề mặt kém mịn và bắt sáng kém. Hãy củng cố độ ẩm trước, sau đó thêm vitamin C hoặc hoạt chất hỗ trợ đều màu.",
-    gradient: "linear-gradient(135deg, #F1E4D8 0%, #D9A86C 100%)",
+    gradient: "linear-gradient(135deg, #9B704D 0%, #9B704D 100%)",
     image: "https://4e570zq8og.ucarecd.net/21ca7bae-cf11-4604-8565-c248ae74eaf8/-/preview/",
     readTime: "3 phút đọc",
     intro:
@@ -113,7 +113,7 @@ export const blogPosts: BlogPost[] = [
     tag: "CHỐNG LÃO HÓA",
     title: "KHI NÀO NÊN BẮT ĐẦU CHĂM SÓC LÃO HÓA?",
     desc: "Dấu hiệu sớm thường là da khô hơn, kém đàn hồi và dễ xuất hiện nếp mảnh. Routine nên xoay quanh chống nắng, dưỡng ẩm, peptide và phục hồi đều đặn.",
-    gradient: "linear-gradient(135deg, #EFE9E1 0%, #3D5A55 100%)",
+    gradient: "linear-gradient(135deg, #FFFFFF 0%, #7F7F7F 100%)",
     image: "https://4e570zq8og.ucarecd.net/802736cc-f903-402e-92d4-54d3f7cd8dc6/-/preview/",
     readTime: "4 phút đọc",
     intro:
@@ -142,7 +142,7 @@ export const blogPosts: BlogPost[] = [
     tag: "LIỆU TRÌNH CHĂM DA",
     title: "LIỆU TRÌNH ĐẶC TRỊ NÁM & TĂNG SẮC TỐ",
     desc: "Whitening Treatment tập trung xử lý thâm, sạm, tàn nhang và nám sâu bằng cơ chế ức chế melanin đa tầng kết hợp peel chuyên sâu và serum làm sáng.",
-    gradient: "linear-gradient(135deg, #F0E6D3 0%, #72383D 100%)",
+    gradient: "linear-gradient(135deg, #9B704D 0%, #080400 100%)",
     image: "https://4e570zq8og.ucarecd.net/21ca7bae-cf11-4604-8565-c248ae74eaf8/-/preview/",
     readTime: "7 phút đọc",
     intro:
@@ -191,7 +191,7 @@ export const blogPosts: BlogPost[] = [
     tag: "LIỆU TRÌNH CHĂM DA",
     title: "LIỆU TRÌNH PEEL CĂNG BÓNG & ĐẢO CHIỀU LÃO HÓA",
     desc: "Flash C & Anti-Aging giúp tái cấu trúc bề mặt, hỗ trợ da căng bóng, mịn màng và cải thiện các dấu hiệu lão hóa sớm.",
-    gradient: "linear-gradient(135deg, #EFE9E1 0%, #A9635E 100%)",
+    gradient: "linear-gradient(135deg, #FFFFFF 0%, #9B704D 100%)",
     image: "https://4e570zq8og.ucarecd.net/802736cc-f903-402e-92d4-54d3f7cd8dc6/-/preview/",
     readTime: "7 phút đọc",
     intro:
@@ -245,7 +245,7 @@ export const blogPosts: BlogPost[] = [
     tag: "LIỆU TRÌNH CHĂM DA",
     title: "LIỆU TRÌNH ĐIỀU TIẾT DẦU & SẠCH SÂU MỤN VIÊM",
     desc: "Pure Treatment được thiết kế cho nền da dầu mụn, tập trung làm sạch bít tắc, điều tiết bã nhờn và hỗ trợ giảm viêm.",
-    gradient: "linear-gradient(135deg, #F7F3EF 0%, #72383D 100%)",
+    gradient: "linear-gradient(135deg, #EAEAEA 0%, #080400 100%)",
     image: "https://4e570zq8og.ucarecd.net/05dbb4f0-e868-417e-819c-9ff4663e56d0/-/preview/",
     readTime: "7 phút đọc",
     intro:

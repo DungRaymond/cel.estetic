@@ -26,9 +26,9 @@ export function SectionsEditor({ sections, onChange }: Props) {
   return (
     <div style={{ display: 'grid', gap: 16 }}>
       {sections.map((section, index) => (
-        <article key={index} style={{ background: '#fcfaf8', border: '1px solid #eee5de', borderRadius: 16, padding: 18 }}>
+        <article key={index} style={{ background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: 16, padding: 18 }}>
           <div style={{ alignItems: 'center', display: 'flex', justifyContent: 'space-between', marginBottom: 14 }}>
-            <span style={{ color: '#9a7768', fontSize: 11, fontWeight: 900, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Phần {String(index + 1).padStart(2, '0')}</span>
+            <span style={{ color: '#9B704D', fontSize: 11, fontWeight: 900, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Phần {String(index + 1).padStart(2, '0')}</span>
             <div style={{ alignItems: 'center', display: 'flex', gap: 8 }}>
               <button type="button" onClick={() => move(index, -1)} disabled={index === 0} style={iconButton} aria-label="Di chuyển lên"><ArrowUp size={15} /></button>
               <button type="button" onClick={() => move(index, 1)} disabled={index === sections.length - 1} style={iconButton} aria-label="Di chuyển xuống"><ArrowDown size={15} /></button>
@@ -37,18 +37,18 @@ export function SectionsEditor({ sections, onChange }: Props) {
           </div>
           <input value={section.heading} onChange={(e) => update(index, { heading: e.target.value })} placeholder="Tiêu đề phần" className={inputClass} style={{ fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 18, marginBottom: 10 }} />
           <textarea value={section.body} onChange={(e) => update(index, { body: e.target.value })} placeholder="Nội dung phần..." rows={5} className={inputClass} style={{ lineHeight: 1.65, marginBottom: 14 }} />
-          <div style={{ borderTop: '1px solid #eee5de', paddingTop: 14 }}>
-            <div style={{ alignItems: 'center', color: '#857a72', display: 'flex', fontSize: 11, fontWeight: 800, gap: 7, letterSpacing: '0.08em', marginBottom: 9, textTransform: 'uppercase' }}><ImagePlus size={14} /> Ảnh minh họa</div>
+          <div style={{ borderTop: '1px solid #EAEAEA', paddingTop: 14 }}>
+            <div style={{ alignItems: 'center', color: '#7F7F7F', display: 'flex', fontSize: 11, fontWeight: 800, gap: 7, letterSpacing: '0.08em', marginBottom: 9, textTransform: 'uppercase' }}><ImagePlus size={14} /> Ảnh minh họa</div>
             <UploadcareImageField value={section.image ?? ''} onChange={(image) => update(index, { image })} />
           </div>
         </article>
       ))}
-      <button type="button" onClick={add} style={{ alignItems: 'center', background: '#fff', border: '1px dashed #cbb9ad', borderRadius: 14, color: '#72383d', cursor: 'pointer', display: 'flex', fontSize: 13, fontWeight: 800, gap: 8, justifyContent: 'center', padding: '13px 16px' }}>
+      <button type="button" onClick={add} style={{ alignItems: 'center', background: '#FFFFFF', border: '1px dashed #BFBFBF', borderRadius: 14, color: '#72383d', cursor: 'pointer', display: 'flex', fontSize: 13, fontWeight: 800, gap: 8, justifyContent: 'center', padding: '13px 16px' }}>
         <ImagePlus size={16} /> Thêm phần nội dung
       </button>
     </div>
   );
 }
 
-const iconButton = { alignItems: 'center', background: '#fff', border: '1px solid #e8dfd8', borderRadius: 8, color: '#82776f', cursor: 'pointer', display: 'flex', height: 30, justifyContent: 'center', width: 30 };
-const inputClass = 'w-full rounded-xl border border-[#ded4cc] bg-white px-3 py-2.5 text-sm text-[#332d2a] outline-none transition focus:border-[#9a7768] focus:ring-2 focus:ring-[#f1e5de]';
+const iconButton = { alignItems: 'center', background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: 8, color: '#7F7F7F', cursor: 'pointer', display: 'flex', height: 30, justifyContent: 'center', width: 30 };
+const inputClass = 'w-full rounded-xl border border-[#BFBFBF] bg-white px-3 py-2.5 text-sm text-[#080400] outline-none transition focus:border-[#9B704D] focus:ring-2 focus:ring-[#EAEAEA]';

@@ -60,20 +60,20 @@ export function BlogPostForm({ mode, id, initialPost }: Props) {
           </div>
           <Field label="Mô tả ngắn"><textarea name="desc" value={desc} onChange={(e) => change(setDesc)(e.target.value)} rows={3} className={inputClass} /></Field>
           <Field label="Ảnh cover"><UploadcareImageField value={image} onChange={change(setImage)} /><input type="hidden" name="image" value={image} /></Field>
-          <Field label="Gradient fallback"><input name="gradient" value={gradient} onChange={(e) => change(setGradient)(e.target.value)} placeholder="linear-gradient(135deg, #f5d0c5, #e8a598)" className={inputClass + ' font-mono'} /><div style={{ background: gradient || '#f1ebe6', borderRadius: 12, height: 54, marginTop: 9, maxWidth: 300 }} /></Field>
+          <Field label="Gradient fallback"><input name="gradient" value={gradient} onChange={(e) => change(setGradient)(e.target.value)} placeholder="linear-gradient(135deg, #9B704D, #9B704D)" className={inputClass + ' font-mono'} /><div style={{ background: gradient || '#EAEAEA', borderRadius: 12, height: 54, marginTop: 9, maxWidth: 300 }} /></Field>
           <Field label="Đoạn mở đầu"><textarea name="intro" value={intro} onChange={(e) => change(setIntro)(e.target.value)} rows={5} className={inputClass} /></Field>
         </div>
 
         <LivePreview title={title} tag={tag} desc={desc} image={image} gradient={gradient} readTime={readTime} intro={intro} sections={sections} />
       </div>
 
-      <div style={{ borderTop: '1px solid #eee5de', paddingTop: 26 }}>
+      <div style={{ borderTop: '1px solid #EAEAEA', paddingTop: 26 }}>
         <div style={sectionTitle}><span>02</span><div><b>Nội dung chi tiết</b><small>Thêm ảnh minh họa cho từng phần</small></div></div>
         <SectionsEditor sections={sections} onChange={change(setSections)} />
         <input type="hidden" name="sections" value={sectionsJson} />
       </div>
 
-      <div style={{ alignItems: 'center', borderTop: '1px solid #eee5de', display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-between', paddingTop: 22 }}>
+      <div style={{ alignItems: 'center', borderTop: '1px solid #EAEAEA', display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-between', paddingTop: 22 }}>
         <Field label="Trạng thái"><select name="status" value={status} onChange={(e) => change(setStatus)(e.target.value as BlogStatus)} className={inputClass}><option value="draft">Bản nháp</option><option value="published">Đăng bài</option><option value="archived">Lưu trữ</option></select></Field>
         <SubmitButton />
       </div>
@@ -83,26 +83,26 @@ export function BlogPostForm({ mode, id, initialPost }: Props) {
 
 function LivePreview({ title, tag, desc, image, gradient, readTime, intro, sections }: { title: string; tag: string; desc: string; image: string; gradient: string; readTime: string; intro: string; sections: BlogSection[] }) {
   return (
-    <aside style={{ alignSelf: 'start', background: '#f7f2ee', border: '1px solid #eadfd7', borderRadius: 20, overflow: 'hidden', position: 'sticky', top: 22 }}>
-      <div style={{ alignItems: 'center', borderBottom: '1px solid #eadfd7', color: '#806e63', display: 'flex', fontSize: 11, fontWeight: 900, gap: 8, letterSpacing: '0.12em', padding: '14px 16px', textTransform: 'uppercase' }}><Eye size={15} /> Preview bài viết</div>
-      <div style={{ background: gradient || '#d8c6bb', minHeight: 170, overflow: 'hidden', position: 'relative' }}>
+    <aside style={{ alignSelf: 'start', background: '#EAEAEA', border: '1px solid #EAEAEA', borderRadius: 20, overflow: 'hidden', position: 'sticky', top: 22 }}>
+      <div style={{ alignItems: 'center', borderBottom: '1px solid #EAEAEA', color: '#7F7F7F', display: 'flex', fontSize: 11, fontWeight: 900, gap: 8, letterSpacing: '0.12em', padding: '14px 16px', textTransform: 'uppercase' }}><Eye size={15} /> Preview bài viết</div>
+      <div style={{ background: gradient || '#BFBFBF', minHeight: 170, overflow: 'hidden', position: 'relative' }}>
         {image && <div style={{ backgroundImage: `url("${image}")`, backgroundPosition: 'center', backgroundSize: 'cover', inset: 0, position: 'absolute' }} />}
         <div style={{ background: 'linear-gradient(180deg, transparent 20%, rgba(34,22,18,0.78))', inset: 0, position: 'absolute' }} />
-        <div style={{ bottom: 0, color: '#fff', padding: 16, position: 'absolute' }}><div style={{ fontSize: 10, fontWeight: 900, letterSpacing: '0.13em', marginBottom: 7, textTransform: 'uppercase' }}>{tag || 'CHUYÊN MỤC'}</div><h2 style={{ fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 23, fontWeight: 400, lineHeight: 1.08, margin: 0 }}>{title || 'Tiêu đề bài viết'}</h2><div style={{ fontSize: 11, marginTop: 8, opacity: 0.8 }}>{readTime || 'Thời gian đọc'}</div></div>
+        <div style={{ bottom: 0, color: '#FFFFFF', padding: 16, position: 'absolute' }}><div style={{ fontSize: 10, fontWeight: 900, letterSpacing: '0.13em', marginBottom: 7, textTransform: 'uppercase' }}>{tag || 'CHUYÊN MỤC'}</div><h2 style={{ fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 23, fontWeight: 400, lineHeight: 1.08, margin: 0 }}>{title || 'Tiêu đề bài viết'}</h2><div style={{ fontSize: 11, marginTop: 8, opacity: 0.8 }}>{readTime || 'Thời gian đọc'}</div></div>
       </div>
       <div style={{ maxHeight: 520, overflowY: 'auto', padding: 18 }}>
-        <p style={{ color: '#81756e', fontSize: 12, lineHeight: 1.65, margin: '0 0 18px' }}>{intro || desc || 'Phần mở đầu sẽ hiển thị tại đây...'}</p>
-        {sections.map((section, index) => <section key={index} style={{ borderTop: '1px solid #e7dbd2', padding: '15px 0' }}><h3 style={{ color: '#72383d', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 17, fontWeight: 400, margin: '0 0 7px' }}>{section.heading || 'Tiêu đề phần'}</h3>{section.image && <div style={{ backgroundImage: `url("${section.image}")`, backgroundPosition: 'center', backgroundSize: 'cover', borderRadius: 9, height: 105, marginBottom: 9 }} />}<p style={{ color: '#81756e', fontSize: 12, lineHeight: 1.65, margin: 0 }}>{section.body || 'Nội dung phần sẽ hiển thị tại đây...'}</p></section>)}
+        <p style={{ color: '#7F7F7F', fontSize: 12, lineHeight: 1.65, margin: '0 0 18px' }}>{intro || desc || 'Phần mở đầu sẽ hiển thị tại đây...'}</p>
+        {sections.map((section, index) => <section key={index} style={{ borderTop: '1px solid #EAEAEA', padding: '15px 0' }}><h3 style={{ color: '#72383d', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 17, fontWeight: 400, margin: '0 0 7px' }}>{section.heading || 'Tiêu đề phần'}</h3>{section.image && <div style={{ backgroundImage: `url("${section.image}")`, backgroundPosition: 'center', backgroundSize: 'cover', borderRadius: 9, height: 105, marginBottom: 9 }} />}<p style={{ color: '#7F7F7F', fontSize: 12, lineHeight: 1.65, margin: 0 }}>{section.body || 'Nội dung phần sẽ hiển thị tại đây...'}</p></section>)}
       </div>
-      <div style={{ alignItems: 'center', borderTop: '1px solid #eadfd7', color: '#9b8c83', display: 'flex', fontSize: 11, gap: 7, padding: '12px 16px' }}><Smartphone size={14} /> Xem như trên trang public</div>
+      <div style={{ alignItems: 'center', borderTop: '1px solid #EAEAEA', color: '#7F7F7F', display: 'flex', fontSize: 11, gap: 7, padding: '12px 16px' }}><Smartphone size={14} /> Xem như trên trang public</div>
     </aside>
   );
 }
 
-function SubmitButton() { const { pending } = useFormStatus(); return <button type="submit" disabled={pending} style={{ alignItems: 'center', background: '#72383d', border: 0, borderRadius: 999, color: '#fff', cursor: pending ? 'wait' : 'pointer', display: 'inline-flex', fontSize: 13, fontWeight: 800, gap: 9, padding: '13px 20px' }}><Save size={16} />{pending ? 'Đang lưu...' : 'Lưu bài viết'}<ArrowUpRight size={15} /></button>; }
-function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) { return <label style={{ display: 'block' }}><span style={{ color: '#4b403a', display: 'block', fontSize: 12, fontWeight: 800, letterSpacing: '0.04em', marginBottom: 7 }}>{label}</span>{hint && <span style={{ color: '#948881', display: 'block', fontSize: 11, lineHeight: 1.5, marginBottom: 7 }}>{hint}</span>}{children}</label>; }
+function SubmitButton() { const { pending } = useFormStatus(); return <button type="submit" disabled={pending} style={{ alignItems: 'center', background: '#72383d', border: 0, borderRadius: 999, color: '#FFFFFF', cursor: pending ? 'wait' : 'pointer', display: 'inline-flex', fontSize: 13, fontWeight: 800, gap: 9, padding: '13px 20px' }}><Save size={16} />{pending ? 'Đang lưu...' : 'Lưu bài viết'}<ArrowUpRight size={15} /></button>; }
+function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) { return <label style={{ display: 'block' }}><span style={{ color: '#080400', display: 'block', fontSize: 12, fontWeight: 800, letterSpacing: '0.04em', marginBottom: 7 }}>{label}</span>{hint && <span style={{ color: '#7F7F7F', display: 'block', fontSize: 11, lineHeight: 1.5, marginBottom: 7 }}>{hint}</span>}{children}</label>; }
 
-const inputClass = 'w-full rounded-xl border border-[#ded4cc] bg-white px-3 py-2.5 text-sm text-[#332d2a] outline-none transition focus:border-[#9a7768] focus:ring-2 focus:ring-[#f1e5de]';
+const inputClass = 'w-full rounded-xl border border-[#BFBFBF] bg-white px-3 py-2.5 text-sm text-[#080400] outline-none transition focus:border-[#9B704D] focus:ring-2 focus:ring-[#EAEAEA]';
 const sectionTitle = { alignItems: 'center', display: 'flex', gap: 12, marginBottom: 4 };
-const noticeError = { background: '#fff0ee', border: '1px solid #f0c6c0', borderRadius: 12, color: '#a0473d', fontSize: 13, padding: '12px 14px' };
-const noticeSuccess = { background: '#edf7f0', border: '1px solid #cbe6d2', borderRadius: 12, color: '#39704d', fontSize: 13, padding: '12px 14px' };
+const noticeError = { background: '#EAEAEA', border: '1px solid #f0c6c0', borderRadius: 12, color: '#a0473d', fontSize: 13, padding: '12px 14px' };
+const noticeSuccess = { background: '#EAEAEA', border: '1px solid #cbe6d2', borderRadius: 12, color: '#7F7F7F', fontSize: 13, padding: '12px 14px' };

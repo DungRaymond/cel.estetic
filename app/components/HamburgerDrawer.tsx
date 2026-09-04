@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Mail, Phone, Search, X } from "lucide-react";
 import { COMPANY, MAIN_NAV } from "@/app/data/site";
 
-const BRAND_COLOR = "#72383D";
+const BRAND_COLOR = "#080400";
 
 type MenuItem = {
   label: string;
@@ -101,7 +101,7 @@ export default function HamburgerDrawer({
           width: "78vw",
           maxWidth: 320,
           height: "100%",
-          backgroundColor: "#fff",
+          backgroundColor: "#FFFFFF",
           zIndex: drawerZIndex,
           transform: "translateX(0)",
           padding: "24px 20px",
@@ -125,7 +125,7 @@ export default function HamburgerDrawer({
             type="button"
             aria-label="Đóng menu"
             onClick={onClose}
-            style={{ background: "none", border: "none", fontSize: 24, padding: 0, cursor: "pointer", color: "#555" }}
+            style={{ background: "none", border: "none", fontSize: 24, padding: 0, cursor: "pointer", color: "#7F7F7F" }}
           >
             <X size={24} />
           </button>
@@ -141,11 +141,11 @@ export default function HamburgerDrawer({
                   style={{
                     fontSize: 15,
                     fontWeight: active ? 700 : 300,
-                    color: active ? BRAND_COLOR : "#1a1a1a",
+                    color: active ? BRAND_COLOR : "#080400",
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
-                    borderBottom: "1px solid #f0f0f0",
+                    borderBottom: "1px solid #EAEAEA",
                     paddingBottom: 12,
                     cursor: "pointer",
                     fontFamily: "var(--font-nunito), sans-serif",
@@ -170,7 +170,7 @@ export default function HamburgerDrawer({
                 width: "100%",
                 padding: "12px 40px 12px 0",
                 border: "none",
-                borderBottom: "1px solid #333",
+                borderBottom: "1px solid #080400",
                 fontSize: 12,
                 outline: "none",
                 borderRadius: 0,

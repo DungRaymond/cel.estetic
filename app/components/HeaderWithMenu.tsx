@@ -17,10 +17,10 @@ type HeaderWithMenuProps = {
 
 export default function HeaderWithMenu({
   activeLabel,
-  lineColor = "#72383D",
-  textColor = "#72383D",
+  lineColor = "#080400",
+  textColor = "#080400",
   right,
-  style = { backgroundColor: "#fff", borderBottom: "1px solid #eee", position: "sticky", top: 0, zIndex: 50 },
+  style = { backgroundColor: "#FFFFFF", borderBottom: "1px solid #EAEAEA", position: "sticky", top: 0, zIndex: 50 },
   overlayZIndex,
   drawerZIndex,
 }: HeaderWithMenuProps) {

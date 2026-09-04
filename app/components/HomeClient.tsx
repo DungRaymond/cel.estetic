@@ -25,8 +25,8 @@ export type HomeBlogPost = {
 };
 
 // ─── CONSTANTS ──────────────────────────────────────────────────────────────
-const BRAND_COLOR = "#72383D";
-const BRAND_ORANGE = "#EFE9E1";
+const BRAND_COLOR = "#080400";
+const BRAND_ORANGE = "#FFFFFF";
 
 // Hero carousel images + links (Uploadcare)
 const heroBanners = [
@@ -38,7 +38,7 @@ const heroBanners = [
 // ─── DATA ────────────────────────────────────────────────────────────────────
 const routines = [
   {
-    color: "#F0E6D3",
+    color: "#9B704D",
     title: "Liệu trình Đặc trị Nám & Tăng sắc tố",
     subtitle: "Whitening Treatment",
     description:
@@ -109,7 +109,7 @@ const ProductCard = ({ product }: { product: HomeProduct }) => {
       href={`/san-pham/${product.slug}`}
       style={{ color: "inherit", display: "block", marginBottom: 16, textDecoration: "none", width: "100%" }}
     >
-      <CoverImage src={product["img-link"]} alt={name} sizes="50vw" imageStyle={{ objectFit: "contain" }} containerStyle={{ aspectRatio: "1/1", background: "#fff", width: "100%" }} />
+      <CoverImage src={product["img-link"]} alt={name} sizes="50vw" imageStyle={{ objectFit: "contain" }} containerStyle={{ aspectRatio: "1/1", background: "#FFFFFF", width: "100%" }} />
       <div style={{ marginTop: 10 }}>
         <p style={{ fontSize: 10, color: BRAND_COLOR, fontWeight: 700, margin: "0 0 4px" }}>
           {product.category}
@@ -130,7 +130,7 @@ const ProductCard = ({ product }: { product: HomeProduct }) => {
         </p>
         <p
           style={{
-            color: "#666",
+            color: "#7F7F7F",
             display: "-webkit-box",
             fontSize: 12,
             lineHeight: 1.45,
@@ -173,7 +173,7 @@ const DesktopSectionTitle = ({ eyebrow, title }: { eyebrow: string; title: strin
     >
       {eyebrow}
     </p>
-    <h2 style={{ color: "#1a1a1a", fontSize: 34, fontWeight: 900, lineHeight: 1.1, margin: 0 }}>
+    <h2 style={{ color: "#080400", fontSize: 34, fontWeight: 900, lineHeight: 1.1, margin: 0 }}>
       {title}
     </h2>
   </div>
@@ -193,7 +193,7 @@ const DesktopProductCard = ({ product }: { product: HomeProduct }) => {
       }}
     >
       <article>
-        <CoverImage src={product["img-link"]} alt={name} sizes="(min-width: 960px) 25vw, 50vw" imageStyle={{ objectFit: "contain" }} containerStyle={{ aspectRatio: "1/1", backgroundColor: "#fff", border: "1px solid #eee7e0", width: "100%" }} />
+        <CoverImage src={product["img-link"]} alt={name} sizes="(min-width: 960px) 25vw, 50vw" imageStyle={{ objectFit: "contain" }} containerStyle={{ aspectRatio: "1/1", backgroundColor: "#FFFFFF", border: "1px solid #EAEAEA", width: "100%" }} />
         <div style={{ paddingTop: 14 }}>
           <p
             style={{
@@ -209,7 +209,7 @@ const DesktopProductCard = ({ product }: { product: HomeProduct }) => {
           </p>
           <h3
             style={{
-              color: "#1a1a1a",
+              color: "#080400",
               display: "-webkit-box",
               fontSize: 15,
               fontWeight: 800,
@@ -225,7 +225,7 @@ const DesktopProductCard = ({ product }: { product: HomeProduct }) => {
           </h3>
           <p
             style={{
-              color: "#666",
+              color: "#7F7F7F",
               display: "-webkit-box",
               fontSize: 13,
               lineHeight: 1.55,
@@ -260,8 +260,8 @@ const DesktopHome = ({
     <div
       className="desktop-home"
       style={{
-        backgroundColor: "#fff",
-        color: "#1a1a1a",
+        backgroundColor: "#FFFFFF",
+        color: "#080400",
         fontFamily: "var(--font-nunito), sans-serif",
         minHeight: "100vh",
       }}
@@ -270,7 +270,7 @@ const DesktopHome = ({
         style={{
           alignItems: "center",
           backgroundColor: "rgba(255,255,255,0.94)",
-          borderBottom: "1px solid #f0ece8",
+          borderBottom: "1px solid #EAEAEA",
           display: "flex",
           height: 78,
           justifyContent: "space-between",
@@ -280,7 +280,7 @@ const DesktopHome = ({
           zIndex: 40,
         }}
       >
-        <Link href="/" style={{ color: "#1a1a1a", fontSize: 26, fontWeight: 900, letterSpacing: 0, textDecoration: "none" }}>
+        <Link href="/" style={{ color: "#080400", fontSize: 26, fontWeight: 900, letterSpacing: 0, textDecoration: "none" }}>
           cel.estetic
         </Link>
         <nav style={{ alignItems: "center", display: "flex", gap: 30 }}>
@@ -294,7 +294,7 @@ const DesktopHome = ({
             <Link
               key={`${item.href}-${item.label}`}
               href={item.href}
-              style={{ color: "#333", fontSize: 14, fontWeight: 800, letterSpacing: "0.04em", textDecoration: "none", textTransform: "uppercase" }}
+              style={{ color: "#080400", fontSize: 14, fontWeight: 800, letterSpacing: "0.04em", textDecoration: "none", textTransform: "uppercase" }}
             >
               {item.label}
             </Link>
@@ -327,7 +327,7 @@ const DesktopHome = ({
           <div
             style={{
               alignItems: "flex-start",
-              backgroundColor: "#f8f4f1",
+              backgroundColor: "#EAEAEA",
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",
@@ -337,22 +337,22 @@ const DesktopHome = ({
             <p style={{ color: BRAND_COLOR, fontSize: 12, fontWeight: 900, letterSpacing: "0.16em", margin: "0 0 16px", textTransform: "uppercase" }}>
               GAIA COSMECEUTICALS · Exclusive Distributor
             </p>
-            <h1 style={{ color: "#1a1a1a", fontSize: 56, fontWeight: 900, letterSpacing: 0, lineHeight: 1.02, margin: "0 0 22px", maxWidth: 620 }}>
+            <h1 style={{ color: "#080400", fontSize: 56, fontWeight: 900, letterSpacing: 0, lineHeight: 1.02, margin: "0 0 22px", maxWidth: 620 }}>
               Celestetic Vietnam
             </h1>
-            <p style={{ color: "#555", fontSize: 17, lineHeight: 1.8, margin: "0 0 34px", maxWidth: 560 }}>
+            <p style={{ color: "#7F7F7F", fontSize: 17, lineHeight: 1.8, margin: "0 0 34px", maxWidth: 560 }}>
               GAIA Cosmeceuticals là nhà phân phối độc quyền Celestetic tại Việt Nam, mang đến sản phẩm dược mỹ phẩm và liệu trình chăm sóc da chuyên sâu chuẩn Bỉ.
             </p>
             <div style={{ display: "flex", gap: 12 }}>
               <Link
                 href="/san-pham"
-                style={{ backgroundColor: BRAND_COLOR, color: "#fff", fontSize: 13, fontWeight: 900, padding: "14px 24px", textDecoration: "none", textTransform: "uppercase" }}
+                style={{ backgroundColor: BRAND_COLOR, color: "#FFFFFF", fontSize: 13, fontWeight: 900, padding: "14px 24px", textDecoration: "none", textTransform: "uppercase" }}
               >
                 Khám phá sản phẩm
               </Link>
               <Link
                 href="/gioi-thieu"
-                style={{ border: "1px solid #1a1a1a", color: "#1a1a1a", fontSize: 13, fontWeight: 900, padding: "14px 24px", textDecoration: "none", textTransform: "uppercase" }}
+                style={{ border: "1px solid #080400", color: "#080400", fontSize: 13, fontWeight: 900, padding: "14px 24px", textDecoration: "none", textTransform: "uppercase" }}
               >
                 Về GAIA
               </Link>
@@ -395,7 +395,7 @@ const DesktopHome = ({
                   aria-label={`Chọn banner ${index + 1}`}
                   onClick={() => onHeroDotClick(index)}
                   style={{
-                    backgroundColor: index === activeHeroIndex ? "#fff" : "rgba(255,255,255,0.48)",
+                    backgroundColor: index === activeHeroIndex ? "#FFFFFF" : "rgba(255,255,255,0.48)",
                     border: "none",
                     cursor: "pointer",
                     height: 4,
@@ -420,8 +420,8 @@ const DesktopHome = ({
                       {routine.subtitle}
                     </p>
                     <h3 style={{ fontSize: 21, fontWeight: 900, lineHeight: 1.24, margin: "0 0 10px" }}>{routine.title}</h3>
-                    <p style={{ color: "#555", fontSize: 14, lineHeight: 1.7, margin: "0 0 12px" }}>{routine.description}</p>
-                    <p style={{ color: "#333", fontSize: 13, fontWeight: 800, lineHeight: 1.5, margin: 0 }}>
+                    <p style={{ color: "#7F7F7F", fontSize: 14, lineHeight: 1.7, margin: "0 0 12px" }}>{routine.description}</p>
+                    <p style={{ color: "#080400", fontSize: 13, fontWeight: 800, lineHeight: 1.5, margin: 0 }}>
                       {routine.products.join(" · ")}
                     </p>
                   </article>
@@ -447,10 +447,10 @@ const DesktopHome = ({
             <div style={{ alignItems: "end", display: "flex", justifyContent: "space-between", marginBottom: 30 }}>
               <DesktopSectionTitle eyebrow="Skincare Journal" title="Kiến thức chăm da" />
               <div style={{ display: "flex", gap: 10, marginBottom: 4 }}>
-                <button type="button" onClick={onPreviousPost} aria-label="Bài trước" style={{ background: "#fff", border: "1px solid #ddd", cursor: "pointer", fontSize: 24, height: 42, width: 42 }}>
+                <button type="button" onClick={onPreviousPost} aria-label="Bài trước" style={{ background: "#FFFFFF", border: "1px solid #ddd", cursor: "pointer", fontSize: 24, height: 42, width: 42 }}>
                   ‹
                 </button>
-                <button type="button" onClick={onNextPost} aria-label="Bài tiếp theo" style={{ background: "#fff", border: "1px solid #ddd", cursor: "pointer", fontSize: 24, height: 42, width: 42 }}>
+                <button type="button" onClick={onNextPost} aria-label="Bài tiếp theo" style={{ background: "#FFFFFF", border: "1px solid #ddd", cursor: "pointer", fontSize: 24, height: 42, width: 42 }}>
                   ›
                 </button>
               </div>
@@ -459,12 +459,12 @@ const DesktopHome = ({
             <div style={{ display: "grid", gap: 28, gridTemplateColumns: "1.15fr 0.85fr" }}>
               <Link href={`/blog/${activeBlog.slug}`} style={{ color: "inherit", textDecoration: "none" }}>
                 <article>
-                  <CoverImage src={activeBlog.image} alt={activeBlog.title} sizes="60vw" containerStyle={{ aspectRatio: "16/9", backgroundColor: "#f8f4f1", marginBottom: 20 }} />
+                  <CoverImage src={activeBlog.image} alt={activeBlog.title} sizes="60vw" containerStyle={{ aspectRatio: "16/9", backgroundColor: "#EAEAEA", marginBottom: 20 }} />
                   <p style={{ color: BRAND_COLOR, fontSize: 12, fontWeight: 900, letterSpacing: "0.12em", margin: "0 0 8px", textTransform: "uppercase" }}>
                     {activeBlog.tag}
                   </p>
                   <h3 style={{ fontSize: 28, fontWeight: 900, lineHeight: 1.2, margin: "0 0 12px" }}>{activeBlog.title}</h3>
-                  <p style={{ color: "#555", fontSize: 15, lineHeight: 1.75, margin: 0 }}>{activeBlog.desc}</p>
+                  <p style={{ color: "#7F7F7F", fontSize: 15, lineHeight: 1.75, margin: 0 }}>{activeBlog.desc}</p>
                 </article>
               </Link>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -474,8 +474,8 @@ const DesktopHome = ({
                     type="button"
                     onClick={() => onBlogSelect(index)}
                     style={{
-                      backgroundColor: index === activeBlogIndex ? "#f8f4f1" : "#fff",
-                      border: `1px solid ${index === activeBlogIndex ? BRAND_COLOR : "#eee"}`,
+                      backgroundColor: index === activeBlogIndex ? "#EAEAEA" : "#FFFFFF",
+                      border: `1px solid ${index === activeBlogIndex ? BRAND_COLOR : "#EAEAEA"}`,
                       cursor: "pointer",
                       padding: 18,
                       textAlign: "left",
@@ -484,7 +484,7 @@ const DesktopHome = ({
                     <p style={{ color: BRAND_COLOR, fontSize: 10, fontWeight: 900, letterSpacing: "0.1em", margin: "0 0 6px", textTransform: "uppercase" }}>
                       {post.tag}
                     </p>
-                    <p style={{ color: "#1a1a1a", fontSize: 15, fontWeight: 900, lineHeight: 1.35, margin: 0 }}>{post.title}</p>
+                    <p style={{ color: "#080400", fontSize: 15, fontWeight: 900, lineHeight: 1.35, margin: 0 }}>{post.title}</p>
                   </button>
                 ))}
               </div>
@@ -637,8 +637,8 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
           width: "100%",
           overflowX: "hidden",
           fontFamily: "var(--font-nunito), sans-serif",
-          color: "#1a1a1a",
-          backgroundColor: "#fff",
+          color: "#080400",
+          backgroundColor: "#FFFFFF",
         }}
       >
         <HamburgerDrawer open={menuOpen} onClose={() => setMenuOpen(false)} activeLabel="TRANG CHỦ" />
@@ -713,7 +713,7 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
                 width: i === dotIndex ? 22 : 7,
                 height: 7,
                 borderRadius: 4,
-                backgroundColor: i === dotIndex ? "#fff" : "rgba(255,255,255,0.5)",
+                backgroundColor: i === dotIndex ? "#FFFFFF" : "rgba(255,255,255,0.5)",
                 transition: "width 0.35s ease-out",
                 cursor: "pointer",
               }}
@@ -749,7 +749,7 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
                 </p>
                 <h3
                   style={{
-                    color: "#1a1a1a",
+                    color: "#080400",
                     fontSize: 17,
                     fontWeight: 800,
                     lineHeight: 1.28,
@@ -758,14 +758,14 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
                 >
                   {routine.title}
                 </h3>
-                <p style={{ color: "#555", fontSize: 13, lineHeight: 1.65, margin: "10px 0 0" }}>
+                <p style={{ color: "#7F7F7F", fontSize: 13, lineHeight: 1.65, margin: "10px 0 0" }}>
                   {routine.description}
                 </p>
                 <div style={{ width: 40, height: 2, backgroundColor: BRAND_COLOR, marginTop: 12 }} />
                 <div style={{ marginTop: 12 }}>
                   <p
                     style={{
-                      color: "#1a1a1a",
+                      color: "#080400",
                       fontSize: 12,
                       fontWeight: 800,
                       letterSpacing: "0.04em",
@@ -775,12 +775,12 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
                   >
                     Sản phẩm chủ lực
                   </p>
-                  <p style={{ color: "#333", fontSize: 13, lineHeight: 1.55, margin: 0 }}>
+                  <p style={{ color: "#080400", fontSize: 13, lineHeight: 1.55, margin: 0 }}>
                     {routine.products.join(" · ")}
                   </p>
                 </div>
-                <p style={{ color: "#666", fontSize: 13, lineHeight: 1.65, margin: "10px 0 0" }}>
-                  <strong style={{ color: "#1a1a1a" }}>Cơ chế hoạt động: </strong>
+                <p style={{ color: "#7F7F7F", fontSize: 13, lineHeight: 1.65, margin: "10px 0 0" }}>
+                  <strong style={{ color: "#080400" }}>Cơ chế hoạt động: </strong>
                   {routine.mechanism}
                 </p>
               </div>
@@ -837,7 +837,7 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
                   key={post.slug}
                   href={`/blog/${post.slug}`}
                   style={{
-                    backgroundColor: "#f8f4f1",
+                    backgroundColor: "#EAEAEA",
                     display: "block",
                     flex: "0 0 auto",
                     height: "100%",
@@ -856,7 +856,7 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
               {blogPosts[blogIndex].tag}
             </span>
             <h3 style={{ fontSize: 16, fontWeight: 700, margin: "8px 0" }}>{blogPosts[blogIndex].title}</h3>
-            <p style={{ fontSize: 13, color: "#666", lineHeight: 1.5, margin: "0 0 20px" }}>{blogPosts[blogIndex].desc}</p>
+            <p style={{ fontSize: 13, color: "#7F7F7F", lineHeight: 1.5, margin: "0 0 20px" }}>{blogPosts[blogIndex].desc}</p>
 
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div style={{ display: "flex", gap: 8 }}>
@@ -881,9 +881,9 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
                 href={`/blog/${blogPosts[blogIndex].slug}`}
                 style={{
                   padding: "8px 24px",
-                  border: "1px solid #1a1a1a",
+                  border: "1px solid #080400",
                   background: "none",
-                  color: "#1a1a1a",
+                  color: "#080400",
                   fontSize: 11,
                   fontWeight: 700,
                   cursor: "pointer",

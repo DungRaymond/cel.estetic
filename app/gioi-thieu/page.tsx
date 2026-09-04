@@ -2,8 +2,8 @@ import Link from "next/link";
 import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
 
-const BRAND_COLOR = "#72383D";
-const BRAND_ORANGE = "#EFE9E1";
+const BRAND_COLOR = "#080400";
+const BRAND_ORANGE = "#FFFFFF";
 
 // ─── Wave Divider SVG ───────────────────────────────────────────────
 function WaveDivider({ flip = false }: { flip?: boolean }) {
@@ -48,14 +48,14 @@ function CriterionCard({
   return (
     <div
       style={{
-        background: "#fff",
+        background: "#FFFFFF",
         borderRadius: 14,
         padding: "18px 16px",
         display: "flex",
         alignItems: "flex-start",
         gap: 12,
         boxShadow: "0 2px 12px rgba(114,56,61,0.07)",
-        border: "1px solid #EFE9E1",
+        border: "1px solid #FFFFFF",
       }}
     >
       <span style={{ fontSize: 22, lineHeight: 1 }}>{icon}</span>
@@ -64,7 +64,7 @@ function CriterionCard({
           margin: 0,
           fontSize: 13.5,
           lineHeight: 1.6,
-          color: "#333",
+          color: "#080400",
           fontFamily: "var(--font-nunito), sans-serif",
         }}
       >
@@ -141,7 +141,7 @@ export default function AboutPage() {
   ];
 
   return (
-    <div style={{ width: "100%", background: "#fafafa", overflowX: "hidden" }}>
+    <div style={{ width: "100%", background: "#FFFFFF", overflowX: "hidden" }}>
       {/* ── Topbar ── */}
       <header
         style={{
@@ -157,8 +157,8 @@ export default function AboutPage() {
       >
         <HeaderWithMenu
           activeLabel="GIỚI THIỆU"
-          lineColor="#fff"
-          textColor="#fff"
+          lineColor="#FFFFFF"
+          textColor="#FFFFFF"
           overlayZIndex={40}
           drawerZIndex={50}
           style={{ padding: 0 }}
@@ -224,7 +224,7 @@ export default function AboutPage() {
       ══════════════════════════════════════════════ */}
       <section
         style={{
-          background: `linear-gradient(160deg, #EFE9E1 0%, #fff 100%)`,
+          background: `linear-gradient(160deg, #FFFFFF 0%, #FFFFFF 100%)`,
           padding: "48px 24px 0",
           textAlign: "center",
           position: "relative",
@@ -301,7 +301,7 @@ export default function AboutPage() {
             style={{
               margin: "0 0 36px",
               fontSize: 14,
-              color: "#666",
+              color: "#7F7F7F",
               lineHeight: 1.6,
               fontFamily: "var(--font-nunito), sans-serif",
               maxWidth: 300,
@@ -323,7 +323,7 @@ export default function AboutPage() {
         style={{
           background: BRAND_COLOR,
           padding: "40px 20px 48px",
-          color: "#fff",
+          color: "#FFFFFF",
         }}
       >
         <div
@@ -344,7 +344,7 @@ export default function AboutPage() {
             margin: "0 0 20px",
             fontSize: 22,
             fontWeight: 900,
-            color: "#fff",
+            color: "#FFFFFF",
             lineHeight: 1.3,
             fontFamily: "var(--font-nunito), sans-serif",
           }}
@@ -393,14 +393,14 @@ export default function AboutPage() {
       {/* ══════════════════════════════════════════════
           CELESTETIC SECTION
       ══════════════════════════════════════════════ */}
-      <section style={{ background: "#fff", padding: "48px 20px 0" }}>
+      <section style={{ background: "#FFFFFF", padding: "48px 20px 0" }}>
         {/* Brand badge */}
         <div
           style={{
             display: "inline-flex",
             alignItems: "center",
             gap: 8,
-            background: "#EFE9E1",
+            background: "#FFFFFF",
             border: `1px solid ${BRAND_COLOR}30`,
             borderRadius: 24,
             padding: "6px 14px",
@@ -436,7 +436,7 @@ export default function AboutPage() {
             fontSize: 26,
             fontWeight: 900,
             letterSpacing: 0,
-            color: "#1a1a1a",
+            color: "#080400",
             fontFamily: "var(--font-nunito), sans-serif",
           }}
         >
@@ -484,7 +484,7 @@ export default function AboutPage() {
       {/* Vision & Mission cards */}
       <section
         style={{
-          background: "#1a1a1a",
+          background: "#080400",
           padding: "36px 20px 48px",
         }}
       >
@@ -528,7 +528,7 @@ export default function AboutPage() {
             margin: "0 0 16px",
             fontSize: 15,
             fontWeight: 700,
-            color: "#fff",
+            color: "#FFFFFF",
             fontFamily: "var(--font-nunito), sans-serif",
           }}
         >
@@ -539,7 +539,7 @@ export default function AboutPage() {
             href="/san-pham"
             style={{
               display: "inline-block",
-              background: "#fff",
+              background: "#FFFFFF",
               color: BRAND_COLOR,
               fontWeight: 800,
               fontSize: 13,
@@ -557,7 +557,7 @@ export default function AboutPage() {
             style={{
               display: "inline-block",
               background: "rgba(255,255,255,0.15)",
-              color: "#fff",
+              color: "#FFFFFF",
               fontWeight: 700,
               fontSize: 13,
               padding: "12px 24px",

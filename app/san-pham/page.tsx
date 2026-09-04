@@ -10,8 +10,8 @@ import SiteFooter from "@/app/components/SiteFooter";
 import productsData from "@/app/data/danh-sach.json";
 import type { ProductCategory, ProductData } from "@/app/data/products";
 
-const BRAND_COLOR = "#72383D";
-const SOFT_BG = "#F7F3EF";
+const BRAND_COLOR = "#080400";
+const SOFT_BG = "#EAEAEA";
 
 const PRODUCTS = productsData as ProductData[];
 
@@ -41,7 +41,7 @@ const ProductCard = ({ product }: { product: ProductData }) => {
           alt={name}
           sizes="(min-width: 1100px) 260px, (min-width: 720px) 33vw, 50vw"
           imageStyle={{ objectFit: "contain" }}
-          containerStyle={{ aspectRatio: "1/1", backgroundColor: "#fff", border: "1px solid #eee", borderRadius: 8, width: "100%" }}
+          containerStyle={{ aspectRatio: "1/1", backgroundColor: "#FFFFFF", border: "1px solid #EAEAEA", borderRadius: 8, width: "100%" }}
         />
         <div style={{ paddingTop: 10 }}>
           <p
@@ -58,7 +58,7 @@ const ProductCard = ({ product }: { product: ProductData }) => {
           </p>
           <h2
             style={{
-              color: "#1a1a1a",
+              color: "#080400",
               display: "-webkit-box",
               fontSize: 13,
               fontWeight: 700,
@@ -74,7 +74,7 @@ const ProductCard = ({ product }: { product: ProductData }) => {
           </h2>
           <p
             style={{
-              color: "#666",
+              color: "#7F7F7F",
               display: "-webkit-box",
               fontSize: 12,
               lineHeight: 1.5,
@@ -122,8 +122,8 @@ function ProductsContent() {
   return (
     <div
       style={{
-        backgroundColor: "#fff",
-        color: "#1a1a1a",
+        backgroundColor: "#FFFFFF",
+        color: "#080400",
         fontFamily: "var(--font-nunito), sans-serif",
         minHeight: "100vh",
         overflowX: "hidden",
@@ -136,7 +136,7 @@ function ProductsContent() {
         onToggleMenu={() => setMenuOpen((open) => !open)}
         lineColor={BRAND_COLOR}
         textColor={BRAND_COLOR}
-        style={{ backgroundColor: "#fff", position: "sticky", top: 0, zIndex: 50 }}
+        style={{ backgroundColor: "#FFFFFF", position: "sticky", top: 0, zIndex: 50 }}
       />
 
       <main>
@@ -156,7 +156,7 @@ function ProductsContent() {
           <h1 style={{ fontSize: 28, fontWeight: 900, lineHeight: 1.1, margin: "0 0 12px" }}>
             Sản phẩm
           </h1>
-          <p style={{ color: "#555", fontSize: 14, lineHeight: 1.7, margin: 0, maxWidth: 560 }}>
+          <p style={{ color: "#7F7F7F", fontSize: 14, lineHeight: 1.7, margin: 0, maxWidth: 560 }}>
             Danh mục chăm sóc da chuyên sâu được phân phối độc quyền bởi GAIA Cosmeceuticals tại Việt Nam.
           </p>
         </section>
@@ -165,7 +165,7 @@ function ProductsContent() {
           <label
             htmlFor="product-search"
             style={{
-              border: "1px solid #e5e0dc",
+              border: "1px solid #EAEAEA",
               borderRadius: 8,
               display: "flex",
               gap: 10,
@@ -182,7 +182,7 @@ function ProductsContent() {
               placeholder="Tìm sản phẩm"
               style={{
                 border: "none",
-                color: "#1a1a1a",
+                color: "#080400",
                 flex: 1,
                 font: "inherit",
                 fontSize: 14,
@@ -210,10 +210,10 @@ function ProductsContent() {
                   type="button"
                   onClick={() => setActiveFilter(filter.value)}
                   style={{
-                    backgroundColor: active ? BRAND_COLOR : "#fff",
-                    border: `1px solid ${active ? BRAND_COLOR : "#e5e0dc"}`,
+                    backgroundColor: active ? BRAND_COLOR : "#FFFFFF",
+                    border: `1px solid ${active ? BRAND_COLOR : "#EAEAEA"}`,
                     borderRadius: 8,
-                    color: active ? "#fff" : "#333",
+                    color: active ? "#FFFFFF" : "#080400",
                     cursor: "pointer",
                     flex: "0 0 auto",
                     fontSize: 12,
@@ -246,11 +246,11 @@ function ProductsContent() {
               ))}
             </div>
           ) : (
-            <div style={{ backgroundColor: "#fafafa", borderRadius: 8, padding: "28px 18px", textAlign: "center" }}>
-              <p style={{ color: "#1a1a1a", fontSize: 15, fontWeight: 800, margin: "0 0 8px" }}>
+            <div style={{ backgroundColor: "#FFFFFF", borderRadius: 8, padding: "28px 18px", textAlign: "center" }}>
+              <p style={{ color: "#080400", fontSize: 15, fontWeight: 800, margin: "0 0 8px" }}>
                 Không tìm thấy sản phẩm
               </p>
-              <p style={{ color: "#666", fontSize: 13, lineHeight: 1.6, margin: 0 }}>
+              <p style={{ color: "#7F7F7F", fontSize: 13, lineHeight: 1.6, margin: 0 }}>
                 Thử từ khóa khác hoặc chọn lại bộ lọc.
               </p>
             </div>
@@ -264,7 +264,7 @@ function ProductsContent() {
 
 export default function ProductsPage() {
   return (
-    <Suspense fallback={<div style={{ minHeight: "100vh", background: "#fff" }} />}>
+    <Suspense fallback={<div style={{ minHeight: "100vh", background: "#FFFFFF" }} />}>
       <ProductsContent />
     </Suspense>
   );

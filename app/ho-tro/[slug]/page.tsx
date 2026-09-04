@@ -31,7 +31,7 @@ export default async function SupportPage({ params }: Props) {
   if (!page) notFound();
 
   return (
-    <div style={{ background: "#fbfaf8", color: "#1a1a1a", fontFamily: "var(--font-nunito), sans-serif", minHeight: "100vh" }}>
+    <div style={{ background: "#FFFFFF", color: "#080400", fontFamily: "var(--font-nunito), sans-serif", minHeight: "100vh" }}>
       <HeaderWithMenu />
       <main>
         <header className="support-hero">

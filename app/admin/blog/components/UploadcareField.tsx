@@ -66,7 +66,7 @@ export function UploadcareImageField({ value, onChange }: Props) {
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={uploading}
-          className="shrink-0 rounded-xl border border-[#ded4cc] bg-white px-3 py-2.5 text-sm font-medium text-[#5f514a] hover:bg-[#fbf7f3] disabled:opacity-50"
+          className="shrink-0 rounded-xl border border-[#BFBFBF] bg-white px-3 py-2.5 text-sm font-medium text-[#5f514a] hover:bg-[#FFFFFF] disabled:opacity-50"
         >
           {uploading ? 'Đang tải lên…' : 'Chọn ảnh'}
         </button>
@@ -93,7 +93,7 @@ export function UploadcareImageField({ value, onChange }: Props) {
         placeholder="Dán URL ảnh Uploadcare hoặc URL ảnh khác..."
         rows={3}
         spellCheck={false}
-        className="w-full resize-y rounded-xl border border-[#ded4cc] bg-white px-3 py-2.5 font-mono text-xs leading-6 text-[#332d2a] outline-none transition focus:border-[#9a7768] focus:ring-2 focus:ring-[#f1e5de]"
+        className="w-full resize-y rounded-xl border border-[#BFBFBF] bg-white px-3 py-2.5 font-mono text-xs leading-6 text-[#080400] outline-none transition focus:border-[#9B704D] focus:ring-2 focus:ring-[#EAEAEA]"
       />
 
       <div className="flex flex-wrap items-center gap-3">
@@ -109,16 +109,16 @@ export function UploadcareImageField({ value, onChange }: Props) {
           placeholder="1600x900"
           pattern="[0-9]+x[0-9]+"
           inputMode="text"
-          className="w-32 rounded-lg border border-[#ded4cc] bg-white px-3 py-2 font-mono text-xs text-[#332d2a] outline-none focus:border-[#9a7768] focus:ring-2 focus:ring-[#f1e5de]"
+          className="w-32 rounded-lg border border-[#BFBFBF] bg-white px-3 py-2 font-mono text-xs text-[#080400] outline-none focus:border-[#9B704D] focus:ring-2 focus:ring-[#EAEAEA]"
         />
-        <span className="text-xs text-[#9a8d84]">Ví dụ: 1600x900</span>
+        <span className="text-xs text-[#7F7F7F]">Ví dụ: 1600x900</span>
       </div>
 
       {error && <p className="text-sm text-red-600">{error}</p>}
 
       {value ? (
         <div
-          className="h-32 w-full max-w-xs rounded-xl border border-[#eee5de] bg-cover bg-center"
+          className="h-32 w-full max-w-xs rounded-xl border border-[#EAEAEA] bg-cover bg-center"
           style={{ backgroundImage: `url("${value}")` }}
         />
       ) : (

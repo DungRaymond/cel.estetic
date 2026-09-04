@@ -12,9 +12,9 @@ const STATUS_LABEL: Record<BlogStatus, string> = {
 };
 
 const STATUS_TONE: Record<BlogStatus, { background: string; color: string; dot: string }> = {
-  draft: { background: '#fff5db', color: '#9b6514', dot: '#d9992d' },
-  published: { background: '#e5f3ec', color: '#317255', dot: '#4f9a70' },
-  archived: { background: '#efeeec', color: '#77736d', dot: '#96918a' },
+  draft: { background: '#FFFFFF5db', color: '#9B704D', dot: '#9B704D' },
+  published: { background: '#EAEAEA', color: '#7F7F7F', dot: '#7F7F7F' },
+  archived: { background: '#EAEAEA', color: '#7F7F7F', dot: '#7F7F7F' },
 };
 
 function formatDate(value?: string) {
@@ -32,25 +32,25 @@ export default async function AdminBlogListPage() {
   const draftCount = posts.filter((post) => post.status === 'draft').length;
 
   return (
-    <main style={{ background: '#f8f6f2', minHeight: 'calc(100vh - 73px)', padding: '0 20px 72px' }}>
+    <main style={{ background: '#EAEAEA', minHeight: 'calc(100vh - 73px)', padding: '0 20px 72px' }}>
       <div style={{ margin: '0 auto', maxWidth: 1180 }}>
         <section style={{ alignItems: 'flex-end', display: 'flex', flexWrap: 'wrap', gap: 28, justifyContent: 'space-between', padding: '54px 0 38px' }}>
           <div>
-            <div style={{ alignItems: 'center', color: '#9a7768', display: 'flex', fontSize: 11, fontWeight: 800, gap: 8, letterSpacing: '0.18em', textTransform: 'uppercase' }}>
+            <div style={{ alignItems: 'center', color: '#9B704D', display: 'flex', fontSize: 11, fontWeight: 800, gap: 8, letterSpacing: '0.18em', textTransform: 'uppercase' }}>
               {/* <Sparkles size={15} strokeWidth={1.8} /> */}
               Content studio
             </div>
-            <h1 style={{ color: '#2e2926', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 'clamp(42px, 7vw, 72px)', fontWeight: 400, letterSpacing: '-0.055em', lineHeight: 0.96, margin: '18px 0 16px' }}>
+            <h1 style={{ color: '#080400', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 'clamp(42px, 7vw, 72px)', fontWeight: 400, letterSpacing: '-0.055em', lineHeight: 0.96, margin: '18px 0 16px' }}>
               Journal éditorial
             </h1>
-            <p style={{ color: '#7c746d', fontSize: 15, lineHeight: 1.7, margin: 0, maxWidth: 480 }}>
+            <p style={{ color: '#7F7F7F', fontSize: 15, lineHeight: 1.7, margin: 0, maxWidth: 480 }}>
               Quản lý những câu chuyện, kiến thức và liệu trình làm nên tiếng nói của CEL Estetic.
             </p>
           </div>
 
           <Link
             href="/admin/blog/new"
-            style={{ alignItems: 'center', background: '#72383d', borderRadius: 999, boxShadow: '0 10px 24px rgba(114,56,61,0.16)', color: '#fff', display: 'inline-flex', fontSize: 13, fontWeight: 800, gap: 10, padding: '14px 20px', textDecoration: 'none' }}
+            style={{ alignItems: 'center', background: '#72383d', borderRadius: 999, boxShadow: '0 10px 24px rgba(114,56,61,0.16)', color: '#FFFFFF', display: 'inline-flex', fontSize: 13, fontWeight: 800, gap: 10, padding: '14px 20px', textDecoration: 'none' }}
           >
             <Plus size={17} strokeWidth={2.3} />
             Tạo bài viết mới
@@ -60,13 +60,13 @@ export default async function AdminBlogListPage() {
         <section style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', marginBottom: 34 }}>
           {[
             { icon: FileText, label: 'Tổng bài viết', value: posts.length, accent: '#72383d' },
-            { icon: BookOpen, label: 'Đang hiển thị', value: publishedCount, accent: '#4f8066' },
-            { icon: Clock3, label: 'Bản nháp', value: draftCount, accent: '#b07a29' },
+            { icon: BookOpen, label: 'Đang hiển thị', value: publishedCount, accent: '#7F7F7F' },
+            { icon: Clock3, label: 'Bản nháp', value: draftCount, accent: '#9B704D' },
           ].map(({ icon: Icon, label, value, accent }) => (
-            <div key={label} style={{ background: '#fff', border: '1px solid #ebe5df', borderRadius: 18, display: 'flex', justifyContent: 'space-between', padding: '19px 20px' }}>
+            <div key={label} style={{ background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: 18, display: 'flex', justifyContent: 'space-between', padding: '19px 20px' }}>
               <div>
-                <p style={{ color: '#918981', fontSize: 11, fontWeight: 800, letterSpacing: '0.12em', margin: '0 0 11px', textTransform: 'uppercase' }}>{label}</p>
-                <p style={{ color: '#302a27', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 31, lineHeight: 1, margin: 0 }}>{value}</p>
+                <p style={{ color: '#7F7F7F', fontSize: 11, fontWeight: 800, letterSpacing: '0.12em', margin: '0 0 11px', textTransform: 'uppercase' }}>{label}</p>
+                <p style={{ color: '#080400', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 31, lineHeight: 1, margin: 0 }}>{value}</p>
               </div>
               <Icon color={accent} size={21} strokeWidth={1.7} />
             </div>
@@ -74,17 +74,17 @@ export default async function AdminBlogListPage() {
         </section>
 
         {posts.length === 0 ? (
-          <section style={{ background: '#fff', border: '1px solid #ebe5df', borderRadius: 22, padding: '76px 24px', textAlign: 'center' }}>
-            <BookOpen color="#9a7768" size={30} strokeWidth={1.5} />
-            <h2 style={{ color: '#332d2a', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 30, fontWeight: 400, margin: '18px 0 9px' }}>Chưa có bài viết</h2>
-            <p style={{ color: '#89817a', fontSize: 14, margin: '0 auto 22px' }}>Bắt đầu xây dựng bài viết đầu tiên cho Journal.</p>
+          <section style={{ background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: 22, padding: '76px 24px', textAlign: 'center' }}>
+            <BookOpen color="#9B704D" size={30} strokeWidth={1.5} />
+            <h2 style={{ color: '#080400', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 30, fontWeight: 400, margin: '18px 0 9px' }}>Chưa có bài viết</h2>
+            <p style={{ color: '#7F7F7F', fontSize: 14, margin: '0 auto 22px' }}>Bắt đầu xây dựng bài viết đầu tiên cho Journal.</p>
             <Link href="/admin/blog/new" style={{ color: '#72383d', fontSize: 13, fontWeight: 800, textDecoration: 'none' }}>Tạo bài viết <ArrowUpRight size={14} style={{ verticalAlign: 'middle' }} /></Link>
           </section>
         ) : (
           <section>
             <div style={{ alignItems: 'center', display: 'flex', justifyContent: 'space-between', marginBottom: 14 }}>
-              <h2 style={{ color: '#3b3430', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 25, fontWeight: 400, margin: 0 }}>Tất cả bài viết</h2>
-              <span style={{ color: '#9a918a', fontSize: 12 }}>{posts.length} stories</span>
+              <h2 style={{ color: '#080400', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 25, fontWeight: 400, margin: 0 }}>Tất cả bài viết</h2>
+              <span style={{ color: '#7F7F7F', fontSize: 12 }}>{posts.length} stories</span>
             </div>
 
             <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(285px, 1fr))' }}>
@@ -92,8 +92,8 @@ export default async function AdminBlogListPage() {
                 const status = post.status ?? 'draft';
                 const tone = STATUS_TONE[status];
                 return (
-                  <Link key={post.id} href={`/admin/blog/${post.id}`} style={{ background: '#fff', border: '1px solid #ebe5df', borderRadius: 20, color: 'inherit', display: 'flex', flexDirection: 'column', minHeight: 395, overflow: 'hidden', textDecoration: 'none', transition: 'transform 180ms ease, box-shadow 180ms ease' }}>
-                    <div style={{ background: `${post.gradient || '#eee8e1'}`, height: 185, overflow: 'hidden', position: 'relative' }}>
+                  <Link key={post.id} href={`/admin/blog/${post.id}`} style={{ background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: 20, color: 'inherit', display: 'flex', flexDirection: 'column', minHeight: 395, overflow: 'hidden', textDecoration: 'none', transition: 'transform 180ms ease, box-shadow 180ms ease' }}>
+                    <div style={{ background: `${post.gradient || '#EAEAEA'}`, height: 185, overflow: 'hidden', position: 'relative' }}>
                       {post.image && <div style={{ backgroundImage: `url("${post.image}")`, backgroundPosition: 'center', backgroundSize: 'cover', inset: 0, opacity: 0.93, position: 'absolute' }} />}
                       <div style={{ background: 'linear-gradient(180deg, rgba(30,20,15,0.02), rgba(30,20,15,0.28))', inset: 0, position: 'absolute' }} />
                       <span style={{ background: tone.background, borderRadius: 999, color: tone.color, fontSize: 10, fontWeight: 800, left: 15, letterSpacing: '0.08em', padding: '7px 10px', position: 'absolute', textTransform: 'uppercase', top: 15 }}>
@@ -106,10 +106,10 @@ export default async function AdminBlogListPage() {
                     </div>
 
                     <div style={{ display: 'flex', flex: 1, flexDirection: 'column', padding: '19px 19px 18px' }}>
-                      <p style={{ color: '#9a7768', fontSize: 10, fontWeight: 900, letterSpacing: '0.13em', margin: '0 0 11px', textTransform: 'uppercase' }}>{post.tag || 'Chưa phân loại'}</p>
-                      <h3 style={{ color: '#332d2a', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 23, fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.14, margin: 0 }}>{post.title}</h3>
-                      <p style={{ color: '#817972', display: '-webkit-box', fontSize: 13, lineHeight: 1.55, margin: '12px 0 17px', overflow: 'hidden', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2 }}>{post.desc}</p>
-                      <div style={{ alignItems: 'center', borderTop: '1px solid #f0ebe6', color: '#a09790', display: 'flex', fontSize: 11, justifyContent: 'space-between', marginTop: 'auto', paddingTop: 13 }}>
+                      <p style={{ color: '#9B704D', fontSize: 10, fontWeight: 900, letterSpacing: '0.13em', margin: '0 0 11px', textTransform: 'uppercase' }}>{post.tag || 'Chưa phân loại'}</p>
+                      <h3 style={{ color: '#080400', fontFamily: 'Arial, Helvetica Neue, Helvetica, sans-serif', fontSize: 23, fontWeight: 400, letterSpacing: '-0.025em', lineHeight: 1.14, margin: 0 }}>{post.title}</h3>
+                      <p style={{ color: '#7F7F7F', display: '-webkit-box', fontSize: 13, lineHeight: 1.55, margin: '12px 0 17px', overflow: 'hidden', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2 }}>{post.desc}</p>
+                      <div style={{ alignItems: 'center', borderTop: '1px solid #EAEAEA', color: '#7F7F7F', display: 'flex', fontSize: 11, justifyContent: 'space-between', marginTop: 'auto', paddingTop: 13 }}>
                         <span>Cập nhật {formatDate(post.updatedAt)}</span>
                         <span style={{ color: '#72383d', fontWeight: 800 }}>Chỉnh sửa</span>
                       </div>
