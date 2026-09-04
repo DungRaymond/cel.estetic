@@ -20,7 +20,7 @@ export const blogPostInputSchema = z.object({
   tag: z.string().trim().default(''),
   desc: z.string().trim().default(''),
   gradient: z.string().trim().default(''),
-  image: z.string().trim().optional().refine((value) => value === '' || /^https?:\/\/.+/i.test(value), {
+  image: z.string().trim().default('').refine((value) => value === '' || /^https?:\/\/.+/i.test(value), {
     message: 'URL ảnh không hợp lệ',
   }),
   readTime: z.string().trim().default(''),
