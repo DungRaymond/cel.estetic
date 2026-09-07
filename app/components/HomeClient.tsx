@@ -335,26 +335,26 @@ const DesktopHome = ({
             }}
           >
             <p style={{ color: BRAND_COLOR, fontSize: 12, fontWeight: 900, letterSpacing: "0.16em", margin: "0 0 16px", textTransform: "uppercase" }}>
-              GAIA COSMECEUTICALS · Exclusive Distributor
+              GAIA COSMECEUTICALS · NHÀ PHÂN PHỐI ĐỘC QUYỀN TẠI VIỆT NAM
             </p>
             <h1 style={{ color: "#080400", fontSize: 56, fontWeight: 900, letterSpacing: 0, lineHeight: 1.02, margin: "0 0 22px", maxWidth: 620 }}>
-              Celestetic Vietnam
+              cel.estetic Vietnam
             </h1>
             <p style={{ color: "#7F7F7F", fontSize: 17, lineHeight: 1.8, margin: "0 0 34px", maxWidth: 560 }}>
-              GAIA Cosmeceuticals là nhà phân phối độc quyền Celestetic tại Việt Nam, mang đến sản phẩm dược mỹ phẩm và liệu trình chăm sóc da chuyên sâu chuẩn Bỉ.
+              Dược mỹ phẩm cao cấp từ Bỉ, phát triển từ phương pháp khoa học nghiêm ngặt, hướng đến giải pháp chăm sóc da chuyên sâu với cơ chế rõ ràng và kết quả có thể đánh giá. Để lan tỏa thương hiệu cao cấp này, Celestetic hợp tác cùng Gaia - Công ty chịu trách nhiệm phân phối sản phẩm thương hiệu độc quyền tại Việt Nam.
             </p>
             <div style={{ display: "flex", gap: 12 }}>
               <Link
                 href="/san-pham"
                 style={{ backgroundColor: BRAND_COLOR, color: "#FFFFFF", fontSize: 13, fontWeight: 900, padding: "14px 24px", textDecoration: "none", textTransform: "uppercase" }}
               >
-                Khám phá sản phẩm
+                KHÁM PHÁ SẢN PHẨM
               </Link>
               <Link
                 href="/gioi-thieu"
                 style={{ border: "1px solid #080400", color: "#080400", fontSize: 13, fontWeight: 900, padding: "14px 24px", textDecoration: "none", textTransform: "uppercase" }}
               >
-                Về GAIA
+                VỀ GAIA VIỆT NAM
               </Link>
             </div>
           </div>

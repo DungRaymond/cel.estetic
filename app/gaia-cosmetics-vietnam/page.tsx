@@ -1,73 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Building2, Handshake } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
 
-const BRAND_COLOR = "#080400";
-
-const commitments = [
-  "Phân phối sản phẩm Celestetic chính hãng cho thị trường Việt Nam.",
-  "Đồng hành đào tạo, tư vấn liệu trình và kiến thức sản phẩm cho đối tác.",
-  "Xây dựng chuẩn trải nghiệm chuyên nghiệp cho phòng khám, spa và đại lý.",
-];
+const commitments = ["Phân phối sản phẩm cel.estetic chính hãng tại thị trường Việt Nam.", "Cung cấp thông tin minh bạch về sản phẩm, hoạt chất và hướng dẫn sử dụng.", "Đồng hành đào tạo kiến thức sản phẩm và nguyên tắc xây dựng phác đồ.", "Hỗ trợ phòng khám, spa và đại lý phát triển trải nghiệm chuyên nghiệp, nhất quán."];
+const label = { color: "#9B704D", fontSize: 11, fontWeight: 800, letterSpacing: ".2em", margin: "0 0 18px", textTransform: "uppercase" as const };
+const heading = { fontSize: "clamp(34px,5vw,64px)", fontWeight: 700, letterSpacing: "-.06em", lineHeight: .96, margin: 0 };
 
 export default function GaiaCosmeticsVietnamPage() {
-  return (
-    <div style={{ backgroundColor: "#FFFFFF", color: "#080400", fontFamily: "var(--font-be-vietnam-pro), sans-serif", minHeight: "100vh" }}>
-      <HeaderWithMenu activeLabel="ĐẠI LÝ" />
-
-      <main>
-        <section style={{ backgroundColor: "#FFFFFF", borderBottom: "1px solid #EAEAEA", padding: "58px 20px 44px" }}>
-          <div style={{ margin: "0 auto", maxWidth: 1080 }}>
-            <Building2 color={BRAND_COLOR} size={30} strokeWidth={2.2} />
-            <h1 style={{ fontSize: 40, fontWeight: 900, lineHeight: 1.04, margin: "16px 0 16px", maxWidth: 820 }}>
-              GAIA Cosmeceuticals Vietnam
-            </h1>
-            <p style={{ color: "#7F7F7F", fontSize: 17, lineHeight: 1.8, margin: 0, maxWidth: 760 }}>
-              GAIA Cosmeceuticals Vietnam là đơn vị đồng hành cùng Celestetic tại Việt Nam, kết nối sản phẩm dược mỹ phẩm chuẩn Bỉ với hệ thống phòng khám, spa và đối tác phân phối chuyên nghiệp.
-            </p>
-          </div>
-        </section>
-
-        <section style={{ padding: "34px 20px 58px" }}>
-          <div style={{ display: "grid", gap: 18, gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", margin: "0 auto", maxWidth: 1080 }}>
-            <div style={{ backgroundColor: "#FFFFFF", border: "1px solid #EAEAEA", borderRadius: 8, padding: 24 }}>
-              <BadgeCheck color={BRAND_COLOR} size={28} strokeWidth={2.2} />
-              <h2 style={{ fontSize: 24, fontWeight: 900, margin: "16px 0 12px" }}>Vai trò phân phối</h2>
-              <p style={{ color: "#7F7F7F", fontSize: 15, lineHeight: 1.75, margin: 0 }}>
-                GAIA tập trung bảo đảm nguồn hàng chính hãng, thông tin sản phẩm rõ ràng và định hướng sử dụng phù hợp với nhu cầu chăm sóc da chuyên sâu.
-              </p>
-            </div>
-            <div style={{ backgroundColor: "#FFFFFF", border: "1px solid #EAEAEA", borderRadius: 8, padding: 24 }}>
-              <Handshake color={BRAND_COLOR} size={28} strokeWidth={2.2} />
-              <h2 style={{ fontSize: 24, fontWeight: 900, margin: "16px 0 12px" }}>Hợp tác đại lý</h2>
-              <p style={{ color: "#7F7F7F", fontSize: 15, lineHeight: 1.75, margin: 0 }}>
-                Các đối tác quan tâm đến Celestetic có thể liên hệ GAIA để trao đổi về danh mục sản phẩm, định hướng liệu trình và chính sách phân phối.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section style={{ backgroundColor: "#FFFFFF", borderTop: "1px solid #EAEAEA", padding: "44px 20px 58px" }}>
-          <div style={{ margin: "0 auto", maxWidth: 1080 }}>
-            <h2 style={{ fontSize: 28, fontWeight: 900, margin: "0 0 22px" }}>Cam kết đồng hành</h2>
-            <div style={{ display: "grid", gap: 14 }}>
-              {commitments.map((item) => (
-                <p key={item} style={{ borderBottom: "1px solid #EAEAEA", color: "#080400", fontSize: 16, lineHeight: 1.7, margin: 0, paddingBottom: 14 }}>
-                  {item}
-                </p>
-              ))}
-            </div>
-            <Link
-              href="/lien-he"
-              style={{ alignItems: "center", backgroundColor: BRAND_COLOR, borderRadius: 4, color: "#FFFFFF", display: "inline-flex", fontSize: 14, fontWeight: 900, gap: 8, marginTop: 26, padding: "13px 18px", textDecoration: "none" }}
-            >
-              Liên hệ hợp tác <ArrowRight size={16} strokeWidth={2.4} />
-            </Link>
-          </div>
-        </section>
-      </main>
-      <SiteFooter />
-    </div>
-  );
+  return <div style={{ background: "#FFFFFF", color: "#080400", minHeight: "100vh" }}><header style={{ background: "#080400", padding: "13px 20px" }}><HeaderWithMenu activeLabel="ĐẠI LÝ" lineColor="#FFFFFF" textColor="#FFFFFF" style={{ padding: 0 }} /></header><main>
+    <section style={{ background: "#080400", color: "#FFFFFF", padding: "clamp(64px,10vw,132px) 20px 100px" }}><div style={{ margin: "0 auto", maxWidth: 1180 }}><p style={label}>GAIA COSMECEUTICALS · VIETNAM</p><h1 style={{ ...heading, fontSize: "clamp(44px,8vw,104px)", maxWidth: 900 }}>GAIA<br /><span style={{ color: "#9B704D" }}>Cosmeceuticals</span> Vietnam</h1><p style={{ color: "#D8D4D0", fontSize: 19, lineHeight: 1.8, margin: "48px 0 0", maxWidth: 720 }}>Là đơn vị chịu trách nhiệm phân phối độc quyền cel.estetic tại Việt Nam, kết nối dược mỹ phẩm Bỉ với hệ thống phòng khám, spa, đối tác chuyên nghiệp và người dùng.</p></div></section>
+    <section style={{ padding: "clamp(58px,9vw,108px) 20px" }}><div style={{ margin: "0 auto", maxWidth: 1180 }}><div style={{ display: "grid", gap: 52, gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}><div><p style={label}>01 — Distribution</p><h2 style={heading}>Vai trò<br />phân phối.</h2></div><p style={{ borderTop: "1px solid #BFBFBF", color: "#333", fontSize: 20, lineHeight: 1.75, margin: 0, paddingTop: 20 }}>GAIA bảo đảm nguồn hàng chính hãng, thông tin sản phẩm rõ ràng và định hướng sử dụng phù hợp. Mỗi sản phẩm được đặt trong đúng bối cảnh: tình trạng da, mục tiêu chăm sóc và phác đồ liên quan.</p></div><div style={{ borderTop: "1px solid #EAEAEA", display: "grid", gap: 52, gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", marginTop: 86, paddingTop: 26 }}><div><p style={label}>02 — Expertise</p><h2 style={heading}>Hợp tác<br />chuyên môn.</h2></div><p style={{ color: "#333", fontSize: 20, lineHeight: 1.75, margin: 0 }}>Đối tác của GAIA được tiếp cận danh mục sản phẩm, tài liệu công thức, định hướng phác đồ và chương trình đào tạo nhằm xây dựng trải nghiệm tư vấn nhất quán, có cơ sở.</p></div></div></section>
+    <section style={{ background: "#EAEAEA", padding: "clamp(58px,9vw,100px) 20px" }}><div style={{ margin: "0 auto", maxWidth: 1180 }}><p style={label}>03 — Partnership</p><div style={{ alignItems: "end", display: "grid", gap: 32, gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}><h2 style={heading}>Cam kết<br />đồng hành.</h2><div style={{ borderTop: "1px solid #BFBFBF" }}>{commitments.map((item, index) => <p key={item} style={{ borderBottom: "1px solid #BFBFBF", fontSize: 16, lineHeight: 1.6, margin: 0, padding: "17px 0" }}><span style={{ color: "#9B704D", display: "inline-block", fontSize: 11, fontWeight: 800, marginRight: 16 }}>{String(index + 1).padStart(2, "0")}</span>{item}</p>)}</div></div><Link href="/lien-he" style={{ alignItems: "center", background: "#080400", color: "#FFFFFF", display: "inline-flex", fontSize: 12, fontWeight: 800, gap: 9, letterSpacing: ".12em", marginTop: 42, padding: "15px 20px", textDecoration: "none", textTransform: "uppercase" }}>LIÊN HỆ HỢP TÁC <ArrowUpRight size={16} /></Link></div></section>
+  </main><SiteFooter /></div>;
 }

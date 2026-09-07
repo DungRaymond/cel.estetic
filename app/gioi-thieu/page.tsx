@@ -1,103 +1,30 @@
 import Link from "next/link";
-import { ArrowUpRight, Award, FlaskConical, Leaf, ShieldCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
 
-const BLACK = "#080400";
-const BROWN = "#9B704D";
-const SILVER = "#BFBFBF";
-const LIGHT = "#EAEAEA";
-
-const criteria = [
-  { icon: ShieldCheck, number: "01", title: "Hiệu quả có cơ sở", text: "Hiệu quả được kiểm chứng qua tiêu chuẩn nghiên cứu và trải nghiệm thực tế trên nhiều nền da." },
-  { icon: Award, number: "02", title: "Chuẩn mực quốc tế", text: "Sản phẩm đạt chứng nhận từ các tổ chức uy tín, với quy trình kiểm soát chất lượng nghiêm ngặt." },
-  { icon: FlaskConical, number: "03", title: "Khoa học tiên tiến", text: "Công nghệ dược mỹ phẩm hiện đại được chọn lọc để tạo ra giải pháp điều trị có định hướng." },
-  { icon: Leaf, number: "04", title: "Lành tính và phù hợp", text: "Cân bằng giữa hiệu quả và sự an toàn, phù hợp với đặc điểm làn da người Việt." },
+const values = [
+  ["01", "Minh bạch toàn diện", "Celestetic là thương hiệu duy nhất trên thế giới minh bạch hoàn toàn về thành phần hoạt tính được sử dụng và nồng độ của chúng trong từng liệu trình."],
+  ["02", "Xuất sắc khoa học", "Kết hợp những thành phần hoạt tính hiệu quả nhất ở nồng độ tối ưu, mang đến giải pháp thẩm mỹ da liễu với kết quả rõ ràng, lâu dài và tức thì."],
+  ["03", "Chăm sóc toàn diện", "Phát triển liệu trình không xâm lấn, thiết kế riêng với từng loại da, nhu cầu và mức ngân sách."],
 ];
+const label = { color: "#9B704D", fontSize: 11, fontWeight: 800, letterSpacing: ".2em", margin: "0 0 20px", textTransform: "uppercase" as const };
+const heading = { fontSize: "clamp(34px, 5vw, 64px)", fontWeight: 700, letterSpacing: "-.06em", lineHeight: .96, margin: 0 };
 
 export default function AboutPage() {
-  return (
-    <div style={{ background: "#fff", color: BLACK, minHeight: "100vh", overflowX: "hidden" }}>
-      <header style={{ background: BLACK, padding: "13px 20px" }}>
-        <HeaderWithMenu activeLabel="GIỚI THIỆU" lineColor="#fff" textColor="#fff" overlayZIndex={40} drawerZIndex={50} style={{ padding: 0 }} />
-      </header>
-
-      <main>
-        <section style={{ background: "#fff", borderBottom: "1px solid #e5e5e5", padding: "clamp(44px, 8vw, 108px) 20px 76px" }}>
-          <div style={{ margin: "0 auto", maxWidth: 1180 }}>
-            <div style={{ alignItems: "flex-start", display: "grid", gap: 44, gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
-              <div>
-                <p style={{ color: BROWN, fontSize: 11, fontWeight: 800, letterSpacing: ".22em", margin: "0 0 25px", textTransform: "uppercase" }}>GAIA Cosmeceuticals · Vietnam</p>
-                <h1 style={{ fontFamily: "var(--font-be-vietnam-pro), sans-serif", fontSize: "clamp(48px, 9vw, 116px)", fontWeight: 800, letterSpacing: "-.075em", lineHeight: .86, margin: 0, maxWidth: 760 }}>
-                  Đẹp hơn<br /><span style={{ color: BROWN }}>từ nền da.</span>
-                </h1>
-              </div>
-              <div style={{ borderLeft: "1px solid #d4d4d4", marginTop: 8, paddingLeft: 25 }}>
-                <p style={{ color: "#777", fontSize: 11, fontWeight: 800, letterSpacing: ".18em", lineHeight: 1.5, margin: "0 0 35px", textTransform: "uppercase" }}>Sứ mệnh<br />& tầm nhìn</p>
-                <p style={{ color: "#4d4d4d", fontSize: 15, lineHeight: 1.75, margin: 0 }}>Dược mỹ phẩm có định hướng. Khoa học, minh bạch và được thiết kế cho làn da Việt.</p>
-              </div>
-            </div>
-            <div style={{ alignItems: "flex-end", borderTop: "1px solid #d8d8d8", display: "flex", gap: 20, justifyContent: "space-between", marginTop: 72, paddingTop: 16 }}>
-              <span style={{ color: "#777", fontSize: 11, letterSpacing: ".16em", textTransform: "uppercase" }}>01 — About Gaia</span>
-              <span style={{ color: SILVER, fontSize: 11, letterSpacing: ".12em" }}>CEL ESTETIC VIETNAM</span>
-            </div>
-          </div>
-        </section>
-
-        <section style={{ background: BLACK, color: "#fff", padding: "clamp(52px, 8vw, 105px) 20px" }}>
-          <div style={{ margin: "0 auto", maxWidth: 1180 }}>
-            <div style={{ display: "grid", gap: "55px 90px", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
-              <div>
-                <p style={{ color: BROWN, fontSize: 11, fontWeight: 800, letterSpacing: ".2em", margin: "0 0 22px", textTransform: "uppercase" }}>The point of difference</p>
-                <h2 style={{ fontSize: "clamp(32px, 4vw, 54px)", fontWeight: 500, letterSpacing: "-.05em", lineHeight: 1.02, margin: 0 }}>Một tiêu chuẩn<br />được chọn lọc.</h2>
-              </div>
-              <div>
-                <p style={{ color: "#fff", fontSize: "clamp(19px, 2.3vw, 28px)", fontWeight: 400, letterSpacing: "-.025em", lineHeight: 1.35, margin: 0, maxWidth: 720 }}>Mang trong mình sứ mệnh nâng tầm vẻ đẹp và sức khỏe làn da Việt, Gaia hướng tới việc trở thành thương hiệu dược mỹ phẩm dẫn đầu về chất lượng và sự tin cậy.</p>
-                <p style={{ color: "#a7a3a0", fontSize: 14, lineHeight: 1.85, margin: "26px 0 0", maxWidth: 630 }}>Từ những công thức được nghiên cứu kỹ lưỡng đến trải nghiệm chăm sóc được cá nhân hóa, mỗi lựa chọn đều bắt đầu từ một câu hỏi đơn giản: điều gì thực sự tốt cho làn da?</p>
-              </div>
-            </div>
-
-            <div style={{ borderTop: "1px solid rgba(255,255,255,.22)", display: "grid", gap: 0, gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", marginTop: 86 }}>
-              {criteria.map(({ icon: Icon, number, title, text }) => (
-                <article key={number} style={{ borderRight: "1px solid rgba(255,255,255,.16)", minHeight: 230, padding: "24px 22px 20px 0" }}>
-                  <div style={{ alignItems: "center", color: BROWN, display: "flex", justifyContent: "space-between", marginBottom: 44 }}>
-                    <span style={{ fontSize: 11, letterSpacing: ".14em" }}>{number}</span>
-                    <Icon size={20} strokeWidth={1.25} />
-                  </div>
-                  <h3 style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.25, margin: "0 0 12px" }}>{title}</h3>
-                  <p style={{ color: "#9b9793", fontSize: 13, lineHeight: 1.65, margin: 0, maxWidth: 220 }}>{text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section style={{ padding: "clamp(58px, 9vw, 110px) 20px" }}>
-          <div style={{ alignItems: "start", display: "grid", gap: "50px 100px", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", margin: "0 auto", maxWidth: 1180 }}>
-            <div>
-              <p style={{ color: BROWN, fontSize: 11, fontWeight: 800, letterSpacing: ".2em", margin: "0 0 18px", textTransform: "uppercase" }}>Our brands</p>
-              <h2 style={{ fontSize: "clamp(32px, 5vw, 60px)", fontWeight: 700, letterSpacing: "-.065em", lineHeight: .95, margin: 0 }}>Khoa học<br />cho làn da.</h2>
-            </div>
-            <div>
-              <div style={{ borderBottom: "1px solid #d4d4d4", paddingBottom: 25 }}>
-                <p style={{ color: BROWN, fontSize: 12, fontWeight: 800, letterSpacing: ".18em", margin: "0 0 12px", textTransform: "uppercase" }}>Celestetic · Belgium</p>
-                <p style={{ color: "#4d4d4d", fontSize: 17, lineHeight: 1.75, margin: 0, maxWidth: 670 }}>Dược mỹ phẩm cao cấp đến từ Bỉ, kết hợp hoạt chất tiên tiến với các liệu trình chăm sóc da chuyên sâu, cá nhân hóa theo từng tình trạng da.</p>
-              </div>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 25 }}>
-                {["Phục hồi", "Làm sáng", "Chống lão hóa", "Điều trị mụn"].map((item) => <span key={item} style={{ border: "1px solid #bfbfbf", borderRadius: 999, color: "#555", fontSize: 12, padding: "10px 15px" }}>{item}</span>)}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section style={{ background: "#EAEAEA", padding: "48px 20px" }}>
-          <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: 20, justifyContent: "space-between", margin: "0 auto", maxWidth: 1180 }}>
-            <p style={{ color: BLACK, fontSize: 18, fontWeight: 500, letterSpacing: "-.02em", margin: 0 }}>Bắt đầu từ một nền da khỏe.</p>
-            <Link href="/san-pham" style={{ alignItems: "center", color: BLACK, display: "inline-flex", fontSize: 12, fontWeight: 800, gap: 8, letterSpacing: ".12em", textDecoration: "none", textTransform: "uppercase" }}>Khám phá sản phẩm <ArrowUpRight size={16} /></Link>
-          </div>
-        </section>
-      </main>
-      <SiteFooter />
-    </div>
-  );
+  return <div style={{ background: "#FFFFFF", color: "#080400", minHeight: "100vh" }}>
+    <header style={{ background: "#080400", padding: "13px 20px" }}><HeaderWithMenu activeLabel="GIỚI THIỆU" lineColor="#FFFFFF" textColor="#FFFFFF" style={{ padding: 0 }} /></header>
+    <main>
+      <section style={{ borderBottom: "1px solid #EAEAEA", padding: "clamp(58px, 10vw, 132px) 20px 90px" }}><div style={{ margin: "0 auto", maxWidth: 1180 }}>
+        <p style={label}>CELESTETIC · FROM SCIENCE TO RESULTS</p><h1 style={{ ...heading, fontSize: "clamp(44px, 8vw, 104px)", maxWidth: 900 }}>Nguồn gốc <span style={{ color: "#9B704D" }}>&amp; Tinh Túy</span></h1>
+        <div style={{ borderTop: "1px solid #BFBFBF", display: "grid", gap: 32, gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", marginTop: 72, paddingTop: 22 }}><p style={{ color: "#7F7F7F", fontSize: 11, fontWeight: 800, letterSpacing: ".16em", margin: 0, textTransform: "uppercase" }}>01 — Origin</p><div style={{ color: "#333", fontSize: 18, lineHeight: 1.8, maxWidth: 720 }}><p style={{ margin: "0 0 22px" }}>Được thành lập tại Bỉ năm 2013, cel.estetic bắt đầu từ một niềm tin rõ ràng: khoa học luôn có thể tiến xa hơn trong việc giải quyết các vấn đề của làn da. Mỗi công thức được phát triển theo một phương pháp nghiêm ngặt; mỗi kết quả cần dựa trên dữ liệu có thể kiểm chứng.</p><p style={{ margin: 0 }}>Ngày nay, cel.estetic hiện diện tại hơn 30 quốc gia, kết nối nghiên cứu, công nghệ và thẩm mỹ trong một hệ thống giải pháp dành cho người dùng tại nhà và các chuyên gia chăm sóc da.</p></div></div>
+      </div></section>
+      <section style={{ background: "#080400", color: "#FFFFFF", padding: "clamp(58px,9vw,112px) 20px" }}><div style={{ margin: "0 auto", maxWidth: 1180 }}>
+        <div style={{ display: "grid", gap: 52, gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))" }}><div><p style={label}>Tầm nhìn &amp; sứ mệnh</p><h2 style={{ ...heading, color: "#FFFFFF" }}>Một chuẩn mực<br />được xây dựng.</h2></div><div style={{ display: "grid", gap: 34 }}><div style={{ borderTop: "1px solid rgba(255,255,255,.3)", paddingTop: 18 }}><p style={label}>Tầm nhìn</p><p style={{ fontSize: 21, lineHeight: 1.5, margin: 0 }}>Chúng tôi hướng đến trở thành chuẩn mực toàn cầu về những giải pháp thẩm mỹ hiệu quả tối ưu.</p></div><div style={{ borderTop: "1px solid rgba(255,255,255,.3)", paddingTop: 18 }}><p style={label}>Sứ mệnh</p><p style={{ color: "#D8D4D0", fontSize: 16, lineHeight: 1.75, margin: 0 }}>Thiết kế và phát triển những giải pháp thẩm mỹ tiên tiến với kết quả được chứng minh bằng khoa học, giúp mỗi khách hàng cảm thấy tự tin và thoải mái hơn với làn da của mình.</p></div></div></div>
+        <div style={{ borderTop: "1px solid rgba(255,255,255,.25)", marginTop: 88, paddingTop: 26 }}><p style={label}>Giá trị cốt lõi</p><div style={{ display: "grid", gap: 28, gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))" }}>{values.map(([number, title, body]) => <article key={number} style={{ borderRight: "1px solid rgba(255,255,255,.18)", paddingRight: 24 }}><p style={{ color: "#9B704D", fontSize: 12, letterSpacing: ".14em", margin: "0 0 34px" }}>{number}</p><h3 style={{ fontSize: 18, margin: "0 0 12px" }}>{title}</h3><p style={{ color: "#A7A3A0", fontSize: 14, lineHeight: 1.7, margin: 0 }}>{body}</p></article>)}</div></div>
+      </div></section>
+      <section style={{ padding: "clamp(62px,10vw,126px) 20px" }}><div style={{ display: "grid", gap: 44, gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", margin: "0 auto", maxWidth: 1180 }}><div><p style={label}>The name</p><h2 style={heading}>Điểm kết nối<br />giữa khoa học<br />và thẩm mỹ.</h2></div><div style={{ alignSelf: "end", borderTop: "1px solid #BFBFBF", paddingTop: 22 }}><p style={{ color: "#333", fontSize: 18, lineHeight: 1.8, margin: 0 }}>“cel” gợi nhắc đến tế bào và nền tảng khoa học. “estetic” đại diện cho thẩm mỹ và vẻ đẹp. Dấu chấm ở giữa không chỉ là lựa chọn đồ họa; đó là tâm điểm liên kết hai lĩnh vực chuyên môn trong cùng một logic chính xác, cân bằng và có phương pháp.</p></div></div></section>
+      <section style={{ background: "#EAEAEA", padding: "42px 20px" }}><div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: 18, justifyContent: "space-between", margin: "0 auto", maxWidth: 1180 }}><p style={{ fontSize: 18, margin: 0 }}>Khám phá hệ sinh thái cel.estetic.</p><Link href="/san-pham" style={{ alignItems: "center", color: "#080400", display: "inline-flex", fontSize: 12, fontWeight: 800, gap: 8, letterSpacing: ".12em", textDecoration: "none", textTransform: "uppercase" }}>KHÁM PHÁ SẢN PHẨM <ArrowUpRight size={16} /></Link></div></section>
+    </main><SiteFooter />
+  </div>;
 }
