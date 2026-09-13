@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { ArrowLeft, FilePlus2, Sparkles } from 'lucide-react';
 import { BlogPostForm } from '../BlogPostForm';
+import { getUploadcareAssets } from '@/lib/uploadcare-assets';
 
-export default function NewBlogPostPage() {
+export default async function NewBlogPostPage() {
+  const assets = await getUploadcareAssets();
   return (
     <main style={{ background: '#EAEAEA', minHeight: 'calc(100vh - 73px)', padding: '0 20px 72px' }}>
       <div style={{ margin: '0 auto', maxWidth: 980 }}>
@@ -29,7 +31,7 @@ export default function NewBlogPostPage() {
         </div>
 
         <section style={{ background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: 24, boxShadow: '0 16px 42px rgba(70,50,40,0.05)', padding: 'clamp(22px, 4vw, 42px)' }}>
-          <BlogPostForm mode="create" />
+          <BlogPostForm mode="create" assets={assets} />
         </section>
       </div>
     </main>

@@ -3,11 +3,13 @@ import { ArrowLeft, FilePenLine, Sparkles } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getBlogPostById } from '@/lib/blog-posts';
 import { BlogPostForm } from '../BlogPostForm';
+import { getUploadcareAssets } from '@/lib/uploadcare-assets';
 
 export default async function EditBlogPostPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const post = await getBlogPostById(id);
   if (!post) notFound();
+  const assets = await getUploadcareAssets();
 
   return (
     <main style={{ background: '#EAEAEA', minHeight: 'calc(100vh - 73px)', padding: '0 20px 72px' }}>
@@ -39,7 +41,7 @@ export default async function EditBlogPostPage({ params }: { params: Promise<{ i
             <span style={{ background: '#72383d', borderRadius: '50%', display: 'block', height: 7, width: 7 }} />
             <span style={{ color: '#7F7F7F', fontSize: 12, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{post.slug}</span>
           </div>
-          <BlogPostForm mode="edit" id={post.id} initialPost={post} />
+          <BlogPostForm mode="edit" id={post.id} initialPost={post} assets={assets} />
         </section>
       </div>
     </main>

@@ -7,11 +7,12 @@ import { createBlogPostAction, updateBlogPostAction, type FormState } from './ac
 import { slugify, type BlogPost, type BlogSection, type BlogStatus } from '@/lib/blog-post-schema';
 import { UploadcareImageField } from './components/UploadcareField';
 import { SectionsEditor } from './components/SectionsEditor';
+import type { UploadcareAsset } from '@/lib/uploadcare-assets';
 
-type Props = { mode: 'create' | 'edit'; id?: string; initialPost?: BlogPost };
+type Props = { mode: 'create' | 'edit'; id?: string; initialPost?: BlogPost; assets?: UploadcareAsset[] };
 const initialState: FormState = null;
 
-export function BlogPostForm({ mode, id, initialPost }: Props) {
+export function BlogPostForm({ mode, id, initialPost, assets = [] }: Props) {
   const action = mode === 'create' ? createBlogPostAction : updateBlogPostAction.bind(null, id as string);
   const [state, formAction] = useActionState(action, initialState);
   const [title, setTitle] = useState(initialPost?.title ?? '');
@@ -59,7 +60,7 @@ export function BlogPostForm({ mode, id, initialPost }: Props) {
             <Field label="Thời gian đọc"><input name="readTime" value={readTime} onChange={(e) => change(setReadTime)(e.target.value)} placeholder="4 phút đọc" className={inputClass} /></Field>
           </div>
           <Field label="Mô tả ngắn"><textarea name="desc" value={desc} onChange={(e) => change(setDesc)(e.target.value)} rows={3} className={inputClass} /></Field>
-          <Field label="Ảnh cover"><UploadcareImageField value={image} onChange={change(setImage)} /><input type="hidden" name="image" value={image} /></Field>
+          <Field label="Ảnh cover"><UploadcareImageField value={image} assets={assets} onChange={change(setImage)} /><input type="hidden" name="image" value={image} /></Field>
           <Field label="Gradient fallback"><input name="gradient" value={gradient} onChange={(e) => change(setGradient)(e.target.value)} placeholder="linear-gradient(135deg, #9B704D, #9B704D)" className={inputClass + ' font-mono'} /><div style={{ background: gradient || '#EAEAEA', borderRadius: 12, height: 54, marginTop: 9, maxWidth: 300 }} /></Field>
           <Field label="Đoạn mở đầu"><textarea name="intro" value={intro} onChange={(e) => change(setIntro)(e.target.value)} rows={5} className={inputClass} /></Field>
         </div>
@@ -69,7 +70,7 @@ export function BlogPostForm({ mode, id, initialPost }: Props) {
 
       <div style={{ borderTop: '1px solid #EAEAEA', paddingTop: 26 }}>
         <div style={sectionTitle}><span>02</span><div><b>Nội dung chi tiết</b><small>Thêm ảnh minh họa cho từng phần</small></div></div>
-        <SectionsEditor sections={sections} onChange={change(setSections)} />
+        <SectionsEditor sections={sections} assets={assets} onChange={change(setSections)} />
         <input type="hidden" name="sections" value={sectionsJson} />
       </div>
 

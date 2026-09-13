@@ -3,10 +3,11 @@
 import { ArrowDown, ArrowUp, ImagePlus, Trash2 } from 'lucide-react';
 import type { BlogSection } from '@/lib/blog-post-schema';
 import { UploadcareImageField } from './UploadcareField';
+import type { UploadcareAsset } from '@/lib/uploadcare-assets';
 
-type Props = { sections: BlogSection[]; onChange: (sections: BlogSection[]) => void };
+type Props = { sections: BlogSection[]; assets?: UploadcareAsset[]; onChange: (sections: BlogSection[]) => void };
 
-export function SectionsEditor({ sections, onChange }: Props) {
+export function SectionsEditor({ sections, assets = [], onChange }: Props) {
   function update(index: number, patch: Partial<BlogSection>) {
     const next = sections.slice();
     next[index] = { ...next[index], ...patch };
@@ -39,7 +40,7 @@ export function SectionsEditor({ sections, onChange }: Props) {
           <textarea value={section.body} onChange={(e) => update(index, { body: e.target.value })} placeholder="Nội dung phần..." rows={5} className={inputClass} style={{ lineHeight: 1.65, marginBottom: 14 }} />
           <div style={{ borderTop: '1px solid #EAEAEA', paddingTop: 14 }}>
             <div style={{ alignItems: 'center', color: '#7F7F7F', display: 'flex', fontSize: 11, fontWeight: 800, gap: 7, letterSpacing: '0.08em', marginBottom: 9, textTransform: 'uppercase' }}><ImagePlus size={14} /> Ảnh minh họa</div>
-            <UploadcareImageField value={section.image ?? ''} onChange={(image) => update(index, { image })} />
+            <UploadcareImageField value={section.image ?? ''} assets={assets} onChange={(image) => update(index, { image })} />
           </div>
         </article>
       ))}
