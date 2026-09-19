@@ -36,55 +36,49 @@ const heroBanners = [
 ];
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
-const routines = [
-  {
-    color: "#9B704D",
-    title: "Liệu trình Đặc trị Nám & Tăng sắc tố",
-    subtitle: "Whitening Treatment",
-    description:
-      "Giải pháp cốt lõi dành cho làn da thâm, sạm, tàn nhang hoặc nám sâu nhờ cơ chế ức chế melanin đa tầng.",
-    products: [
-      "Whitening Peel / Whitening Peel +",
-      "Whitening Perfect Serum",
-    ],
-    mechanism:
-      "Loại bỏ lớp sừng nhiễm sắc tố bề mặt, kích hoạt nguyên bào sợi FGF để làm dày da và hỗ trợ ngăn tăng sắc tố sau viêm.",
-    img: "https://4e570zq8og.ucarecd.net/21ca7bae-cf11-4604-8565-c248ae74eaf8/-/preview/",
-    href: "/blog/lieu-trinh-dac-tri-nam-tang-sac-to",
-  },
-  {
-    color: BRAND_ORANGE,
-    title: "Liệu trình Peel Căng bóng & Đảo chiều lão hóa",
-    subtitle: "Flash C & Anti-Aging",
-    description:
-      "Liệu trình tái cấu trúc bề mặt da, hướng đến hiệu ứng căng bóng, tráng gương và mịn màng trong thời gian ngắn.",
-    products: [
-      "Flash C Peel",
-      "C Perfect / Global Perfect Serum",
-    ],
-    mechanism:
-      "DMAE phối hợp cùng các acid dịu nhẹ giúp cải thiện độ chảy xệ bên dưới biểu bì, trong khi Vitamin C hỗ trợ chống oxy hóa và tăng sinh collagen, elastin.",
-    img: "https://4e570zq8og.ucarecd.net/802736cc-f903-402e-92d4-54d3f7cd8dc6/-/preview/",
-    href: "/blog/lieu-trinh-peel-cang-bong-chong-lao-hoa",
-  },
-  {
-    color: BRAND_COLOR,
-    title: "Liệu trình Điều tiết dầu & Sạch sâu mụn viêm",
-    subtitle: "Pure Treatment",
-    description:
-      "Thiết kế cho nền da dầu mụn, tập trung xử lý bít tắc lỗ chân lông và các ổ viêm cứng đầu.",
-    products: [
-      "Pure Peel / Pure Peel Plus",
-      "Pure Perfect Serum & Pure Repair Cream",
-    ],
-    mechanism:
-      "BHA thẩm thấu sâu vào nang lông để dọn keratin dư thừa và bã nhờn; Azelaic Acid hỗ trợ kiểm soát C. acnes và giảm mẩn đỏ hậu viêm.",
-    img: "https://4e570zq8og.ucarecd.net/05dbb4f0-e868-417e-819c-9ff4663e56d0/-/preview/",
-    href: "/blog/lieu-trinh-dieu-tiet-dau-sach-sau-mun-viem",
-  },
+const productSystems = [
+  { color: "#9B704D", title: "Home care", subtitle: "HOME CARE", description: "Daily skincare for cleansing, balancing, serums, moisturizers, masks and sun protection.", products: ["EGF Perfect · C Perfect · HA Perfect", "Sensitive Perfect · Pure Perfect · Whitening Perfect"], mechanism: "Cleansing · Balancing · Serums · Moisturizers · Masks · Sunscreen", img: "https://4e570zq8og.ucarecd.net/21ca7bae-cf11-4604-8565-c248ae74eaf8/-/preview/", href: "/san-pham" },
+  { color: "#FFFFFF", title: "Professional peel system", subtitle: "PEEL 2.0", description: "Professional peels grouped by skin condition and care goal, selected after skin assessment and used in a controlled professional protocol.", products: ["Pure Peel · Pure Peel+ · Whitening Peel+", "Sensitive Peel · Hydra Peel"], mechanism: "Pre Peel Solution · Neutralizing Solution", img: "https://4e570zq8og.ucarecd.net/802736cc-f903-402e-92d4-54d3f7cd8dc6/-/preview/", href: "/lieu-trinh" },
+  { color: "#080400", title: "Microneedling system", subtitle: "MICRONEEDLING", description: "The C-Pen III device with single-use needles and C-EM concentrates supports protocols for pigmentation, regeneration, anti-aging and scalp care.", products: ["C-Pen III · C-EM Hyper Pigment", "C-EM EGF Regen · C-EM BTX Effect · C-EM Hair Growth"], mechanism: "Professional device and targeted concentrates", img: "https://4e570zq8og.ucarecd.net/05dbb4f0-e868-417e-819c-9ff4663e56d0/-/preview/", href: "/lien-he" },
 ];
 
-// ─── SUB-COMPONENTS ──────────────────────────────────────────────────────────
+const awards = ["ELLE International Beauty Awards 2024", "Belgium Prize Winner", "Marie Claire Prix d’Excellence de la Beauté 2026", "Prix Top Santé 2026", "Belgian Beauty Awards 2020", "Cosmoprof India Awards 2024", "Beauty Prestige Awards 2026"];
+
+function RecognitionCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [animated, setAnimated] = useState(true);
+
+  useEffect(() => {
+    const timer = setInterval(() => setActiveIndex((current) => current + 1), 2600);
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (activeIndex !== awards.length) return;
+    const resetTimer = setTimeout(() => {
+      setAnimated(false);
+      setActiveIndex(0);
+      requestAnimationFrame(() => requestAnimationFrame(() => setAnimated(true)));
+    }, 650);
+    return () => clearTimeout(resetTimer);
+  }, [activeIndex]);
+
+  return (
+    <section style={{ background: "#F6F3F0", padding: "72px 20px" }}>
+      <div style={{ margin: "0 auto", maxWidth: 1180 }}>
+        <p style={{ color: BRAND_COLOR, fontSize: 11, fontWeight: 900, letterSpacing: "0.16em", margin: "0 0 10px", textTransform: "uppercase" }}>International Recognition</p>
+        <h2 style={{ color: "#080400", fontSize: "clamp(30px, 5vw, 52px)", lineHeight: 1.05, margin: "0 0 14px", maxWidth: 720 }}>Được ghi nhận bởi báo chí làm đẹp và hội đồng chuyên gia quốc tế</h2>
+        <p style={{ color: "#6f625b", fontSize: 16, lineHeight: 1.7, margin: "0 0 34px", maxWidth: 720 }}>Những ghi nhận quốc tế phản ánh định hướng nhất quán của cel.estetic: công thức dựa trên khoa học, minh bạch về giải pháp và theo đuổi hiệu quả có thể đánh giá.</p>
+        <div style={{ overflow: "hidden", width: "100%" }}>
+          <div style={{ display: "flex", gap: 12, transform: "translate3d(calc(-" + activeIndex + " * 232px), 0, 0)", transition: animated ? "transform 650ms cubic-bezier(.22,.61,.36,1)" : "none", willChange: "transform" }}>
+            {[...awards, ...awards].map((award, index) => <div key={award + "-" + index} style={{ alignItems: "center", background: "#FFFFFF", border: "1px solid #EAEAEA", display: "flex", flex: "0 0 220px", minHeight: 120, padding: 18, textAlign: "center" }}><span style={{ color: "#080400", fontSize: 13, fontWeight: 800, lineHeight: 1.4, width: "100%" }}>{award}</span></div>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+// ── SUB-COMPONENTS ──────────────────────────────────────────────────────────
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h2
     style={{
@@ -410,9 +404,9 @@ const DesktopHome = ({
 
         <section id="lieu-trinh" style={{ padding: "86px 56px 0" }}>
           <div style={{ margin: "0 auto", maxWidth: 1240 }}>
-            <DesktopSectionTitle eyebrow="Treatment Protocols" title="Các liệu trình chuyên sâu" />
+            <DesktopSectionTitle eyebrow="Celestetic Product Systems" title="Three solutions for every skin need" />
             <div style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
-              {routines.map((routine) => (
+              {productSystems.map((routine) => (
                 <Link key={routine.href} href={routine.href} style={{ color: "inherit", textDecoration: "none" }}>
                   <article>
                     <CoverImage src={routine.img} alt={routine.title} sizes="33vw" containerStyle={{ aspectRatio: "4/3", backgroundColor: routine.color, marginBottom: 18 }} />
@@ -493,7 +487,7 @@ const DesktopHome = ({
         </section>
       </main>
 
-      <SiteFooter />
+      <RecognitionCarousel /><SiteFooter />
     </div>
   );
 };
@@ -726,7 +720,7 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
       <section style={{ padding: "0 3.5vw" }}>
         <SectionTitle>CÁC LIỆU TRÌNH CHUYÊN SÂU</SectionTitle>
         <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
-          {routines.map((routine) => (
+          {productSystems.map((routine) => (
             <Link
               key={routine.href}
               href={routine.href}
@@ -898,7 +892,7 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
       </section>
 
       {/* 7. Footer */}
-      <SiteFooter />
+      <RecognitionCarousel /><SiteFooter />
       </div>
       )}
     </>
