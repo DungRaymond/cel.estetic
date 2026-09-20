@@ -33,10 +33,7 @@ export function BlogPostForm({ mode, id, initialPost }: Props) {
   const [status, setStatus] = useState<BlogStatus>(initialPost?.status ?? 'draft');
   const [dirty, setDirty] = useState(false);
 
-  // Auto-gen slug từ title cho đến khi người dùng tự sửa slug.
-  useEffect(() => {
-    if (!slugTouched) setSlug(slugify(title));
-  }, [title, slugTouched]);
+
 
   // Cảnh báo mất dữ liệu nếu rời trang khi form đang dirty (đóng tab/reload).
   useEffect(() => {
@@ -54,6 +51,12 @@ export function BlogPostForm({ mode, id, initialPost }: Props) {
       setDirty(true);
       setter(v);
     };
+  }
+
+  function handleTitleChange(value: string) {
+    setDirty(true);
+    setTitle(value);
+    if (!slugTouched) setSlug(slugify(value));
   }
 
   const sectionsJson = useMemo(() => JSON.stringify(sections), [sections]);
@@ -75,7 +78,7 @@ export function BlogPostForm({ mode, id, initialPost }: Props) {
         <input
           name="title"
           value={title}
-          onChange={(e) => markDirty(setTitle)(e.target.value)}
+          onChange={(e) => handleTitleChange(e.target.value)}
           required
           className={inputClass}
         />

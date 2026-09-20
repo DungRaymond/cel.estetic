@@ -28,9 +28,7 @@ export function BlogPostForm({ mode, id, initialPost, assets = [] }: Props) {
   const [status, setStatus] = useState<BlogStatus>(initialPost?.status ?? 'draft');
   const [dirty, setDirty] = useState(false);
 
-  useEffect(() => {
-    if (!slugTouched) setSlug(slugify(title));
-  }, [title, slugTouched]);
+
 
   useEffect(() => {
     const handler = (event: BeforeUnloadEvent) => {
@@ -43,6 +41,11 @@ export function BlogPostForm({ mode, id, initialPost, assets = [] }: Props) {
   }, [dirty]);
 
   const change = <T,>(setter: (value: T) => void) => (value: T) => { setDirty(true); setter(value); };
+  const handleTitleChange = (value: string) => {
+    setDirty(true);
+    setTitle(value);
+    if (!slugTouched) setSlug(slugify(value));
+  };
   const sectionsJson = useMemo(() => JSON.stringify(sections), [sections]);
 
   return (
@@ -53,7 +56,7 @@ export function BlogPostForm({ mode, id, initialPost, assets = [] }: Props) {
       <div style={{ display: 'grid', gap: 30, gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))' }}>
         <div style={{ display: 'grid', gap: 22 }}>
           <div style={sectionTitle}><span>01</span><div><b>Thông tin bài viết</b><small>Title, slug và thông tin hiển thị</small></div></div>
-          <Field label="Tiêu đề"><input name="title" value={title} onChange={(e) => change(setTitle)(e.target.value)} required className={inputClass} /></Field>
+          <Field label="Tiêu đề"><input name="title" value={title} onChange={(e) => handleTitleChange(e.target.value)} required className={inputClass} /></Field>
           <Field label="Slug" hint="Kebab-case, không dấu; hạn chế đổi sau khi đã public."><input name="slug" value={slug} onChange={(e) => { setSlugTouched(true); change(setSlug)(e.target.value); }} required pattern="[a-z0-9]+(-[a-z0-9]+)*" className={inputClass + ' font-mono'} /></Field>
           <div style={{ display: 'grid', gap: 14, gridTemplateColumns: '1fr 1fr' }}>
             <Field label="Chuyên mục"><input name="tag" value={tag} onChange={(e) => change(setTag)(e.target.value)} className={inputClass} /></Field>
