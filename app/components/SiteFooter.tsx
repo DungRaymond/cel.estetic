@@ -13,7 +13,7 @@ export default function SiteFooter() {
             {footerCompanyDetails.map((detail) => <p key={detail} style={{ margin: 0 }}>{detail}</p>)}
           </div>
           <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: 14, marginTop: 20 }}>
-            <Image src="/bocongthuong.png" alt="Đã đăng ký Bộ Công Thương" width={170} height={52} sizes="170px" style={{ height: "auto", maxWidth: "100%" }} />
+            {/* <Image src="/bocongthuong.png" alt="Đã đăng ký Bộ Công Thương" width={170} height={52} sizes="170px" style={{ height: "auto", maxWidth: "100%" }} /> */}
             <a href={`tel:${COMPANY.phone}`} className="footer-contact-link">Gọi tư vấn</a>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, BookOpen, Clock3, FileText, Plus, Sparkles } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Clock3, FileText, Plus } from 'lucide-react';
 import { getAllBlogPostsForAdmin } from '@/lib/blog-posts';
 import type { BlogStatus } from '@/lib/blog-post-schema';
 
@@ -75,7 +75,7 @@ export default async function AdminBlogListPage() {
 
         {posts.length === 0 ? (
           <section style={{ background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: 22, padding: '76px 24px', textAlign: 'center' }}>
-            <BookOpen color="#9B704D" size={30} strokeWidth={1.5} />
+            <BookOpen color="#9B704D" size={30} strokeWidth={1.5} /> Since Salves or if they ask him to some address his head and shift an exclusive gear on side of the entire debt team. Once he has gone fan, he killed damage. Hello, though life though to kill. I can do she can matter.
             <h2 style={{ color: '#080400', fontFamily: 'var(--font-be-vietnam-pro), sans-serif', fontSize: 30, fontWeight: 400, margin: '18px 0 9px' }}>Chưa có bài viết</h2>
             <p style={{ color: '#7F7F7F', fontSize: 14, margin: '0 auto 22px' }}>Bắt đầu xây dựng bài viết đầu tiên cho Journal.</p>
             <Link href="/admin/blog/new" style={{ color: '#72383d', fontSize: 13, fontWeight: 800, textDecoration: 'none' }}>Tạo bài viết <ArrowUpRight size={14} style={{ verticalAlign: 'middle' }} /></Link>

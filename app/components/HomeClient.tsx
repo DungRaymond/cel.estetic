@@ -30,9 +30,9 @@ const BRAND_ORANGE = "#FFFFFF";
 
 // Hero carousel images + links (Uploadcare)
 const heroBanners = [
-  { url: "https://4e570zq8og.ucarecd.net/ecc5f0ed-61d3-4323-b387-ed907c17f55f/-/preview/", href: "/san-pham/egf-regen-10-ong-x-5ml" },
-  { url: "https://4e570zq8og.ucarecd.net/10fe7864-885c-4ead-85e9-08e8127cf74e/-/preview/800x1000/", href: "/san-pham/active-peel-50ml" },
-  { url: "https://4e570zq8og.ucarecd.net/ddf78850-f5f2-48ff-abcc-4dfeacb5fdc6/-/preview/1000x666/", href: "/san-pham/sensitive-perfect-30ml" },
+  { url: "https://4e570zq8og.ucarecd.net/d709f737-f104-4eb5-ba94-87c0586b76c4/-/preview/", href: "/san-pham/egf-regen-10-ong-x-5ml" },
+  { url: "https://4e570zq8og.ucarecd.net/909c2e1b-0de9-4680-894d-fcd4568a3859/-/preview/", href: "/san-pham/active-peel-50ml" },
+  { url: "https://4e570zq8og.ucarecd.net/4926b7ad-46c7-4114-957f-ee9cb4a3a955/-/preview/", href: "/san-pham/sensitive-perfect-30ml" },
 ];
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
@@ -680,7 +680,7 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
 
         {/* Header */}
         <div style={{ position: "absolute", top: 0, left: 0, width: "100%", zIndex: 10 }}>
-          <Header menuOpen={menuOpen} onToggleMenu={toggleMenu} lineColor="#000" textColor="#000" style={{ background: "transparent" }} />
+          <Header menuOpen={menuOpen} onToggleMenu={toggleMenu} lineColor="#000" textColor="#000" showLogo={false} style={{ background: "transparent" }} />
         </div>
 
         {/* Dot indicators — nền xám mờ + border radius */}
