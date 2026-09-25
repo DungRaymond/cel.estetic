@@ -19,7 +19,7 @@ export default async function BlogPage() {
       <main>
         <section style={{ backgroundColor: "#FFFFFF", borderBottom: "1px solid #EAEAEA", padding: "54px 20px 34px" }}>
           <div style={{ margin: "0 auto", maxWidth: 1080 }}>
-            <BookOpen color={BRAND_COLOR} size={30} strokeWidth={2.2} />
+            {/* <BookOpen color={BRAND_COLOR} size={30} strokeWidth={2.2} /> */}
             <h1 style={{ fontSize: 40, fontWeight: 900, lineHeight: 1.04, margin: "16px 0 14px" }}>
               Kiến thức chăm da
             </h1>

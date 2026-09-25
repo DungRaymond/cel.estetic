@@ -110,3 +110,25 @@ Body giữ plain text, newline bằng CSS/text nodes. Không dùng `dangerouslyS
 7. Chạy content tests, lint/typecheck/build và kiểm tra trực quan blog routes.
 
 Không sửa products, support pages hoặc visual identity trong task blog editor.
+## Current implementation status (2026-09-22)
+
+### Admin blog editor
+
+- `app/admin/blog/BlogPostForm.tsx` supports create/edit, sections, cover images, dirty-form warning, save states, and live preview.
+- Slug generation now happens in the title change handler. This avoids synchronous `setSlug` inside `useEffect`; manual slug edits remain protected from later title changes.
+- The same slug fix is applied to the legacy `admin-blog-feature` copy because the repository lint command scans both trees.
+- Uploadcare image fields support uploading new images and selecting previously indexed images from a thumbnail-only library.
+- The image picker uses Uploadcare `320x240` thumbnails. Upload metadata is stored in `public.uploadcare_assets`; image bytes remain in Uploadcare.
+- Migration: `supabase/migrations/0003_uploadcare_assets.sql` must be applied to Supabase before using the persistent media index.
+
+### Public website UI
+
+- Homepage product-system content is organized into Home Care, Peel 2.0, and Microneedling.
+- Homepage includes an International Recognition carousel with duplicated items for seamless looping from the last award back to the first.
+- On the homepage mobile hero, the `cel.estetic` header logo is temporarily hidden to prevent overlap with the banner content.
+- The mobile homepage hamburger control is aligned to the right edge. Other header instances keep their logo by default.
+
+### Verification
+
+- `npm run lint`: passes with existing warnings only.
+- `npm run build`: passes.

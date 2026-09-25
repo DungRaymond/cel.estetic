@@ -61,7 +61,7 @@ export default function TreatmentsPage() {
         <section style={{ backgroundColor: "#FFFFFF", borderTop: "1px solid #EAEAEA", padding: "44px 20px 58px" }}>
           <div style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", margin: "0 auto", maxWidth: 1080 }}>
             <div>
-              <Sparkles color={BRAND_COLOR} size={28} strokeWidth={2.2} />
+              {/* <Sparkles color={BRAND_COLOR} size={28} strokeWidth={2.2} /> */}
               <h2 style={{ fontSize: 26, fontWeight: 900, margin: "14px 0 10px" }}>Nguyên tắc triển khai</h2>
               <p style={{ color: "#7F7F7F", fontSize: 15, lineHeight: 1.75, margin: 0 }}>
                 Một liệu trình tốt không chỉ là tác động mạnh, mà là kiểm soát phản ứng da đủ tinh tế để da cải thiện bền hơn sau mỗi chu kỳ chăm sóc.

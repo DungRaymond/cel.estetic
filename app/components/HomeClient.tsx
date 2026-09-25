@@ -37,9 +37,9 @@ const heroBanners = [
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 const productSystems = [
-  { color: "#9B704D", title: "Home care", subtitle: "HOME CARE", description: "Daily skincare for cleansing, balancing, serums, moisturizers, masks and sun protection.", products: ["EGF Perfect · C Perfect · HA Perfect", "Sensitive Perfect · Pure Perfect · Whitening Perfect"], mechanism: "Cleansing · Balancing · Serums · Moisturizers · Masks · Sunscreen", img: "https://4e570zq8og.ucarecd.net/21ca7bae-cf11-4604-8565-c248ae74eaf8/-/preview/", href: "/san-pham" },
-  { color: "#FFFFFF", title: "Professional peel system", subtitle: "PEEL 2.0", description: "Professional peels grouped by skin condition and care goal, selected after skin assessment and used in a controlled professional protocol.", products: ["Pure Peel · Pure Peel+ · Whitening Peel+", "Sensitive Peel · Hydra Peel"], mechanism: "Pre Peel Solution · Neutralizing Solution", img: "https://4e570zq8og.ucarecd.net/802736cc-f903-402e-92d4-54d3f7cd8dc6/-/preview/", href: "/lieu-trinh" },
-  { color: "#080400", title: "Microneedling system", subtitle: "MICRONEEDLING", description: "The C-Pen III device with single-use needles and C-EM concentrates supports protocols for pigmentation, regeneration, anti-aging and scalp care.", products: ["C-Pen III · C-EM Hyper Pigment", "C-EM EGF Regen · C-EM BTX Effect · C-EM Hair Growth"], mechanism: "Professional device and targeted concentrates", img: "https://4e570zq8og.ucarecd.net/05dbb4f0-e868-417e-819c-9ff4663e56d0/-/preview/", href: "/lien-he" },
+  { color: "#9B704D", title: "Home care", subtitle: "HOME CARE", description: "Daily skincare for cleansing, balancing, serums, moisturizers, masks and sun protection.", products: ["EGF Perfect · C Perfect · HA Perfect", "Sensitive Perfect · Pure Perfect · Whitening Perfect"], mechanism: "Cleansing · Balancing · Serums · Moisturizers · Masks · Sunscreen", img: "https://4e570zq8og.ucarecd.net/edbc2f2c-e60c-4e80-9e05-4f0481cb12ca/-/preview/", href: "/san-pham" },
+  { color: "#FFFFFF", title: "Professional peel system", subtitle: "PEEL 2.0", description: "Professional peels grouped by skin condition and care goal, selected after skin assessment and used in a controlled professional protocol.", products: ["Pure Peel · Pure Peel+ · Whitening Peel+", "Sensitive Peel · Hydra Peel"], mechanism: "Pre Peel Solution · Neutralizing Solution", img: "https://4e570zq8og.ucarecd.net/9f0c34b2-5fe8-4827-9718-8c850d89486a/-/preview/", href: "/lieu-trinh" },
+  { color: "#080400", title: "Microneedling system", subtitle: "MICRONEEDLING", description: "The C-Pen III device with single-use needles and C-EM concentrates supports protocols for pigmentation, regeneration, anti-aging and scalp care.", products: ["C-Pen III · C-EM Hyper Pigment", "C-EM EGF Regen · C-EM BTX Effect · C-EM Hair Growth"], mechanism: "Professional device and targeted concentrates", img: "https://4e570zq8og.ucarecd.net/8cc68a0c-53c1-4cf3-9c62-b50042a90895/-/preview/", href: "/lien-he" },
 ];
 
 const awards = ["ELLE International Beauty Awards 2024", "Belgium Prize Winner", "Marie Claire Prix d’Excellence de la Beauté 2026", "Prix Top Santé 2026", "Belgian Beauty Awards 2020", "Cosmoprof India Awards 2024", "Beauty Prestige Awards 2026"];
@@ -718,7 +718,7 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
 
       {/* 4. Các Liệu Trình Chuyên Sâu */}
       <section style={{ padding: "0 3.5vw" }}>
-        <SectionTitle>CÁC LIỆU TRÌNH CHUYÊN SÂU</SectionTitle>
+        <SectionTitle>HỆ THỐNG SẢN PHẨM</SectionTitle>
         <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
           {productSystems.map((routine) => (
             <Link
@@ -726,7 +726,7 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
               href={routine.href}
               style={{ color: "inherit", display: "block", textDecoration: "none", width: "100%" }}
             >
-              <CoverImage src={routine.img} alt={routine.title} sizes="100vw" containerStyle={{ aspectRatio: "16/9", backgroundColor: routine.color, width: "100%" }} />
+              <CoverImage src={routine.img} alt={routine.title} sizes="100vw" containerStyle={{ aspectRatio: "4/3", backgroundColor: routine.color, width: "100%" }} />
               <div style={{ marginTop: 16 }}>
                 <p
                   style={{
