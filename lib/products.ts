@@ -5,7 +5,7 @@ import { getSupabaseServerClient } from './supabase/server';
 
 const TABLE = 'products';
 
-type ProductRow = {
+export type ProductRow = {
   slug: string;
   img_link: string;
   product_name: string;
@@ -19,7 +19,7 @@ type ProductRow = {
   application: string[];
 };
 
-function rowToProduct(row: ProductRow): ProductData {
+export function rowToProduct(row: ProductRow): ProductData {
   return {
     slug: row.slug,
     'img-link': row.img_link,
