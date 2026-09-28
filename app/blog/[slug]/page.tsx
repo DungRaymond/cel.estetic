@@ -94,42 +94,27 @@ export default async function BlogPostPage({ params }: Props) {
         </Link>
       </header>
 
-      <section style={{ background: post.gradient, minHeight: 360, position: "relative" }}>
+      <section style={{ background: post.gradient, height: "clamp(280px, 56vw, 520px)", position: "relative" }}>
         <CoverImage src={post.image} alt={post.title} sizes="100vw" eager containerStyle={{ inset: 0, position: "absolute" }} />
-        <div
-          style={{
-            background: "linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.58) 100%)",
-            inset: 0,
-            position: "absolute",
-          }}
-        />
-        <div
-          style={{
-            bottom: 0,
-            boxSizing: "border-box",
-            color: "#FFFFFF",
-            left: 0,
-            padding: "28px 18px",
-            position: "absolute",
-            width: "100%",
-          }}
-        >
-          <p
-            style={{
-              fontSize: 11,
-              fontWeight: 900,
-              letterSpacing: "0.12em",
-              margin: "0 0 8px",
-              textTransform: "uppercase",
-            }}
-          >
-            {post.tag}
-          </p>
-          <h1 style={{ fontSize: 28, fontWeight: 900, lineHeight: 1.12, margin: "0 0 10px" }}>
-            {post.title}
-          </h1>
-          <p style={{ fontSize: 12, margin: 0, opacity: 0.86 }}>{post.readTime}</p>
-        </div>
+      </section>
+
+      <section
+        style={{
+          backgroundColor: "#FFFFFF",
+          borderBottom: "1px solid #EAEAEA",
+          boxSizing: "border-box",
+          margin: "0 auto",
+          maxWidth: 760,
+          padding: "24px 18px 22px",
+        }}
+      >
+        <p style={{ color: "#9B704D", fontSize: 11, fontWeight: 900, letterSpacing: "0.12em", margin: "0 0 8px", textTransform: "uppercase" }}>
+          {post.tag}
+        </p>
+        <h1 style={{ color: BRAND_COLOR, fontSize: "clamp(24px, 6vw, 38px)", fontWeight: 900, lineHeight: 1.16, margin: "0 0 10px" }}>
+          {post.title}
+        </h1>
+        <p style={{ color: "#7F7F7F", fontSize: 12, margin: 0 }}>{post.readTime}</p>
       </section>
 
       <article style={{ boxSizing: "border-box", margin: "0 auto", maxWidth: 760, padding: "28px 18px 56px" }}>
