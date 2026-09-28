@@ -24,6 +24,11 @@ export type HomeBlogPost = {
   image: string;
 };
 
+type ProductSystemProduct = {
+  name: string;
+  href?: string;
+};
+
 // ─── CONSTANTS ──────────────────────────────────────────────────────────────
 const BRAND_COLOR = "#080400";
 const BRAND_ORANGE = "#FFFFFF";
@@ -37,9 +42,9 @@ const heroBanners = [
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 const productSystems = [
-  { color: "#9B704D", title: "Home care", subtitle: "HOME CARE", description: "Daily skincare for cleansing, balancing, serums, moisturizers, masks and sun protection.", products: ["EGF Perfect · C Perfect · HA Perfect", "Sensitive Perfect · Pure Perfect · Whitening Perfect"], mechanism: "Cleansing · Balancing · Serums · Moisturizers · Masks · Sunscreen", img: "https://4e570zq8og.ucarecd.net/edbc2f2c-e60c-4e80-9e05-4f0481cb12ca/-/preview/", href: "/san-pham" },
-  { color: "#FFFFFF", title: "Professional peel system", subtitle: "PEEL 2.0", description: "Professional peels grouped by skin condition and care goal, selected after skin assessment and used in a controlled professional protocol.", products: ["Pure Peel · Pure Peel+ · Whitening Peel+", "Sensitive Peel · Hydra Peel"], mechanism: "Pre Peel Solution · Neutralizing Solution", img: "https://4e570zq8og.ucarecd.net/9f0c34b2-5fe8-4827-9718-8c850d89486a/-/preview/", href: "/lieu-trinh" },
-  { color: "#080400", title: "Microneedling system", subtitle: "MICRONEEDLING", description: "The C-Pen III device with single-use needles and C-EM concentrates supports protocols for pigmentation, regeneration, anti-aging and scalp care.", products: ["C-Pen III · C-EM Hyper Pigment", "C-EM EGF Regen · C-EM BTX Effect · C-EM Hair Growth"], mechanism: "Professional device and targeted concentrates", img: "https://4e570zq8og.ucarecd.net/8cc68a0c-53c1-4cf3-9c62-b50042a90895/-/preview/", href: "/lien-he" },
+  { color: "#9B704D", title: "Chăm sóc da tại nhà", subtitle: "HOME CARE", description: "Bộ sản phẩm chăm sóc hằng ngày gồm làm sạch, cân bằng, tinh chất, mặt nạ và dưỡng ẩm, giúp duy trì hiệu quả liệu trình chuyên nghiệp.", products: [{ name: "Pure Foamer" }, { name: "Hydra Mist" }, { name: "H.A. Perfect" }, { name: "EGF Perfect" }, { name: "C Perfect" }, { name: "Hydra Care" }], mechanism: "Làm sạch · Cân bằng · Tinh chất · Mặt nạ · Dưỡng ẩm", img: "https://4e570zq8og.ucarecd.net/a05169c7-bd64-4e4b-92ed-651e944ac28d/-/preview/743x557/", href: "/san-pham" },
+  { color: "#FFFFFF", title: "Peel chuyên nghiệp", subtitle: "PEEL 2.0", description: "Peel hóa học bề mặt từ các acid trái cây, được lựa chọn theo tình trạng da và thực hiện trong quy trình chuyên nghiệp có kiểm soát.", products: [{ name: "Flash C Peel" }, { name: "Hydra Peel" }, { name: "Pure Peel+" }, { name: "Whitening Peel+" }, { name: "Sensitive Peel" }, { name: "Pure Peel" }], mechanism: "Dung dịch chuẩn bị · Dung dịch trung hòa", img: "https://4e570zq8og.ucarecd.net/c2cdbc0b-b097-45b3-aafc-13d357dde0fc/-/preview/743x557/", href: "/lieu-trinh" },
+  { color: "#080400", title: "Vi kim tái tạo", subtitle: "MICRONEEDLING", description: "C-PEN III kết hợp serum C-EM chuyên biệt, tạo vi kênh kích thích tái tạo tự nhiên và tăng hấp thu hoạt chất cho da, sẹo, sắc tố, nếp nhăn và da đầu.", products: [{ name: "C-PEN III" }, { name: "C-EM Hyper Pigment" }, { name: "C-EM EGF Regen", href: "/san-pham/egf-regen-10-ong-x-5ml" }, { name: "C-EM BTX Effect", href: "/san-pham/btx-effect-10-ong-x-5ml" }, { name: "C-EM Hair Growth", href: "/san-pham/hair-growth-10-ong-x-5ml" }], mechanism: "Thiết bị chuyên nghiệp · Serum đặc trị", img: "https://4e570zq8og.ucarecd.net/cd295b7e-602b-40e0-92b8-2ab0cc92ee74/-/preview/743x557/", href: "/lien-he" },
 ];
 
 const awards = ["ELLE International Beauty Awards 2024", "Belgium Prize Winner", "Marie Claire Prix d’Excellence de la Beauté 2026", "Prix Top Santé 2026", "Belgian Beauty Awards 2020", "Cosmoprof India Awards 2024", "Beauty Prestige Awards 2026"];
@@ -238,6 +243,31 @@ const DesktopProductCard = ({ product }: { product: HomeProduct }) => {
   );
 };
 
+const ProductSystemProducts = ({ products }: { products: ProductSystemProduct[] }) => (
+  <>
+    {products.map((product) => (
+      <span
+        key={product.name}
+        style={{
+          border: "1px solid rgba(8, 4, 0, 0.22)",
+          borderRadius: 999,
+          display: "inline-block",
+          fontSize: 12,
+          lineHeight: 1.2,
+          margin: "2px 5px 2px 0",
+          padding: "7px 10px",
+        }}
+      >
+        {product.href ? (
+          <Link href={product.href} style={{ color: "inherit", textDecoration: "none" }}>
+            {product.name}
+          </Link>
+        ) : product.name}
+      </span>
+    ))}
+  </>
+);
+
 const DesktopHome = ({
   products,
   blogPosts,
@@ -404,22 +434,24 @@ const DesktopHome = ({
 
         <section id="lieu-trinh" style={{ padding: "86px 56px 0" }}>
           <div style={{ margin: "0 auto", maxWidth: 1240 }}>
-            <DesktopSectionTitle eyebrow="Celestetic Product Systems" title="Three solutions for every skin need" />
+            <DesktopSectionTitle eyebrow="Hệ thống sản phẩm Celestetic" title="Ba giải pháp cho mọi nhu cầu làn da" />
             <div style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
               {productSystems.map((routine) => (
-                <Link key={routine.href} href={routine.href} style={{ color: "inherit", textDecoration: "none" }}>
-                  <article>
+                <div key={routine.href}>
+                  <Link href={routine.href} style={{ color: "inherit", textDecoration: "none" }}>
+                    <article>
                     <CoverImage src={routine.img} alt={routine.title} sizes="33vw" containerStyle={{ aspectRatio: "4/3", backgroundColor: routine.color, marginBottom: 18 }} />
                     <p style={{ color: BRAND_COLOR, fontSize: 11, fontWeight: 900, letterSpacing: "0.1em", margin: "0 0 6px", textTransform: "uppercase" }}>
                       {routine.subtitle}
                     </p>
                     <h3 style={{ fontSize: 21, fontWeight: 900, lineHeight: 1.24, margin: "0 0 10px" }}>{routine.title}</h3>
                     <p style={{ color: "#7F7F7F", fontSize: 14, lineHeight: 1.7, margin: "0 0 12px" }}>{routine.description}</p>
-                    <p style={{ color: "#080400", fontSize: 13, fontWeight: 800, lineHeight: 1.5, margin: 0 }}>
-                      {routine.products.join(" · ")}
-                    </p>
-                  </article>
-                </Link>
+                    </article>
+                  </Link>
+                  <p style={{ color: "#080400", fontSize: 13, fontWeight: 800, lineHeight: 1.5, margin: 0 }}>
+                    <ProductSystemProducts products={routine.products} />
+                  </p>
+                </div>
               ))}
             </div>
           </div>
@@ -721,13 +753,10 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
         <SectionTitle>HỆ THỐNG SẢN PHẨM</SectionTitle>
         <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
           {productSystems.map((routine) => (
-            <Link
-              key={routine.href}
-              href={routine.href}
-              style={{ color: "inherit", display: "block", textDecoration: "none", width: "100%" }}
-            >
-              <CoverImage src={routine.img} alt={routine.title} sizes="100vw" containerStyle={{ aspectRatio: "4/3", backgroundColor: routine.color, width: "100%" }} />
-              <div style={{ marginTop: 16 }}>
+            <div key={routine.href}>
+              <Link href={routine.href} style={{ color: "inherit", display: "block", textDecoration: "none", width: "100%" }}>
+                <CoverImage src={routine.img} alt={routine.title} sizes="100vw" containerStyle={{ aspectRatio: "4/3", backgroundColor: routine.color, width: "100%" }} />
+                <div style={{ marginTop: 16 }}>
                 <p
                   style={{
                     color: BRAND_COLOR,
@@ -756,7 +785,9 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
                   {routine.description}
                 </p>
                 <div style={{ width: 40, height: 2, backgroundColor: BRAND_COLOR, marginTop: 12 }} />
-                <div style={{ marginTop: 12 }}>
+                </div>
+              </Link>
+              <div style={{ marginTop: 12 }}>
                   <p
                     style={{
                       color: "#080400",
@@ -770,7 +801,7 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
                     Sản phẩm chủ lực
                   </p>
                   <p style={{ color: "#080400", fontSize: 13, lineHeight: 1.55, margin: 0 }}>
-                    {routine.products.join(" · ")}
+                    <ProductSystemProducts products={routine.products} />
                   </p>
                 </div>
                 <p style={{ color: "#7F7F7F", fontSize: 13, lineHeight: 1.65, margin: "10px 0 0" }}>
@@ -778,7 +809,6 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
                   {routine.mechanism}
                 </p>
               </div>
-            </Link>
           ))}
         </div>
       </section>

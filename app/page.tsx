@@ -3,11 +3,10 @@ import HomeClient, {
   type HomeProduct,
 } from "@/app/components/HomeClient";
 import { getPublishedBlogPosts } from "@/lib/blog-posts";
-import productsData from "@/app/data/danh-sach.json";
-import type { ProductData } from "@/app/data/products";
+import { getProducts } from "@/lib/products";
 
 export default async function HomePage() {
-  const products: HomeProduct[] = (productsData as ProductData[])
+  const products: HomeProduct[] = (await getProducts())
     .slice(0, 8)
     .map((product) => ({
       slug: product.slug,

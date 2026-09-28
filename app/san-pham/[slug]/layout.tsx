@@ -1,32 +1,22 @@
 import type { Metadata } from "next";
-import productsData from "@/app/data/danh-sach.json";
 import { SITE_URL } from "@/app/data/site";
-
-type ProductData = {
-  slug: string;
-  "img-link": string;
-  "product-name": string;
-  subtitle?: string;
-  volume?: string;
-  description?: string;
-  usage: string[];
-};
+import { getProducts } from "@/lib/products";
 
 type Props = {
   children: React.ReactNode;
   params: Promise<{ slug: string }>;
 };
 
-const products = productsData as ProductData[];
-
 export const dynamicParams = false;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const products = await getProducts();
   return products.map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const products = await getProducts();
   const product = products.find((item) => item.slug === slug);
 
   if (!product) {

@@ -1,19 +1,13 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/app/data/blog-posts";
-import productsData from "@/app/data/danh-sach.json";
 import { SITE_URL } from "@/app/data/site";
 import { supportPages } from "@/app/data/support-pages";
+import { getProducts } from "@/lib/products";
 
 const LAST_MODIFIED = new Date("2026-07-14");
 
-type ProductData = {
-  slug: string;
-  "img-link": string;
-};
-
-const products = productsData as ProductData[];
-
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const products = await getProducts();
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: SITE_URL,

@@ -22,6 +22,8 @@ export const metadata: Metadata = {
   description:
     "GAIA Cosmeceuticals là nhà phân phối độc quyền Celestetic tại Việt Nam, mang đến các giải pháp dược mỹ phẩm và liệu trình chăm sóc da chuyên sâu chuẩn Bỉ.",
   applicationName: "Celestetic Vietnam",
+  category: "beauty",
+  formatDetection: { telephone: true },
   authors: [{ name: "GAIA Cosmeceuticals" }],
   creator: "GAIA Cosmeceuticals",
   publisher: "GAIA Cosmeceuticals",
@@ -117,6 +119,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Celestetic Vietnam", url: SITE_URL, inLanguage: "vi-VN" }) }} />
       </body>
     </html>
   );

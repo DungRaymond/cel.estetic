@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import CoverImage from "@/app/components/CoverImage";
@@ -93,16 +93,24 @@ const ProductCard = ({ product }: { product: ProductData }) => {
   );
 };
 
-function ProductsContent() {
+function ProductsContent({ initialProducts }: { initialProducts: ProductData[] }) {
   const searchParams = useSearchParams();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [catalogProducts, setCatalogProducts] = useState(initialProducts);
   const [query, setQuery] = useState(() => searchParams.get("q") ?? "");
   const [activeFilter, setActiveFilter] = useState<"all" | ProductCategory>("all");
+
+  useEffect(() => {
+    fetch("/api/products")
+      .then((response) => response.ok ? response.json() : Promise.reject(new Error("Product API failed")))
+      .then((products: ProductData[]) => setCatalogProducts(products))
+      .catch(() => undefined);
+  }, []);
 
   const visibleProducts = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
 
-    return PRODUCTS.filter((product) => {
+    return catalogProducts.filter((product) => {
       const name = product["product-name"].toLowerCase();
       const subtitle = product.subtitle?.toLowerCase() ?? "";
       const description = product.description?.toLowerCase() ?? "";
@@ -117,7 +125,7 @@ function ProductsContent() {
 
       return matchesQuery && matchesFilter;
     });
-  }, [activeFilter, query]);
+  }, [activeFilter, catalogProducts, query]);
 
   return (
     <div
@@ -265,7 +273,7 @@ function ProductsContent() {
 export default function ProductsPage() {
   return (
     <Suspense fallback={<div style={{ minHeight: "100vh", background: "#FFFFFF" }} />}>
-      <ProductsContent />
+      <ProductsContent initialProducts={PRODUCTS} />
     </Suspense>
   );
 }

@@ -3,18 +3,16 @@ import { Mail, Phone } from "lucide-react";
 import CoverImage from "@/app/components/CoverImage";
 import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
-import productsData from "@/app/data/danh-sach.json";
 import type { ProductData } from "@/app/data/products";
+import { getProducts } from "@/lib/products";
 import { COMPANY, SITE_URL } from "@/app/data/site";
 
 // ─── CONSTANTS ───────────────────────────────────────────────────────────────
 const BRAND_COLOR = "#080400";
 
-const PRODUCTS = productsData as ProductData[];
-
 // ─── RELATED PRODUCTS (lấy 4 sản phẩm khác với slug hiện tại) ───────────────
-const getRelatedProducts = (currentSlug: string) =>
-  PRODUCTS.filter((p) => p.slug !== currentSlug).slice(0, 4);
+const getRelatedProducts = (products: ProductData[], currentSlug: string) =>
+  products.filter((p) => p.slug !== currentSlug).slice(0, 4);
 
 // ─── SUB-COMPONENTS ──────────────────────────────────────────────────────────
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
@@ -68,12 +66,13 @@ type ProductSlugPageProps = {
 
 export default async function ProductSlugPage({ params }: ProductSlugPageProps) {
   const { slug } = await params;
+  const products = await getProducts();
 
-  const product = PRODUCTS.find((p) => p.slug === slug);
+  const product = products.find((p) => p.slug === slug);
 
   if (!product) return <NotFoundPage />;
 
-  const relatedProducts = getRelatedProducts(slug);
+  const relatedProducts = getRelatedProducts(products, slug);
   const productName = product["product-name"];
   const productImage = product["img-link"];
   const productDescription = product.description ?? product.usage[0];
