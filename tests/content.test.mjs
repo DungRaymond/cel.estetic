@@ -8,7 +8,7 @@ test("product data is complete and uniquely addressable", async () => {
   const products = JSON.parse(await read("app/data/danh-sach.json"));
   const slugs = products.map((product) => product.slug);
 
-  assert.equal(products.length, 6);
+  assert.equal(products.length, 7);
   assert.equal(new Set(slugs).size, products.length);
 
   for (const product of products) {

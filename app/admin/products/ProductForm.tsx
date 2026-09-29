@@ -4,16 +4,19 @@ import { useActionState, useState } from 'react';
 import { Save } from 'lucide-react';
 import { useFormStatus } from 'react-dom';
 import type { ProductData } from '@/app/data/products';
+import type { UploadcareAsset } from '@/lib/uploadcare-assets';
+import { UploadcareImageField } from '@/app/admin/blog/components/UploadcareField';
 import { createProductAction, updateProductAction, type ProductFormState } from './actions';
 
-type Props = { mode: 'create' | 'edit'; originalSlug?: string; initialProduct?: ProductData };
+type Props = { mode: 'create' | 'edit'; originalSlug?: string; initialProduct?: ProductData; assets?: UploadcareAsset[] };
 const initialState: ProductFormState = null;
 const inputClass = 'w-full rounded-xl border border-[#BFBFBF] bg-white px-3 py-2.5 text-sm text-[#080400] outline-none focus:border-[#9B704D]';
 
-export function ProductForm({ mode, originalSlug, initialProduct }: Props) {
+export function ProductForm({ mode, originalSlug, initialProduct, assets = [] }: Props) {
   const action = mode === 'create' ? createProductAction : updateProductAction.bind(null, originalSlug as string);
   const [state, formAction] = useActionState(action, initialState);
   const [ingredients, setIngredients] = useState(JSON.stringify(initialProduct?.ingredients ?? [], null, 2));
+  const [image, setImage] = useState(initialProduct?.['img-link'] ?? '');
 
   return (
     <form action={formAction} style={{ display: 'grid', gap: 20 }}>
@@ -26,7 +29,10 @@ export function ProductForm({ mode, originalSlug, initialProduct }: Props) {
         <Field label="Dung tích"><input name="volume" defaultValue={initialProduct?.volume} className={inputClass} /></Field>
       </div>
 
-      <Field label="Ảnh sản phẩm"><input name="imgLink" type="url" defaultValue={initialProduct?.['img-link']} required className={inputClass} /></Field>
+      <Field label="Ảnh sản phẩm">
+        <UploadcareImageField value={image} assets={assets} onChange={setImage} />
+        <input type="hidden" name="imgLink" value={image} required />
+      </Field>
       <Field label="Subtitle"><input name="subtitle" defaultValue={initialProduct?.subtitle} className={inputClass} /></Field>
       <Field label="Mô tả"><textarea name="description" defaultValue={initialProduct?.description} rows={4} className={inputClass} /></Field>
       <Field label="Kết quả"><textarea name="result" defaultValue={initialProduct?.result} rows={3} className={inputClass} /></Field>

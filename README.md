@@ -23,7 +23,8 @@ npm run build
 - Brand identity: GAIA Cosmeceuticals and Celestetic
 - Market: Vietnam
 - Primary domain: `https://www.celestetic.vn`
-- Product data: `app/data/danh-sach.json`
+- Product data: Supabase `public.products`
+- Product backup/seed source: `app/data/danh-sach.json` via `npm run seed:products`
 - Blog data: `app/data/blog-posts.ts`
 - Company/navigation data: `app/data/site.ts`
 - Support content: `app/data/support-pages.ts`

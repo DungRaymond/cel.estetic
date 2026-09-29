@@ -7,13 +7,11 @@ import CoverImage from "@/app/components/CoverImage";
 import Header from "@/app/components/Header";
 import HamburgerDrawer from "@/app/components/HamburgerDrawer";
 import SiteFooter from "@/app/components/SiteFooter";
-import productsData from "@/app/data/danh-sach.json";
 import type { ProductCategory, ProductData } from "@/app/data/products";
 
 const BRAND_COLOR = "#080400";
 const SOFT_BG = "#EAEAEA";
 
-const PRODUCTS = productsData as ProductData[];
 
 const filters: { label: string; value: "all" | ProductCategory }[] = [
   { label: "Tất cả", value: "all" },
@@ -273,7 +271,7 @@ function ProductsContent({ initialProducts }: { initialProducts: ProductData[] }
 export default function ProductsPage() {
   return (
     <Suspense fallback={<div style={{ minHeight: "100vh", background: "#FFFFFF" }} />}>
-      <ProductsContent initialProducts={PRODUCTS} />
+      <ProductsContent initialProducts={[]} />
     </Suspense>
   );
 }

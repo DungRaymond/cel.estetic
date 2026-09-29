@@ -9,7 +9,9 @@ Handoff cho Claude: xây trang quản trị chỉnh sửa blog và lưu vào Sup
 - Next.js App Router + TypeScript + React.
 - Public routes: `/`, `/blog`, `/blog/[slug]`, `/san-pham`, `/san-pham/[slug]`, `/lieu-trinh`, `/gioi-thieu`, `/lien-he`, `/ho-tro/[slug]`, `/gaia-cosmetics-vietnam`.
 - Shared UI: `app/components/`; CSS: `app/globals.css`; assets: `public/`.
-- Static data: `app/data/blog-posts.ts`, `products.ts`, `support-pages.ts`, `site.ts`, `danh-sach.json`.
+- Runtime product data: Supabase `public.products`.
+- Product backup/seed source: `app/data/danh-sach.json`, used only by `npm run seed:products`.
+- Static data: `app/data/blog-posts.ts`, `products.ts`, `support-pages.ts`, `site.ts`.
 - Content tests: `tests/content.test.mjs`.
 - Đọc `node_modules/next/dist/docs/` trước khi dùng API Next mới theo `AGENTS.md`.
 - Không đổi URL public/slug nếu chưa có migration.

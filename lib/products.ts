@@ -1,5 +1,4 @@
 import 'server-only';
-import productsData from '@/app/data/danh-sach.json';
 import type { ProductData } from '@/app/data/products';
 import { getSupabaseServerClient } from './supabase/server';
 
@@ -36,19 +35,21 @@ export function rowToProduct(row: ProductRow): ProductData {
 }
 
 export async function getProducts(): Promise<ProductData[]> {
-  const fallback = productsData as ProductData[];
   const supabase = getSupabaseServerClient();
-  if (!supabase) return fallback;
+  if (!supabase) {
+    console.error("[products] Supabase is not configured.");
+    return [];
+  }
 
   const { data, error } = await supabase
     .from(TABLE)
     .select('slug,img_link,product_name,category,subtitle,volume,description,result,usage,ingredients,application')
     .order('created_at', { ascending: true });
 
-  if (error || !data || data.length === 0) {
-    if (error) console.error('[products] Supabase read failed, using JSON fallback:', error.message);
-    return fallback;
+  if (error) {
+    console.error("[products] Supabase read failed:", error.message);
+    return [];
   }
 
-  return (data as ProductRow[]).map(rowToProduct);
+  return (data ?? []).map((row) => rowToProduct(row as ProductRow));
 }
