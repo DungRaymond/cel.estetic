@@ -6,6 +6,7 @@ import CoverImage from "@/app/components/CoverImage";
 import Header from "@/app/components/Header";
 import HamburgerDrawer from "@/app/components/HamburgerDrawer";
 import SiteFooter from "@/app/components/SiteFooter";
+import awardsData from "../../celestetic-awards.json";
 
 export type HomeProduct = {
   slug: string;
@@ -48,7 +49,7 @@ const productSystems = [
   { color: "#080400", title: "Vi kim tái tạo", subtitle: "MICRONEEDLING", description: "C-PEN III kết hợp serum C-EM chuyên biệt, tạo vi kênh kích thích tái tạo tự nhiên và tăng hấp thu hoạt chất cho da, sẹo, sắc tố, nếp nhăn và da đầu.", products: [{ name: "C-PEN III", href: "/san-pham", missing: true }, { name: "C-EM Hyper Pigment", href: "/san-pham", missing: true }, { name: "C-EM EGF Regen", href: "/san-pham/egf-regen-10-ong-x-5ml" }, { name: "C-EM BTX Effect", href: "/san-pham/btx-effect-10-ong-x-5ml" }, { name: "C-EM Hair Growth", href: "/san-pham/hair-growth-10-ong-x-5ml" }], mechanism: "Thiết bị chuyên nghiệp · Serum đặc trị", img: "https://4e570zq8og.ucarecd.net/cd295b7e-602b-40e0-92b8-2ab0cc92ee74/-/preview/743x557/", href: "/lien-he" },
 ];
 
-const awards = ["ELLE International Beauty Awards 2024", "Belgium Prize Winner", "Marie Claire Prix d’Excellence de la Beauté 2026", "Prix Top Santé 2026", "Belgian Beauty Awards 2020", "Cosmoprof India Awards 2024", "Beauty Prestige Awards 2026"];
+const awards = awardsData.awards;
 
 function RecognitionCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -65,7 +66,7 @@ function RecognitionCarousel() {
       setAnimated(false);
       setActiveIndex(0);
       requestAnimationFrame(() => requestAnimationFrame(() => setAnimated(true)));
-    }, 650);
+    }, 760);
     return () => clearTimeout(resetTimer);
   }, [activeIndex]);
 
@@ -76,8 +77,35 @@ function RecognitionCarousel() {
         <h2 style={{ color: "#080400", fontSize: "clamp(30px, 5vw, 52px)", lineHeight: 1.05, margin: "0 0 14px", maxWidth: 720 }}>Được ghi nhận bởi báo chí làm đẹp và hội đồng chuyên gia quốc tế</h2>
         <p style={{ color: "#6f625b", fontSize: 16, lineHeight: 1.7, margin: "0 0 34px", maxWidth: 720 }}>Những ghi nhận quốc tế phản ánh định hướng nhất quán của cel.estetic: công thức dựa trên khoa học, minh bạch về giải pháp và theo đuổi hiệu quả có thể đánh giá.</p>
         <div style={{ overflow: "hidden", width: "100%" }}>
-          <div style={{ display: "flex", gap: 12, transform: "translate3d(calc(-" + activeIndex + " * 232px), 0, 0)", transition: animated ? "transform 650ms cubic-bezier(.22,.61,.36,1)" : "none", willChange: "transform" }}>
-            {[...awards, ...awards].map((award, index) => <div key={award + "-" + index} style={{ alignItems: "center", background: "#FFFFFF", border: "1px solid #EAEAEA", display: "flex", flex: "0 0 220px", minHeight: 120, padding: 18, textAlign: "center" }}><span style={{ color: "#080400", fontSize: 13, fontWeight: 800, lineHeight: 1.4, width: "100%" }}>{award}</span></div>)}
+          <div style={{ display: "flex", gap: 12, transform: "translate3d(calc(50% - 110px - " + activeIndex + " * 232px), 0, 0)", transition: animated ? "transform 720ms cubic-bezier(.22,.61,.36,1)" : "none", willChange: "transform" }}>
+            {[...awards, ...awards].map((award, index) => (
+              <a
+                key={`${award.id}-${index}`}
+                href={award.href}
+                rel={awardsData.carousel.linkRel}
+                target={awardsData.carousel.linkTarget}
+                style={{
+                  background: "transparent",
+                  color: "inherit",
+                  display: "flex",
+                  flex: "0 0 220px",
+                  flexDirection: "column",
+                  height: 180,
+                  overflow: "hidden",
+                  textDecoration: "none",
+                }}
+              >
+                <div style={{ boxSizing: "border-box", height: "100%", width: "100%" }}>
+                  <CoverImage
+                    src={award.imageUrl}
+                    alt={award.imageAlt}
+                    sizes="220px"
+                    containerStyle={{ height: "100%", width: "100%" }}
+                    imageStyle={{ objectFit: "contain" }}
+                  />
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </div>
