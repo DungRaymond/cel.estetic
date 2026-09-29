@@ -52,14 +52,14 @@ export function UploadcareImageField({ value, assets = [], onChange }: Props) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-start gap-3">
-        <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading} className="shrink-0 rounded-xl border border-[#BFBFBF] bg-white px-3 py-2.5 text-sm font-medium text-[#5f514a] hover:bg-[#FFFFFF] disabled:opacity-50">{uploading ? 'Đang tải lên…' : 'Upload ảnh mới'}</button>
-        <button type="button" onClick={() => { setOpeningLibrary(true); setError(null); }} className="shrink-0 rounded-xl border border-[#72383d] bg-[#72383d] px-3 py-2.5 text-sm font-medium text-white hover:opacity-90">Chọn ảnh đã upload</button>
+        <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading} className="min-w-40 shrink-0 rounded-md border border-[#BFBFBF] bg-white px-5 py-3 text-sm font-medium text-[#5f514a] hover:bg-[#FFFFFF] disabled:opacity-50">{uploading ? 'Đang tải lên…' : 'Upload ảnh mới'}</button>
+        <button type="button" onClick={() => { setOpeningLibrary(true); setError(null); }} className="min-w-40 shrink-0 rounded-md border border-[#72383d] bg-[#72383d] px-5 py-3 text-sm font-medium text-white hover:opacity-90">Chọn ảnh đã upload</button>
         <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={(event) => { const file = event.target.files?.[0]; if (file) handleFile(file); event.target.value = ''; }} />
       </div>
 
       {openingLibrary && <div className="rounded-xl border border-[#EAEAEA] bg-[#FAFAFA] p-3">
         <div className="mb-3 flex items-center justify-between"><span className="text-xs font-semibold uppercase tracking-[0.08em] text-[#6f625b]">Thư viện ảnh</span><button type="button" onClick={() => setOpeningLibrary(false)} className="text-xs text-[#7F7F7F]">Đóng</button></div>
-        {assets.length ? <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+        {assets.length ? <div className="grid max-h-72 grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-5">
           {assets.map((asset) => <button key={asset.id} type="button" onClick={() => chooseAsset(asset)} title={asset.fileId} className="group overflow-hidden rounded-lg border border-[#EAEAEA] bg-white text-left hover:border-[#72383d]"><img src={asset.thumbnailUrl} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover transition group-hover:scale-105" /><span className="block truncate px-2 py-1 text-[10px] text-[#7F7F7F]">{asset.fileId}</span></button>)}
         </div> : <p className="text-sm text-neutral-500">Chưa có ảnh trong thư viện. Hãy upload ảnh mới trước.</p>}
       </div>}
