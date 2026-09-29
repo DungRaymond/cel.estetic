@@ -248,3 +248,6 @@ input:focus-visible {
   line-height: 1.65 !important;
   resize: vertical;
 }
+
+.uploadcare-ripple { position: absolute; border-radius: 9999px; background: currentColor; opacity: 0.22; pointer-events: none; transform: scale(0); animation: uploadcare-ripple 560ms ease-out; }
+@keyframes uploadcare-ripple { to { opacity: 0; transform: scale(2); } }

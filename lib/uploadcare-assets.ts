@@ -20,9 +20,27 @@ export function uploadcareUrl(fileId: string, size = '') {
 export async function getUploadcareAssets(): Promise<UploadcareAsset[]> {
   const supabase = getSupabaseAdminClient();
   if (!supabase) return [];
-  const { data, error } = await supabase.from(TABLE).select('id,file_id,source_url,thumbnail_url,created_at').order('created_at', { ascending: false }).limit(200);
-  if (error) { console.warn('[uploadcare-assets] Could not load media index:', error.message); return []; }
-  return (data ?? []).map((row) => toAsset(row as AssetRow));
+
+  const assets: AssetRow[] = [];
+  const pageSize = 1000;
+
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await supabase
+      .from(TABLE)
+      .select('id,file_id,source_url,thumbnail_url,created_at')
+      .order('created_at', { ascending: false })
+      .range(from, from + pageSize - 1);
+
+    if (error) {
+      console.warn('[uploadcare-assets] Could not load media index:', error.message);
+      return assets.map(toAsset);
+    }
+
+    assets.push(...((data ?? []) as AssetRow[]));
+    if (!data || data.length < pageSize) break;
+  }
+
+  return assets.map(toAsset);
 }
 
 export async function registerUploadcareAsset(fileId: string) {

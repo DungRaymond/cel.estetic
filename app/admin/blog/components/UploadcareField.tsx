@@ -1,11 +1,24 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import type { UploadcareAsset } from '@/lib/uploadcare-assets';
 import { registerUploadcareAssetAction } from '../media-actions';
 
 type Props = { value: string; assets?: UploadcareAsset[]; onChange: (url: string) => void };
 const UPLOADCARE_PUBLIC_KEY = process.env.NEXT_PUBLIC_UPLOADCARE_PUBLIC_KEY;
+
+function triggerRipple(event: ReactPointerEvent<HTMLButtonElement>) {
+  const button = event.currentTarget;
+  const rect = button.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  const size = Math.max(rect.width, rect.height);
+  ripple.className = 'uploadcare-ripple';
+  ripple.style.width = ripple.style.height = `${size}px`;
+  ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+  ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+  button.appendChild(ripple);
+  ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+}
 
 function extractSize(url: string) { return url.match(/\/--?\/preview\/([^/?#]+)\/?$/)?.[1] ?? ''; }
 function withPreviewSize(url: string, size: string) {
@@ -36,8 +49,8 @@ export function UploadcareImageField({ value, assets = [], onChange }: Props) {
       const data = (await response.json()) as { file?: string };
       if (!data.file) throw new Error('Không nhận được file id từ Uploadcare.');
       const asset = await registerUploadcareAssetAction(data.file);
-      setImageSize('');
-      onChange(asset?.sourceUrl ?? `https://4e570zq8og.ucarecd.net/${data.file}/-/preview/`);
+      setImageSize('320x240');
+      onChange(asset?.thumbnailUrl ?? `https://4e570zq8og.ucarecd.net/${data.file}/-/preview/320x240/`);
     } catch (uploadError) {
       setError(uploadError instanceof Error ? uploadError.message : 'Upload thất bại, thử lại.');
     } finally { setUploading(false); }
@@ -52,8 +65,8 @@ export function UploadcareImageField({ value, assets = [], onChange }: Props) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-start gap-3">
-        <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading} className="min-w-40 shrink-0 rounded-md border border-[#BFBFBF] bg-white px-5 py-3 text-sm font-medium text-[#5f514a] hover:bg-[#FFFFFF] disabled:opacity-50">{uploading ? 'Đang tải lên…' : 'Upload ảnh mới'}</button>
-        <button type="button" onClick={() => { setOpeningLibrary(true); setError(null); }} className="min-w-40 shrink-0 rounded-md border border-[#72383d] bg-[#72383d] px-5 py-3 text-sm font-medium text-white hover:opacity-90">Chọn ảnh đã upload</button>
+        <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading} onPointerDown={triggerRipple} className="relative min-w-40 shrink-0 overflow-hidden rounded-md border border-[#BFBFBF] bg-white px-5 py-3.5 text-sm font-medium text-[#5f514a] hover:bg-[#FFFFFF] disabled:opacity-50">{uploading ? 'Đang tải lên…' : 'Upload ảnh mới'}</button>
+        <button type="button" onClick={() => { setOpeningLibrary(true); setError(null); }} onPointerDown={triggerRipple} className="relative min-w-40 shrink-0 overflow-hidden rounded-md border border-[#72383d] bg-[#72383d] px-5 py-3.5 text-sm font-medium text-white hover:opacity-90">Chọn ảnh đã upload</button>
         <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={(event) => { const file = event.target.files?.[0]; if (file) handleFile(file); event.target.value = ''; }} />
       </div>
 
