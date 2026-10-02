@@ -19,6 +19,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             <Link href="/admin/products" className="ml-4 hover:text-neutral-900">
               Sản phẩm
             </Link>
+            <Link href="/admin/hero" className="ml-4 hover:text-neutral-900">Hero</Link>
           </nav>
         </div>
       </header>

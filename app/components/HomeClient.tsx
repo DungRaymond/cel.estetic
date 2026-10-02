@@ -35,14 +35,16 @@ type ProductSystemProduct = {
 const BRAND_COLOR = "#080400";
 // const BRAND_ORANGE = "#FFFFFF";
 
-// Hero carousel images + links (Uploadcare)
-const heroBanners = [
-  { url: "https://4e570zq8og.ucarecd.net/d709f737-f104-4eb5-ba94-87c0586b76c4/-/preview/", href: "/san-pham/egf-regen-10-ong-x-5ml" },
-  { url: "https://4e570zq8og.ucarecd.net/909c2e1b-0de9-4680-894d-fcd4568a3859/-/preview/", href: "/san-pham/active-peel-50ml" },
-  { url: "https://4e570zq8og.ucarecd.net/4926b7ad-46c7-4114-957f-ee9cb4a3a955/-/preview/", href: "/san-pham/sensitive-perfect-30ml" },
-];
+export type HomeHeroBanner = {
+  id: string;
+  imageUrl: string;
+  href: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  ctaLabel: string;
+};
 
-// ─── DATA ────────────────────────────────────────────────────────────────────
 const productSystems = [
   { color: "#9B704D", title: "Chăm sóc da tại nhà", subtitle: "HOME CARE", description: "Bộ sản phẩm chăm sóc hằng ngày gồm làm sạch, cân bằng, tinh chất, mặt nạ và dưỡng ẩm, giúp duy trì hiệu quả liệu trình chuyên nghiệp.", products: [{ name: "Pure Foamer", href: "/san-pham", missing: true }, { name: "Hydra Mist", href: "/san-pham", missing: true }, { name: "H.A. Perfect", href: "/san-pham", missing: true }, { name: "EGF Perfect", href: "/san-pham/egf-perfect-30ml" }, { name: "C Perfect", href: "/san-pham", missing: true }, { name: "Hydra Care", href: "/san-pham", missing: true }], mechanism: "Làm sạch · Cân bằng · Tinh chất · Mặt nạ · Dưỡng ẩm", img: "https://4e570zq8og.ucarecd.net/a05169c7-bd64-4e4b-92ed-651e944ac28d/-/preview/743x557/", href: "/san-pham" },
   { color: "#FFFFFF", title: "Peel chuyên nghiệp", subtitle: "PEEL 2.0", description: "Peel hóa học bề mặt từ các acid trái cây, được lựa chọn theo tình trạng da và thực hiện trong quy trình chuyên nghiệp có kiểm soát.", products: [{ name: "Flash C Peel", href: "/san-pham", missing: true }, { name: "Hydra Peel", href: "/san-pham", missing: true }, { name: "Pure Peel+", href: "/san-pham", missing: true }, { name: "Whitening Peel+", href: "/san-pham", missing: true }, { name: "Sensitive Peel", href: "/san-pham", missing: true }, { name: "Pure Peel", href: "/san-pham", missing: true }], mechanism: "Dung dịch chuẩn bị · Dung dịch trung hòa", img: "https://4e570zq8og.ucarecd.net/c2cdbc0b-b097-45b3-aafc-13d357dde0fc/-/preview/743x557/", href: "/lieu-trinh" },
@@ -179,12 +181,25 @@ const ProductCard = ({ product }: { product: HomeProduct }) => {
 type DesktopHomeProps = {
   products: HomeProduct[];
   blogPosts: HomeBlogPost[];
+  heroBanners: HomeHeroBanner[];
   activeHeroIndex: number;
   activeBlogIndex: number;
   onHeroDotClick: (index: number) => void;
   onBlogSelect: (index: number) => void;
   onPreviousPost: () => void;
   onNextPost: () => void;
+};
+
+const HeroContent = ({ banner }: { banner: HomeHeroBanner }) => {
+  if (!banner.eyebrow && !banner.title && !banner.description && !banner.ctaLabel) return null;
+  return (
+    <div style={{ background: "linear-gradient(180deg, transparent 20%, rgba(0,0,0,.72) 100%)", bottom: 0, color: "#FFFFFF", left: 0, padding: "80px 28px 70px", position: "absolute", width: "100%", zIndex: 1 }}>
+      {banner.eyebrow && <p style={{ fontSize: 11, fontWeight: 900, letterSpacing: ".14em", margin: "0 0 8px", textTransform: "uppercase" }}>{banner.eyebrow}</p>}
+      {banner.title && <h2 style={{ fontSize: "clamp(24px, 4vw, 42px)", lineHeight: 1.08, margin: "0 0 10px", maxWidth: 560 }}>{banner.title}</h2>}
+      {banner.description && <p style={{ fontSize: 14, lineHeight: 1.55, margin: "0 0 16px", maxWidth: 520 }}>{banner.description}</p>}
+      {banner.ctaLabel && <span style={{ border: "1px solid rgba(255,255,255,.8)", display: "inline-block", fontSize: 11, fontWeight: 900, padding: "10px 16px", textTransform: "uppercase" }}>{banner.ctaLabel}</span>}
+    </div>
+  );
 };
 
 const DesktopSectionTitle = ({ eyebrow, title }: { eyebrow: string; title: string }) => (
@@ -300,6 +315,7 @@ const ProductSystemProducts = ({ products }: { products: ProductSystemProduct[] 
 const DesktopHome = ({
   products,
   blogPosts,
+  heroBanners,
   activeHeroIndex,
   activeBlogIndex,
   onHeroDotClick,
@@ -436,7 +452,7 @@ const DesktopHome = ({
                     width: `${100 / heroBanners.length}%`,
                   }}
                 >
-                  <CoverImage src={banner.url} alt="Sản phẩm Celestetic nổi bật" sizes="(min-width: 960px) 55vw, 100vw" eager={index === 0} containerStyle={{ height: "100%", width: "100%" }} />
+                  <CoverImage src={banner.imageUrl} alt="Sản phẩm Celestetic nổi bật" sizes="(min-width: 960px) 55vw, 100vw" eager={index === 0} containerStyle={{ height: "100%", width: "100%" }} /><HeroContent banner={banner} />
                 </Link>
               ))}
             </div>
@@ -557,9 +573,10 @@ const DesktopHome = ({
 type HomeClientProps = {
   products: HomeProduct[];
   blogPosts: HomeBlogPost[];
+  heroBanners: HomeHeroBanner[];
 };
 
-export default function HomeClient({ products, blogPosts }: HomeClientProps) {
+export default function HomeClient({ products, blogPosts, heroBanners }: HomeClientProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [dotIndex, setDotIndex] = useState(0);
   const [blogIndex, setBlogIndex] = useState(0);
@@ -675,6 +692,7 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
         <DesktopHome
           products={products}
           blogPosts={blogPosts}
+          heroBanners={heroBanners}
           activeHeroIndex={dotIndex}
           activeBlogIndex={blogIndex}
           onHeroDotClick={handleDotClick}
@@ -734,7 +752,7 @@ export default function HomeClient({ products, blogPosts }: HomeClientProps) {
                 position: "relative",
               }}
             >
-              <CoverImage src={banner.url} alt="Sản phẩm Celestetic nổi bật" sizes="(min-width: 960px) 55vw, 100vw" eager={i === 0} containerStyle={{ height: "100%", width: "100%" }} />
+              <CoverImage src={banner.imageUrl} alt="Sản phẩm Celestetic nổi bật" sizes="(min-width: 960px) 55vw, 100vw" eager={i === 0} containerStyle={{ height: "100%", width: "100%" }} /> <HeroContent banner={banner} />
             </Link>
           ))}
         </div>

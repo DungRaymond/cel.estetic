@@ -4,8 +4,10 @@ import HomeClient, {
 } from "@/app/components/HomeClient";
 import { getPublishedBlogPosts } from "@/lib/blog-posts";
 import { getProducts } from "@/lib/products";
+import { getHeroBanners } from "@/lib/hero-banners";
 
 export default async function HomePage() {
+  const heroBanners = await getHeroBanners();
   const products: HomeProduct[] = (await getProducts())
     .slice(0, 8)
     .map((product) => ({
@@ -26,5 +28,5 @@ export default async function HomePage() {
     image: post.image,
   }));
 
-  return <HomeClient products={products} blogPosts={posts} />;
+  return <HomeClient products={products} blogPosts={posts} heroBanners={heroBanners} />;
 }
