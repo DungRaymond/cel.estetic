@@ -40,6 +40,8 @@ function inputFromFormData(formData: FormData): ProductInput {
 function revalidateProductPaths(oldSlug: string, newSlug?: string) {
   revalidatePath('/');
   revalidatePath('/san-pham');
+  revalidatePath('/api/products');
+  revalidatePath('/san-pham/[slug]', 'page');
   revalidatePath('/sitemap.xml');
   revalidatePath(`/san-pham/${oldSlug}`);
   if (newSlug) revalidatePath(`/san-pham/${newSlug}`);

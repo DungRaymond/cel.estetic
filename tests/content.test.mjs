@@ -107,3 +107,23 @@ test("skin knowledge route uses published Supabase articles excluding treatments
   assert.match(page, /<TreatmentPostGrid posts=\{posts\} \/>/);
   assert.match(siteData, /label: "KIẾN THỨC CHĂM DA", href: "\/kien-thuc-cham-da"/);
 });
+
+test("mobile awards show all items in two rows without changing desktop carousel", async () => {
+  const home = await read("app/components/HomeClient.tsx");
+
+  assert.match(home, /className="recognition-desktop"/);
+  assert.match(home, /className="recognition-mobile"/);
+  assert.match(home, /awards\.map\(\(award\)/);
+  assert.match(home, /grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(home, /grid-template-rows: repeat\(2, 100px\)/);
+  assert.match(home, /\.recognition-copy, \.recognition-desktop \{ display: none/);
+});
+
+test("product admin changes invalidate API and dynamic detail routes", async () => {
+  const actions = await read("app/admin/products/actions.ts");
+  const layout = await read("app/san-pham/[slug]/layout.tsx");
+
+  assert.match(actions, /revalidatePath\('\/api\/products'\)/);
+  assert.match(actions, /revalidatePath\('\/san-pham\/\[slug\]', 'page'\)/);
+  assert.doesNotMatch(layout, /dynamicParams = false/);
+});
