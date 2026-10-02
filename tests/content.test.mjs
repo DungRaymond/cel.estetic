@@ -27,7 +27,7 @@ test("navigation and support routes point to real pages", async () => {
   const supportData = await read("app/data/support-pages.ts");
   const supportPage = await read("app/ho-tro/[slug]/page.tsx");
 
-  for (const route of ["/lieu-trinh", "/blog", "/gaia-cosmetics-vietnam", "/lien-he"]) {
+  for (const route of ["/lieu-trinh", "/blog", "/kien-thuc-cham-da", "/gaia-cosmetics-vietnam", "/lien-he"]) {
     assert.ok(siteData.includes(`href: "${route}"`));
   }
 
@@ -71,13 +71,16 @@ test("image and footer regressions stay fixed", async () => {
   assert.ok(footer.includes('height: "auto"'));
 });
 
-test("treatment detail falls back to seed and card reserves image dimensions", async () => {
+test("public blog content comes from Supabase and treatment cards reserve image dimensions", async () => {
   const repository = await read("lib/blog-posts.ts");
   const treatmentPage = await read("app/lieu-trinh/page.tsx");
   const treatmentGrid = await read("app/components/TreatmentPostGrid.tsx");
   const coverImage = await read("app/components/CoverImage.tsx");
 
-  assert.match(repository, /const seed = seedBlogPosts\.find\(\(post\) => post\.slug === slug\);\s+return seed \? seedToBlogPost\(seed\) : null;/);
+  assert.match(repository, /export async function getPublishedBlogPosts\(\): Promise<BlogPost\[]>/);
+  assert.match(repository, /return \(data \?\? \[\]\)\.map\(\(row\) => rowToBlogPost\(row as BlogPostRow\)\)/);
+  assert.match(repository, /if \(!supabase\) return null/);
+  assert.doesNotMatch(repository, /seedBlogPosts\.filter\(\(post\) => !existingSlugs/);
   assert.match(treatmentPage, /const treatmentPosts = await getPublishedBlogPosts\(\)/);
   assert.doesNotMatch(treatmentPage, /slug\.startsWith/);
   assert.match(treatmentGrid, /containerStyle=\{\{ height: 190 \}\}/);
@@ -85,9 +88,22 @@ test("treatment detail falls back to seed and card reserves image dimensions", a
   assert.match(coverImage, /unoptimized=\{unoptimized\}/);
 });
 
-test("published blog list fills missing database posts from seed", async () => {
-  const repository = await read("lib/blog-posts.ts");
+test("blog admin edits invalidate every page using published posts", async () => {
+  const actions = await read("app/admin/blog/actions.ts");
 
-  assert.match(repository, /const existingSlugs = new Set\(published\.map\(\(post\) => post\.slug\)\)/);
-  assert.match(repository, /seedBlogPosts\.filter\(\(post\) => !existingSlugs\.has\(post\.slug\)\)\.map\(seedToBlogPost\)/);
+  assert.match(actions, /revalidatePath\('\/'\)/);
+  assert.match(actions, /revalidatePath\('\/blog'\)/);
+  assert.match(actions, /revalidatePath\('\/lieu-trinh'\)/);
+  assert.match(actions, /revalidatePath\('\/kien-thuc-cham-da'\)/);
+  assert.match(actions, /revalidatePath\('\/blog\/\[slug\]', 'page'\)/);
+  assert.match(actions, /const previousPost = await getBlogPostById\(id\)/);
+});
+
+test("skin knowledge route uses published Supabase articles excluding treatments", async () => {
+  const page = await read("app/kien-thuc-cham-da/page.tsx");
+  const siteData = await read("app/data/site.ts");
+
+  assert.match(page, /getPublishedBlogPosts\(\)\)\.filter\(\(post\) => post\.tag !== "LIỆU TRÌNH CHĂM DA"\)/);
+  assert.match(page, /<TreatmentPostGrid posts=\{posts\} \/>/);
+  assert.match(siteData, /label: "KIẾN THỨC CHĂM DA", href: "\/kien-thuc-cham-da"/);
 });

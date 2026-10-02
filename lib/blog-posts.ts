@@ -79,7 +79,7 @@ function seedToBlogPost(seed: (typeof seedBlogPosts)[number]): BlogPost {
 /* Public reads (dùng trong server components của /blog, /blog/[slug])  */
 /* -------------------------------------------------------------------- */
 
-/** Chỉ bài đã published. Bổ sung seed khi DB thiếu bài. */
+/** Chỉ trả về bài published có trong Supabase. */
 export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
   const supabase = getSupabaseServerClient();
   if (!supabase) return [];
@@ -91,24 +91,16 @@ export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
     .order('published_at', { ascending: false });
 
   if (error) {
-    console.error('[blog-posts] getPublishedBlogPosts lỗi, dùng seed:', error.message);
+    console.error('[blog-posts] getPublishedBlogPosts lỗi:', error.message);
     return [];
   }
-  const published = (data ?? []).map((row) => rowToBlogPost(row as BlogPostRow));
-  const existingSlugs = new Set(published.map((post) => post.slug));
-  return [
-    ...published,
-    ...seedBlogPosts.filter((post) => !existingSlugs.has(post.slug)).map(seedToBlogPost),
-  ];
+  return (data ?? []).map((row) => rowToBlogPost(row as BlogPostRow));
 }
 
-/** 1 bài published theo slug. Fallback về seed nếu không tìm thấy trong DB. */
+/** Một bài published theo slug từ Supabase. */
 export async function getPublishedBlogPostBySlug(slug: string): Promise<BlogPost | null> {
   const supabase = getSupabaseServerClient();
-  if (!supabase) {
-    const seed = seedBlogPosts.find((p) => p.slug === slug);
-    return seed ? seedToBlogPost(seed) : null;
-  }
+  if (!supabase) return null;
 
   const { data, error } = await supabase
     .from(TABLE)
@@ -117,13 +109,9 @@ export async function getPublishedBlogPostBySlug(slug: string): Promise<BlogPost
     .eq('status', 'published')
     .maybeSingle();
 
-  if (error) {
-    console.error('[blog-posts] getPublishedBlogPostBySlug lỗi:', error.message);
-  }
+  if (error) console.error('[blog-posts] getPublishedBlogPostBySlug lỗi:', error.message);
   if (data) return rowToBlogPost(data as BlogPostRow);
-
-  const seed = seedBlogPosts.find((post) => post.slug === slug);
-  return seed ? seedToBlogPost(seed) : null;
+  return null;
 }
 
 /* -------------------------------------------------------------------- */

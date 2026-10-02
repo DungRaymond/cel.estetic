@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { createBlogPost, updateBlogPost, type SaveResult } from '@/lib/blog-posts';
+import { createBlogPost, getBlogPostById, updateBlogPost, type SaveResult } from '@/lib/blog-posts';
 import type { BlogSection, BlogStatus } from '@/lib/blog-post-schema';
 
 export type FormState = {
@@ -43,6 +43,10 @@ function inputFromFormData(formData: FormData) {
 function revalidateBlogPaths(slug?: string) {
   revalidatePath('/');
   revalidatePath('/blog');
+  revalidatePath('/kien-thuc-cham-da');
+  revalidatePath('/lieu-trinh');
+  revalidatePath('/sitemap.xml');
+  revalidatePath('/blog/[slug]', 'page');
   if (slug) revalidatePath(`/blog/${slug}`);
 }
 
@@ -61,11 +65,13 @@ export async function updateBlogPostAction(
   _prev: FormState,
   formData: FormData
 ): Promise<FormState> {
+  const previousPost = await getBlogPostById(id);
   const input = inputFromFormData(formData);
   const result: SaveResult = await updateBlogPost(id, input);
 
   if (!result.ok) return { ok: false, error: result.error, field: result.field };
 
-  revalidateBlogPaths(result.post.slug);
+  revalidateBlogPaths(previousPost?.slug);
+  if (result.post.slug !== previousPost?.slug) revalidatePath(`/blog/${result.post.slug}`);
   return { ok: true };
 }

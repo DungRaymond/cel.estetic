@@ -13,7 +13,7 @@ export const MAIN_NAV = [
   { label: "GIỚI THIỆU", href: "/gioi-thieu" },
   { label: "SẢN PHẨM", href: "/san-pham" },
   { label: "LIỆU TRÌNH", href: "/lieu-trinh" },
-  { label: "KIẾN THỨC CHĂM DA", href: "/blog" },
+  { label: "KIẾN THỨC CHĂM DA", href: "/kien-thuc-cham-da" },
   { label: "ĐẠI LÝ", href: "/gaia-cosmetics-vietnam" },
   { label: "LIÊN HỆ", href: "/lien-he" },
 ] as const;

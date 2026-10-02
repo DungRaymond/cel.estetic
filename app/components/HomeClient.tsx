@@ -452,7 +452,7 @@ const DesktopHome = ({
                     width: `${100 / heroBanners.length}%`,
                   }}
                 >
-                  <CoverImage src={banner.imageUrl} alt="Sản phẩm Celestetic nổi bật" sizes="(min-width: 960px) 55vw, 100vw" eager={index === 0} containerStyle={{ height: "100%", width: "100%" }} /><HeroContent banner={banner} />
+                  <CoverImage src={banner.imageUrl} alt="Sản phẩm Celestetic nổi bật" sizes="(min-width: 960px) 55vw, 100vw" eager={index === 0} containerStyle={{ height: "100%", width: "100%" }} imageStyle={{ objectFit: "cover" }} /><HeroContent banner={banner} />
                 </Link>
               ))}
             </div>
@@ -752,7 +752,7 @@ export default function HomeClient({ products, blogPosts, heroBanners }: HomeCli
                 position: "relative",
               }}
             >
-              <CoverImage src={banner.imageUrl} alt="Sản phẩm Celestetic nổi bật" sizes="(min-width: 960px) 55vw, 100vw" eager={i === 0} containerStyle={{ height: "100%", width: "100%" }} /> <HeroContent banner={banner} />
+              <CoverImage src={banner.imageUrl} alt="Sản phẩm Celestetic nổi bật" sizes="100vw" eager={i === 0} containerStyle={{ height: "100%", width: "100%" }} imageStyle={{ objectFit: "contain" }} /> <HeroContent banner={banner} />
             </Link>
           ))}
         </div>
