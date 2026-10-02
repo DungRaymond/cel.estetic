@@ -50,7 +50,7 @@ export default async function AdminBlogListPage() {
 
           <Link
             href="/admin/blog/new"
-            style={{ alignItems: 'center', background: '#72383d', borderRadius: 999, boxShadow: '0 10px 24px rgba(114,56,61,0.16)', color: '#FFFFFF', display: 'inline-flex', fontSize: 13, fontWeight: 800, gap: 10, padding: '14px 20px', textDecoration: 'none' }}
+            style={{ alignItems: 'center', background: '#72383d', borderRadius: 999, boxShadow: '0 10px 24px rgba(114,56,61,0.16)', color: '#FFFFFF', display: 'inline-flex', fontSize: 13, fontWeight: 800, gap: 10, minHeight: 48, padding: '14px 20px', textDecoration: 'none' }}
           >
             <Plus size={17} strokeWidth={2.3} />
             Tạo bài viết mới

@@ -65,8 +65,8 @@ export function UploadcareImageField({ value, assets = [], onChange }: Props) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-start gap-3">
-        <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading} onPointerDown={triggerRipple} className="relative min-w-40 shrink-0 overflow-hidden rounded-md border border-[#BFBFBF] bg-white px-5 py-3.5 text-sm font-medium text-[#5f514a] hover:bg-[#FFFFFF] disabled:opacity-50">{uploading ? 'Đang tải lên…' : 'Upload ảnh mới'}</button>
-        <button type="button" onClick={() => { setOpeningLibrary(true); setError(null); }} onPointerDown={triggerRipple} className="relative min-w-40 shrink-0 overflow-hidden rounded-md border border-[#72383d] bg-[#72383d] px-5 py-3.5 text-sm font-medium text-white hover:opacity-90">Chọn ảnh đã upload</button>
+        <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading} onPointerDown={triggerRipple} className="relative min-h-12 min-w-40 shrink-0 overflow-hidden rounded-md border border-[#BFBFBF] bg-white px-5 py-3.5 text-sm font-medium text-[#5f514a] hover:bg-[#FFFFFF] disabled:opacity-50">{uploading ? 'Đang tải lên…' : 'Upload ảnh mới'}</button>
+        <button type="button" onClick={() => { setOpeningLibrary(true); setError(null); }} onPointerDown={triggerRipple} className="relative min-h-12 min-w-40 shrink-0 overflow-hidden rounded-md border border-[#72383d] bg-[#72383d] px-5 py-3.5 text-sm font-medium text-white hover:opacity-90">Chọn ảnh đã upload</button>
         <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={(event) => { const file = event.target.files?.[0]; if (file) handleFile(file); event.target.value = ''; }} />
       </div>
 

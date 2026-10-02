@@ -44,12 +44,12 @@ export function SectionsEditor({ sections, assets = [], onChange }: Props) {
           </div>
         </article>
       ))}
-      <button type="button" onClick={add} style={{ alignItems: 'center', background: '#FFFFFF', border: '1px dashed #BFBFBF', borderRadius: 14, color: '#72383d', cursor: 'pointer', display: 'flex', fontSize: 13, fontWeight: 800, gap: 8, justifyContent: 'center', padding: '13px 16px' }}>
+      <button type="button" onClick={add} style={{ alignItems: 'center', background: '#FFFFFF', border: '1px dashed #BFBFBF', borderRadius: 14, color: '#72383d', cursor: 'pointer', display: 'flex', fontSize: 13, fontWeight: 800, gap: 8, justifyContent: 'center', minHeight: 48, padding: '13px 16px' }}>
         <ImagePlus size={16} /> Thêm phần nội dung
       </button>
     </div>
   );
 }
 
-const iconButton = { alignItems: 'center', background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: 8, color: '#7F7F7F', cursor: 'pointer', display: 'flex', height: 30, justifyContent: 'center', width: 30 };
+const iconButton = { alignItems: 'center', background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: 8, color: '#7F7F7F', cursor: 'pointer', display: 'flex', height: 48, justifyContent: 'center', minHeight: 48, minWidth: 48, width: 48 };
 const inputClass = 'w-full rounded-xl border border-[#BFBFBF] bg-white px-3 py-2.5 text-sm text-[#080400] outline-none transition focus:border-[#9B704D] focus:ring-2 focus:ring-[#EAEAEA]';

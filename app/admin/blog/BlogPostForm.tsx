@@ -103,7 +103,7 @@ function LivePreview({ title, tag, desc, image, gradient, readTime, intro, secti
   );
 }
 
-function SubmitButton() { const { pending } = useFormStatus(); return <button type="submit" disabled={pending} style={{ alignItems: 'center', background: '#72383d', border: 0, borderRadius: 999, color: '#FFFFFF', cursor: pending ? 'wait' : 'pointer', display: 'inline-flex', fontSize: 13, fontWeight: 800, gap: 9, padding: '13px 20px' }}><Save size={16} />{pending ? 'Đang lưu...' : 'Lưu bài viết'}<ArrowUpRight size={15} /></button>; }
+function SubmitButton() { const { pending } = useFormStatus(); return <button type="submit" disabled={pending} style={{ alignItems: 'center', background: '#72383d', border: 0, borderRadius: 999, color: '#FFFFFF', cursor: pending ? 'wait' : 'pointer', display: 'inline-flex', fontSize: 13, fontWeight: 800, gap: 9, minHeight: 48, padding: '13px 20px' }}><Save size={16} />{pending ? 'Đang lưu...' : 'Lưu bài viết'}<ArrowUpRight size={15} /></button>; }
 function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) { return <label style={{ display: 'block' }}><span style={{ color: '#080400', display: 'block', fontSize: 12, fontWeight: 800, letterSpacing: '0.04em', marginBottom: 7 }}>{label}</span>{hint && <span style={{ color: '#7F7F7F', display: 'block', fontSize: 11, lineHeight: 1.5, marginBottom: 7 }}>{hint}</span>}{children}</label>; }
 
 const inputClass = 'w-full rounded-xl border border-[#BFBFBF] bg-white px-3 py-2.5 text-sm text-[#080400] outline-none transition focus:border-[#9B704D] focus:ring-2 focus:ring-[#EAEAEA]';

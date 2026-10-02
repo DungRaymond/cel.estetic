@@ -55,5 +55,5 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 function SubmitButton({ mode }: { mode: 'create' | 'edit' }) {
   const { pending } = useFormStatus();
-  return <button type="submit" disabled={pending} style={{ alignItems: 'center', background: '#72383D', border: 0, borderRadius: 999, color: '#FFFFFF', cursor: pending ? 'wait' : 'pointer', display: 'inline-flex', gap: 8, padding: '13px 20px' }}><Save size={16} />{pending ? 'Đang lưu...' : mode === 'create' ? 'Tạo sản phẩm' : 'Lưu sản phẩm'}</button>;
+  return <button type="submit" disabled={pending} style={{ alignItems: 'center', background: '#72383D', border: 0, borderRadius: 999, color: '#FFFFFF', cursor: pending ? 'wait' : 'pointer', display: 'inline-flex', gap: 8, minHeight: 48, padding: '13px 20px' }}><Save size={16} />{pending ? 'Đang lưu...' : mode === 'create' ? 'Tạo sản phẩm' : 'Lưu sản phẩm'}</button>;
 }

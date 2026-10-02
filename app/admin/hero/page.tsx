@@ -1,10 +1,11 @@
 import { getAllHeroBannersForAdmin } from '@/lib/hero-banners';
+import { getUploadcareAssets } from '@/lib/uploadcare-assets';
 import { HeroForm } from './HeroForm';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminHeroPage() {
-  const banners = await getAllHeroBannersForAdmin();
+  const [banners, assets] = await Promise.all([getAllHeroBannersForAdmin(), getUploadcareAssets()]);
   return (
     <main style={{ background: '#EAEAEA', minHeight: 'calc(100vh - 73px)', padding: '0 20px 72px' }}>
       <div style={{ margin: '0 auto', maxWidth: 980 }}>
@@ -14,7 +15,7 @@ export default async function AdminHeroPage() {
           <p style={{ color: '#7F7F7F', fontSize: 14, margin: 0 }}>Đổi ảnh, số lượng và nội dung carousel.</p>
         </header>
         <section style={{ background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: 20, padding: 'clamp(20px, 4vw, 40px)' }}>
-          <HeroForm initialBanners={banners} />
+          <HeroForm initialBanners={banners} assets={assets} />
         </section>
       </div>
     </main>

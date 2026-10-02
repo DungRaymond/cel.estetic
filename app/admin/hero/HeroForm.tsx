@@ -2,13 +2,15 @@
 
 import { useActionState, useState } from 'react';
 import { Plus, Save, Trash2 } from 'lucide-react';
+import { UploadcareImageField } from '@/app/admin/blog/components/UploadcareField';
+import type { UploadcareAsset } from '@/lib/uploadcare-assets';
 import { saveHeroAction } from './actions';
 import type { HeroBanner } from '@/lib/hero-banners';
 
 type EditableBanner = Omit<HeroBanner, 'id' | 'sortOrder'>;
 const emptyBanner: EditableBanner = { imageUrl: '', href: '/san-pham', eyebrow: '', title: '', description: '', ctaLabel: '', active: true };
 
-export function HeroForm({ initialBanners }: { initialBanners: HeroBanner[] }) {
+export function HeroForm({ initialBanners, assets = [] }: { initialBanners: HeroBanner[]; assets?: UploadcareAsset[] }) {
   const [banners, setBanners] = useState<EditableBanner[]>(initialBanners.map(({ sortOrder: _, id: __, ...banner }) => banner));
   const [state, action, pending] = useActionState(saveHeroAction, null);
   const serialized = JSON.stringify(banners);
@@ -20,7 +22,7 @@ export function HeroForm({ initialBanners }: { initialBanners: HeroBanner[] }) {
       {banners.map((banner, index) => (
         <fieldset key={index} style={{ border: '1px solid #EAEAEA', borderRadius: 16, display: 'grid', gap: 12, padding: 16 }}>
           <legend style={{ color: '#72383D', fontSize: 13, fontWeight: 800 }}>Banner {index + 1}</legend>
-          <input aria-label="URL ảnh" placeholder="URL ảnh Uploadcare" value={banner.imageUrl} onChange={(event) => setBanner(index, { imageUrl: event.target.value })} required style={inputStyle} />
+          <UploadcareImageField value={banner.imageUrl} assets={assets} onChange={(imageUrl) => setBanner(index, { imageUrl })} />
           <input aria-label="Link" placeholder="/san-pham/slug" value={banner.href} onChange={(event) => setBanner(index, { href: event.target.value })} style={inputStyle} />
           <input aria-label="Eyebrow" placeholder="Eyebrow (tuỳ chọn)" value={banner.eyebrow} onChange={(event) => setBanner(index, { eyebrow: event.target.value })} style={inputStyle} />
           <input aria-label="Tiêu đề" placeholder="Tiêu đề (tuỳ chọn)" value={banner.title} onChange={(event) => setBanner(index, { title: event.target.value })} style={inputStyle} />
