@@ -10,7 +10,7 @@ import { createProductAction, updateProductAction, type ProductFormState } from 
 
 type Props = { mode: 'create' | 'edit'; originalSlug?: string; initialProduct?: ProductData; assets?: UploadcareAsset[] };
 const initialState: ProductFormState = null;
-const inputClass = 'w-full rounded-xl border border-[#BFBFBF] bg-white px-3 py-2.5 text-sm text-[#080400] outline-none focus:border-[#9B704D]';
+const inputClass = 'w-full rounded-xl border border-[#BFBFBF] bg-white px-3 py-2.5 text-sm text-[#080400] outline-none transition focus:border-[#9B704D] focus:ring-2 focus:ring-[#EAEAEA]';
 
 export function ProductForm({ mode, originalSlug, initialProduct, assets = [] }: Props) {
   const action = mode === 'create' ? createProductAction : updateProductAction.bind(null, originalSlug as string);

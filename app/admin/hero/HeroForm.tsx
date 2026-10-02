@@ -41,7 +41,7 @@ export function HeroForm({ initialBanners, assets = [] }: { initialBanners: Hero
   }
 }
 
-const inputStyle = { border: '1px solid #BFBFBF', borderRadius: 10, padding: '11px 12px', font: 'inherit', width: '100%' };
+const inputStyle = { border: '1px solid #BFBFBF', borderRadius: 12, padding: '10px 12px', font: 'inherit', outline: 'none', transition: 'border-color 150ms ease, box-shadow 150ms ease', width: '100%' };
 const removeButton = { background: '#FDEDEC', border: 0, borderRadius: 8, color: '#A0473D', padding: '10px 12px', width: 'fit-content' };
 const addButton = { alignItems: 'center', background: '#FFFFFF', border: '1px solid #72383D', borderRadius: 10, color: '#72383D', display: 'inline-flex', gap: 6, padding: '11px 14px', width: 'fit-content' };
 const saveButton = { alignItems: 'center', background: '#72383D', border: 0, borderRadius: 10, color: '#FFFFFF', display: 'inline-flex', gap: 6, justifyContent: 'center', padding: '13px 18px', width: 'fit-content' };

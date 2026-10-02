@@ -57,7 +57,7 @@ export function BlogPostForm({ mode, id, initialPost, assets = [] }: Props) {
         <div style={{ display: 'grid', gap: 22 }}>
           <div style={sectionTitle}><span>01</span><div><b>Thông tin bài viết</b><small>Title, slug và thông tin hiển thị</small></div></div>
           <Field label="Tiêu đề"><input name="title" value={title} onChange={(e) => handleTitleChange(e.target.value)} required className={inputClass} /></Field>
-cods of          <Field label="Slug" hint="Kebab-case, không dấu; hạn chế đổi sau khi đã public."><input name="slug" value={slug} onChange={(e) => { setSlugTouched(true); change(setSlug)(e.target.value); }} required pattern="[a-z0-9]+(-[a-z0-9]+)*" className={inputClass + ' font-mono'} /></Field>
+          <Field label="Slug" hint="Kebab-case, không dấu; hạn chế đổi sau khi đã public."><input name="slug" value={slug} onChange={(e) => { setSlugTouched(true); change(setSlug)(e.target.value); }} required pattern="[a-z0-9]+(-[a-z0-9]+)*" className={inputClass + ' font-mono'} /></Field>
           <div style={{ display: 'grid', gap: 14, gridTemplateColumns: '1fr 1fr' }}>
             <Field label="Chuyên mục"><input name="tag" value={tag} onChange={(e) => change(setTag)(e.target.value)} className={inputClass} /></Field>
             <Field label="Thời gian đọc"><input name="readTime" value={readTime} onChange={(e) => change(setReadTime)(e.target.value)} placeholder="4 phút đọc" className={inputClass} /></Field>

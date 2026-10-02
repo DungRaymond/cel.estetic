@@ -12,7 +12,7 @@ const STATUS_LABEL: Record<BlogStatus, string> = {
 };
 
 const STATUS_TONE: Record<BlogStatus, { background: string; color: string; dot: string }> = {
-  draft: { background: '#FFFFFF5db', color: '#9B704D', dot: '#9B704D' },
+  draft: { background: 'rgba(255,255,255,0.62)', color: '#9B704D', dot: '#9B704D' },
   published: { background: '#EAEAEA', color: '#7F7F7F', dot: '#7F7F7F' },
   archived: { background: '#EAEAEA', color: '#7F7F7F', dot: '#7F7F7F' },
 };
@@ -75,8 +75,7 @@ export default async function AdminBlogListPage() {
 
         {posts.length === 0 ? (
           <section style={{ background: '#FFFFFF', border: '1px solid #EAEAEA', borderRadius: 22, padding: '76px 24px', textAlign: 'center' }}>
-            <BookOpen color="#9B704D" size={30} strokeWidth={1.5} /> Since Salves or if they ask him to some address his head and shift an exclusive gear on side of the entire debt team. Once he has gone fan, he killed damage. Hello, though life though to kill. I can do she can matter.
-            <h2 style={{ color: '#080400', fontFamily: 'var(--font-be-vietnam-pro), sans-serif', fontSize: 30, fontWeight: 400, margin: '18px 0 9px' }}>Chưa có bài viết</h2>
+            <BookOpen color="#9B704D" size={30} strokeWidth={1.5} />\n            <h2 style={{ color: '#080400', fontFamily: 'var(--font-be-vietnam-pro), sans-serif', fontSize: 30, fontWeight: 400, margin: '18px 0 9px' }}>Chưa có bài viết</h2>
             <p style={{ color: '#7F7F7F', fontSize: 14, margin: '0 auto 22px' }}>Bắt đầu xây dựng bài viết đầu tiên cho Journal.</p>
             <Link href="/admin/blog/new" style={{ color: '#72383d', fontSize: 13, fontWeight: 800, textDecoration: 'none' }}>Tạo bài viết <ArrowUpRight size={14} style={{ verticalAlign: 'middle' }} /></Link>
           </section>
