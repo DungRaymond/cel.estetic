@@ -75,6 +75,7 @@ function RecognitionCarousel() {
   return (
     <section className="recognition-section" style={{ background: "#F6F3F0", padding: "72px 20px" }}>
       <div style={{ margin: "0 auto", maxWidth: 1180 }}>
+        <h2 className="recognition-mobile-title">Các giải thưởng được ghi nhận</h2>
         <p className="recognition-copy" style={{ color: BRAND_COLOR, fontSize: 11, fontWeight: 900, letterSpacing: "0.16em", margin: "0 0 10px", textTransform: "uppercase" }}>International Recognition</p>
         <h2 className="recognition-copy" style={{ color: "#080400", fontSize: "clamp(30px, 5vw, 52px)", lineHeight: 1.05, margin: "0 0 14px", maxWidth: 720 }}>Được ghi nhận bởi báo chí làm đẹp và hội đồng chuyên gia quốc tế</h2>
         <p className="recognition-copy" style={{ color: "#6f625b", fontSize: 16, lineHeight: 1.7, margin: "0 0 34px", maxWidth: 720 }}>Những ghi nhận quốc tế phản ánh định hướng nhất quán của <strong> Cel.estetic</strong>: công thức dựa trên khoa học, minh bạch về giải pháp và theo đuổi hiệu quả có thể đánh giá.</p>
@@ -118,7 +119,7 @@ function RecognitionCarousel() {
           ))}
         </div>
       </div>
-      <style>{`@media (max-width: 767px) { .recognition-section { padding: 28px 16px !important; } .recognition-copy, .recognition-desktop { display: none !important; } .recognition-mobile { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, 100px); gap: 10px; } .recognition-mobile a { display: block; min-width: 0; height: 100px; overflow: hidden; } } @media (min-width: 768px) { .recognition-mobile { display: none; } }`}</style>
+      <style>{`@media (max-width: 767px) { .recognition-section { padding: 28px 16px !important; } .recognition-copy, .recognition-desktop { display: none !important; } .recognition-mobile-title { color: #080400; font-size: 18px; font-weight: 700; margin: 0 0 16px; text-align: center; } .recognition-mobile { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, 100px); gap: 10px; } .recognition-mobile a { display: block; min-width: 0; height: 100px; overflow: hidden; } } @media (min-width: 768px) { .recognition-mobile, .recognition-mobile-title { display: none; } }`}</style>
     </section>
   );
 }
