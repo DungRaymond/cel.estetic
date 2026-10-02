@@ -74,7 +74,10 @@ test("image and footer regressions stay fixed", async () => {
 test("treatment detail falls back to seed and card reserves image dimensions", async () => {
   const repository = await read("lib/blog-posts.ts");
   const treatmentPage = await read("app/lieu-trinh/page.tsx");
+  const coverImage = await read("app/components/CoverImage.tsx");
 
   assert.match(repository, /const seed = seedBlogPosts\.find\(\(post\) => post\.slug === slug\);\s+return seed \? seedToBlogPost\(seed\) : null;/);
   assert.match(treatmentPage, /containerStyle=\{\{ height: 190 \}\}/);
+  assert.match(treatmentPage, /src=\{post\.image\}[^>]*unoptimized/);
+  assert.match(coverImage, /unoptimized=\{unoptimized\}/);
 });

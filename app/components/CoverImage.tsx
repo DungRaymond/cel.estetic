@@ -6,6 +6,7 @@ type CoverImageProps = {
   alt: string;
   sizes: string;
   eager?: boolean;
+  unoptimized?: boolean;
   fetchPriority?: "high" | "low" | "auto";
   containerStyle?: CSSProperties;
   imageStyle?: CSSProperties;
@@ -17,6 +18,7 @@ export default function CoverImage({
   alt,
   sizes,
   eager = false,
+  unoptimized = false,
   fetchPriority = "auto",
   containerStyle,
   imageStyle,
@@ -28,6 +30,7 @@ export default function CoverImage({
         src={src}
         alt={alt}
         fill
+        unoptimized={unoptimized}
         sizes={sizes}
         loading={eager ? "eager" : "lazy"}
         fetchPriority={eager ? "high" : fetchPriority}

@@ -42,7 +42,7 @@ export default async function TreatmentsPage() {
                 href={`/blog/${post.slug}`}
                 style={{ backgroundColor: "#FFFFFF", border: "1px solid #EAEAEA", borderRadius: 8, color: "inherit", display: "flex", flexDirection: "column", minHeight: 410, overflow: "hidden", textDecoration: "none" }}
               >
-                <CoverImage src={post.image} alt={post.title} sizes="(min-width: 900px) 33vw, 100vw" containerStyle={{ height: 190 }} imageStyle={{ objectFit: "cover" }} />
+                <CoverImage src={post.image} alt={post.title} sizes="(min-width: 900px) 33vw, 100vw" unoptimized containerStyle={{ height: 190 }} imageStyle={{ objectFit: "cover" }} />
                 <div style={{ display: "flex", flex: 1, flexDirection: "column", padding: 20 }}>
                   <p style={{ color: BRAND_COLOR, fontSize: 11, fontWeight: 900, letterSpacing: "0.08em", marginBottom: 12, textTransform: "uppercase" }}>
                     {post.readTime}
@@ -61,7 +61,6 @@ export default async function TreatmentsPage() {
         <section style={{ backgroundColor: "#FFFFFF", borderTop: "1px solid #EAEAEA", padding: "44px 20px 58px" }}>
           <div style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", margin: "0 auto", maxWidth: 1080 }}>
             <div>
-              {/* <Sparkles color={BRAND_COLOR} size={28} strokeWidth={2.2} /> */}
               <h2 style={{ fontSize: 26, fontWeight: 900, margin: "14px 0 10px" }}>Nguyên tắc triển khai</h2>
               <p style={{ color: "#7F7F7F", fontSize: 15, lineHeight: 1.75, margin: 0 }}>
                 Một liệu trình tốt không chỉ là tác động mạnh, mà là kiểm soát phản ứng da đủ tinh tế để da cải thiện bền hơn sau mỗi chu kỳ chăm sóc.
