@@ -13,6 +13,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             CEL Estetic — Admin
           </Link>
           <nav className="text-sm text-neutral-500">
+            <Link href="/admin/home-products" className="hover:text-neutral-900">Trang chủ</Link>
             <Link href="/admin/blog" className="hover:text-neutral-900">
               Blog
             </Link>

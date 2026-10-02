@@ -129,3 +129,14 @@ test("product admin changes invalidate API and dynamic detail routes", async () 
   assert.match(actions, /revalidatePath\('\/san-pham\/\[slug\]', 'page'\)/);
   assert.doesNotMatch(layout, /dynamicParams = false/);
 });
+
+test("homepage product systems stay at three and can be edited in admin", async () => {
+  const repository = await read("lib/home-product-systems.ts");
+  const action = await read("app/admin/actions.ts");
+  const page = await read("app/page.tsx");
+  assert.match(repository, /systems\.length !== 3/);
+  assert.match(action, /revalidatePath\('\/'\)/);
+  assert.match(page, /productSystems=\{productSystems\}/);
+  assert.match(await read("app/admin/home-products/page.tsx"), /HomeProductSystemsForm/);
+  assert.match(await read("supabase/migrations/0006_home_product_systems.sql"), /enable row level security/);
+});
