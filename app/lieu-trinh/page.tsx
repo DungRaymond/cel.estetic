@@ -1,20 +1,20 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import CoverImage from "@/app/components/CoverImage";
 import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
-import { blogPosts } from "@/app/data/blog-posts";
+import { getPublishedBlogPosts } from "@/lib/blog-posts";
 
 const BRAND_COLOR = "#080400";
-const treatmentPosts = blogPosts.filter((post) => post.slug.startsWith("lieu-trinh-"));
-
 const principles = [
   "Đánh giá nền da trước khi chọn cường độ peel hoặc hoạt chất.",
   "Kết hợp chăm sóc tại cơ sở với routine phục hồi tại nhà.",
   "Ưu tiên chống nắng, dưỡng ẩm và theo dõi phản ứng da sau liệu trình.",
 ];
 
-export default function TreatmentsPage() {
+export default async function TreatmentsPage() {
+  const treatmentPosts = (await getPublishedBlogPosts()).filter((post) => post.slug.startsWith("lieu-trinh-"));
+
   return (
     <div style={{ backgroundColor: "#FFFFFF", color: "#080400", fontFamily: "var(--font-be-vietnam-pro), sans-serif", minHeight: "100vh" }}>
       <HeaderWithMenu activeLabel="LIỆU TRÌNH" />
@@ -42,7 +42,7 @@ export default function TreatmentsPage() {
                 href={`/blog/${post.slug}`}
                 style={{ backgroundColor: "#FFFFFF", border: "1px solid #EAEAEA", borderRadius: 8, color: "inherit", display: "flex", flexDirection: "column", minHeight: 410, overflow: "hidden", textDecoration: "none" }}
               >
-                <CoverImage src={post.image} alt={post.title} sizes="(min-width: 900px) 33vw, 100vw" containerStyle={{ minHeight: 190 }} />
+                <CoverImage src={post.image} alt={post.title} sizes="(min-width: 900px) 33vw, 100vw" containerStyle={{ height: 190 }} imageStyle={{ objectFit: "cover" }} />
                 <div style={{ display: "flex", flex: 1, flexDirection: "column", padding: 20 }}>
                   <p style={{ color: BRAND_COLOR, fontSize: 11, fontWeight: 900, letterSpacing: "0.08em", marginBottom: 12, textTransform: "uppercase" }}>
                     {post.readTime}

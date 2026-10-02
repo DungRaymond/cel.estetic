@@ -70,3 +70,11 @@ test("image and footer regressions stay fixed", async () => {
   assert.ok(footer.includes("key={`${column.title}-${link.label}`}"));
   assert.ok(footer.includes('height: "auto"'));
 });
+
+test("treatment detail falls back to seed and card reserves image dimensions", async () => {
+  const repository = await read("lib/blog-posts.ts");
+  const treatmentPage = await read("app/lieu-trinh/page.tsx");
+
+  assert.match(repository, /const seed = seedBlogPosts\.find\(\(post\) => post\.slug === slug\);\s+return seed \? seedToBlogPost\(seed\) : null;/);
+  assert.match(treatmentPage, /containerStyle=\{\{ height: 190 \}\}/);
+});

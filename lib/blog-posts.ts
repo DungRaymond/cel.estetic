@@ -118,7 +118,10 @@ export async function getPublishedBlogPostBySlug(slug: string): Promise<BlogPost
   if (error) {
     console.error('[blog-posts] getPublishedBlogPostBySlug lỗi:', error.message);
   }
-  return data ? rowToBlogPost(data as BlogPostRow) : null;
+  if (data) return rowToBlogPost(data as BlogPostRow);
+
+  const seed = seedBlogPosts.find((post) => post.slug === slug);
+  return seed ? seedToBlogPost(seed) : null;
 }
 
 /* -------------------------------------------------------------------- */

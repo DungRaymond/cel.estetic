@@ -20,7 +20,7 @@ export function ProductForm({ mode, originalSlug, initialProduct, assets = [] }:
   const [image, setImage] = useState(initialProduct?.['img-link'] ?? '');
 
   return (
-    <form action={formAction} style={{ display: 'grid', gap: 20 }}>
+    <form className="admin-blog-editor" action={formAction} style={{ display: 'grid', gap: 20 }}>
       {state && !state.ok && <div style={{ background: '#FDEDEC', borderRadius: 12, color: '#A0473D', padding: '12px 14px' }}>{state.error}</div>}
 
       <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
