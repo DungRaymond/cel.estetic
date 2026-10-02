@@ -113,8 +113,8 @@ test("mobile awards show all items in two rows without changing desktop carousel
 
   assert.match(home, /className="recognition-desktop"/);
   assert.match(home, /className="recognition-mobile"/);
-  assert.match(home, /International Recognition/);
   assert.match(home, /Được ghi nhận bởi báo chí làm đẹp và hội đồng chuyên gia quốc tế/);
+  assert.doesNotMatch(home, /International Recognition|Những ghi nhận quốc tế phản ánh định hướng nhất quán/);
   assert.match(home, /awards\.map\(\(award\)/);
   assert.match(home, /grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
   assert.match(home, /grid-template-rows: repeat\(2, 100px\)/);

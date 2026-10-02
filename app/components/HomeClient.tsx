@@ -75,9 +75,7 @@ function RecognitionCarousel() {
   return (
     <section className="recognition-section" style={{ background: "#F6F3F0", padding: "72px 20px" }}>
       <div style={{ margin: "0 auto", maxWidth: 1180 }}>
-        <p className="recognition-copy" style={{ color: BRAND_COLOR, fontSize: 11, fontWeight: 900, letterSpacing: "0.16em", margin: "0 0 10px", textTransform: "uppercase" }}>International Recognition</p>
-        <h2 className="recognition-copy" style={{ color: "#080400", fontSize: "clamp(30px, 5vw, 52px)", lineHeight: 1.05, margin: "0 0 14px", maxWidth: 720 }}>Được ghi nhận bởi báo chí làm đẹp và hội đồng chuyên gia quốc tế</h2>
-        <p className="recognition-copy" style={{ color: "#6f625b", fontSize: 16, lineHeight: 1.7, margin: "0 0 34px", maxWidth: 720 }}>Những ghi nhận quốc tế phản ánh định hướng nhất quán của <strong> Cel.estetic</strong>: công thức dựa trên khoa học, minh bạch về giải pháp và theo đuổi hiệu quả có thể đánh giá.</p>
+        <h2 className="recognition-copy" style={{ color: "#080400", fontSize: "clamp(30px, 5vw, 52px)", lineHeight: 1.05, margin: "0 0 34px", maxWidth: 720 }}>Được ghi nhận bởi báo chí làm đẹp và hội đồng chuyên gia quốc tế</h2>
         <div className="recognition-desktop" style={{ overflow: "hidden", width: "100%" }}>
           <div style={{ display: "flex", gap: 12, transform: "translate3d(calc(50% - 110px - " + activeIndex + " * 232px), 0, 0)", transition: animated ? "transform 720ms cubic-bezier(.22,.61,.36,1)" : "none", willChange: "transform" }}>
             {[...awards, ...awards].map((award, index) => (
@@ -118,7 +116,7 @@ function RecognitionCarousel() {
           ))}
         </div>
       </div>
-      <style>{`@media (max-width: 767px) { .recognition-section { padding: 28px 16px !important; } .recognition-copy { font-size: 14px !important; } .recognition-copy:nth-of-type(2) { font-size: 28px !important; } .recognition-desktop { display: none !important; } .recognition-mobile { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, 100px); gap: 10px; } .recognition-mobile a { display: block; min-width: 0; height: 100px; overflow: hidden; } } @media (min-width: 768px) { .recognition-mobile { display: none; } }`}</style>
+      <style>{`@media (max-width: 767px) { .recognition-section { padding: 28px 16px !important; } .recognition-copy { font-size: 24px !important; margin-bottom: 20px !important; } .recognition-desktop { display: none !important; } .recognition-mobile { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, 100px); gap: 10px; } .recognition-mobile a { display: block; min-width: 0; height: 100px; overflow: hidden; } } @media (min-width: 768px) { .recognition-mobile { display: none; } }`}</style>
     </section>
   );
 }
@@ -196,6 +194,7 @@ type DesktopHomeProps = {
   onBlogSelect: (index: number) => void;
   onPreviousPost: () => void;
   onNextPost: () => void;
+  scrolled: boolean;
 };
 
 const HeroContent = ({ banner }: { banner: HomeHeroBanner }) => {
@@ -330,6 +329,7 @@ const DesktopHome = ({
   onBlogSelect,
   onPreviousPost,
   onNextPost,
+  scrolled,
 }: DesktopHomeProps) => {
   const activeBlog = blogPosts[activeBlogIndex];
 
@@ -346,7 +346,7 @@ const DesktopHome = ({
       <header
         style={{
           alignItems: "center",
-          backgroundColor: "#000000",
+          backgroundColor: "rgba(0,0,0,0.94)",
           borderBottom: "1px solid #222222",
           display: "flex",
           height: 78,
@@ -355,6 +355,8 @@ const DesktopHome = ({
           position: "sticky",
           top: 0,
           zIndex: 40,
+          opacity: scrolled ? 0.82 : 1,
+          transition: "opacity 200ms ease",
         }}
       >
         <Link href="/" style={{ color: "#FFFFFF", fontSize: 26, fontWeight: 400, letterSpacing: "-0.06em", textDecoration: "none" }}>
@@ -593,6 +595,7 @@ export default function HomeClient({ products, blogPosts, heroBanners }: HomeCli
   const [reducedMotion, setReducedMotion] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const [desktopViewport, setDesktopViewport] = useState<boolean | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const touchStartX = useRef<number>(0);
   const isDragging = useRef(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -620,6 +623,13 @@ export default function HomeClient({ products, blogPosts, heroBanners }: HomeCli
     updatePreference();
     mediaQuery.addEventListener("change", updatePreference);
     return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
+    const updateScroll = () => setScrolled(window.scrollY > 0);
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    return () => window.removeEventListener("scroll", updateScroll);
   }, []);
 
   useEffect(() => {
@@ -707,6 +717,7 @@ export default function HomeClient({ products, blogPosts, heroBanners }: HomeCli
           onBlogSelect={goToPost}
           onPreviousPost={goToPreviousPost}
           onNextPost={goToNextPost}
+          scrolled={scrolled}
         />
       )}
 
@@ -723,6 +734,10 @@ export default function HomeClient({ products, blogPosts, heroBanners }: HomeCli
         }}
       >
         <HamburgerDrawer open={menuOpen} onClose={() => setMenuOpen(false)} activeLabel="TRANG CHỦ" />
+
+      <div className="mobile-home-header" style={{ position: "sticky", top: 0, width: "100%", zIndex: 102, opacity: scrolled ? 0.82 : 1, transition: "opacity 200ms ease" }}>
+        <Header menuOpen={menuOpen} onToggleMenu={toggleMenu} lineColor="#FFFFFF" textColor="#FFFFFF" style={{ background: "rgba(0,0,0,0.94)" }} />
+      </div>
 
       {/* 3. Hero Banner — Slide carousel */}
       <section
@@ -763,11 +778,6 @@ export default function HomeClient({ products, blogPosts, heroBanners }: HomeCli
               <CoverImage src={banner.imageUrl} alt="Sản phẩm Celestetic nổi bật" sizes="100vw" eager={i === 0} containerStyle={{ height: "100%", width: "100%" }} imageStyle={{ objectFit: "contain" }} /> <HeroContent banner={banner} />
             </Link>
           ))}
-        </div>
-
-        {/* Header */}
-        <div style={{ position: "absolute", top: 0, left: 0, width: "100%", zIndex: 10 }}>
-          <Header menuOpen={menuOpen} onToggleMenu={toggleMenu} lineColor="#000" textColor="#000" showLogo={false} style={{ background: "transparent" }} />
         </div>
 
         {/* Dot indicators — nền xám mờ + border radius */}
