@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import CoverImage from "@/app/components/CoverImage";
+import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
 import { getPublishedBlogPosts, getPublishedBlogPostBySlug } from "@/lib/blog-posts";
 import { SITE_URL } from "@/app/data/site";
@@ -72,30 +72,10 @@ export default async function BlogPostPage({ params }: Props) {
         minHeight: "100vh",
       }}
     >
-      <header
-        style={{
-          alignItems: "center",
-          backgroundColor: "#FFFFFF",
-          borderBottom: "1px solid #EAEAEA",
-          boxSizing: "border-box",
-          display: "flex",
-          justifyContent: "space-between",
-          padding: "14px 16px",
-          position: "sticky",
-          top: 0,
-          zIndex: 20,
-        }}
-      >
-        <Link href="/" style={{ color: BRAND_COLOR, fontSize: 13, fontWeight: 800, textDecoration: "none" }}>
-          ← Trang chủ
-        </Link>
-        <Link href="/san-pham" style={{ color: "#7F7F7F", fontSize: 13, fontWeight: 700, textDecoration: "none" }}>
-          Sản phẩm
-        </Link>
-      </header>
+      <HeaderWithMenu activeLabel="KIẾN THỨC CHĂM DA" />
 
-      <section style={{ background: post.gradient, height: "clamp(280px, 56vw, 520px)", position: "relative" }}>
-        <CoverImage src={post.image} alt={post.title} sizes="100vw" eager containerStyle={{ inset: 0, position: "absolute" }} />
+      <section style={{ aspectRatio: "16 / 9", background: post.gradient, margin: "0 auto", maxWidth: 760, position: "relative", width: "100%" }}>
+        <CoverImage src={post.image} alt={post.title} sizes="(min-width: 760px) 760px, 100vw" eager containerStyle={{ inset: 0, position: "absolute" }} imageStyle={{ objectFit: "cover" }} />
       </section>
 
       <section

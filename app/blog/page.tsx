@@ -33,9 +33,9 @@ export default async function BlogPage() {
           <section style={{ padding: "32px 20px 22px" }}>
             <Link
               href={`/blog/${featured.slug}`}
-              style={{ backgroundColor: "#FFFFFF", border: "1px solid #EAEAEA", borderRadius: 8, color: "inherit", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", margin: "0 auto", maxWidth: 1080, overflow: "hidden", textDecoration: "none" }}
+              style={{ backgroundColor: "#FFFFFF", border: "1px solid #EAEAEA", borderRadius: 8, color: "inherit", display: "flex", flexDirection: "column", margin: "0 auto", maxWidth: 760, overflow: "hidden", textDecoration: "none" }}
             >
-              <CoverImage src={featured.image} alt={featured.title} sizes="(min-width: 720px) 50vw, 100vw" eager containerStyle={{ minHeight: 280 }} />
+              <CoverImage src={featured.image} alt={featured.title} sizes="(min-width: 800px) 760px, 100vw" eager containerStyle={{ aspectRatio: "3 / 4", width: "100%" }} />
               <div style={{ padding: "28px 24px" }}>
                 <p style={{ color: BRAND_COLOR, fontSize: 12, fontWeight: 900, letterSpacing: "0.1em", marginBottom: 14, textTransform: "uppercase" }}>
                   Bài nổi bật

@@ -442,7 +442,7 @@ const DesktopHome = ({
             >
               {heroBanners.map((banner, index) => (
                 <Link
-                  key={banner.href}
+                  key={banner.id}
                   href={banner.href}
                   style={{
                     display: "block",
@@ -482,7 +482,7 @@ const DesktopHome = ({
             <DesktopSectionTitle eyebrow="Hệ thống sản phẩm Celestetic" title="Ba giải pháp cho mọi nhu cầu làn da" />
             <div style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
               {productSystems.map((routine) => (
-                <div key={routine.href}>
+                <div key={routine.title}>
                   <Link href={routine.href} style={{ color: "inherit", textDecoration: "none" }}>
                     <article>
                     <CoverImage src={routine.img} alt={routine.title} sizes="33vw" containerStyle={{ aspectRatio: "4/3", backgroundColor: routine.color, marginBottom: 18 }} />
@@ -800,7 +800,7 @@ export default function HomeClient({ products, blogPosts, heroBanners }: HomeCli
         <SectionTitle>HỆ THỐNG SẢN PHẨM</SectionTitle>
         <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
           {productSystems.map((routine) => (
-            <div key={routine.href}>
+            <div key={routine.title}>
               <Link href={routine.href} style={{ color: "inherit", display: "block", textDecoration: "none", width: "100%" }}>
                 <CoverImage src={routine.img} alt={routine.title} sizes="100vw" containerStyle={{ aspectRatio: "4/3", backgroundColor: routine.color, width: "100%" }} />
                 <div style={{ marginTop: 16 }}>

@@ -1,8 +1,7 @@
-import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import CoverImage from "@/app/components/CoverImage";
+import { CheckCircle2 } from "lucide-react";
 import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
+import TreatmentPostGrid from "@/app/components/TreatmentPostGrid";
 import { getPublishedBlogPosts } from "@/lib/blog-posts";
 
 const BRAND_COLOR = "#080400";
@@ -13,7 +12,7 @@ const principles = [
 ];
 
 export default async function TreatmentsPage() {
-  const treatmentPosts = (await getPublishedBlogPosts()).filter((post) => post.slug.startsWith("lieu-trinh-"));
+  const treatmentPosts = await getPublishedBlogPosts();
 
   return (
     <div style={{ backgroundColor: "#FFFFFF", color: "#080400", fontFamily: "var(--font-be-vietnam-pro), sans-serif", minHeight: "100vh" }}>
@@ -35,27 +34,7 @@ export default async function TreatmentsPage() {
         </section>
 
         <section style={{ padding: "34px 20px 62px" }}>
-          <div style={{ display: "grid", gap: 18, gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", margin: "0 auto", maxWidth: 1080 }}>
-            {treatmentPosts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                style={{ backgroundColor: "#FFFFFF", border: "1px solid #EAEAEA", borderRadius: 8, color: "inherit", display: "flex", flexDirection: "column", minHeight: 410, overflow: "hidden", textDecoration: "none" }}
-              >
-                <CoverImage src={post.image} alt={post.title} sizes="(min-width: 900px) 33vw, 100vw" unoptimized containerStyle={{ height: 190 }} imageStyle={{ objectFit: "cover" }} />
-                <div style={{ display: "flex", flex: 1, flexDirection: "column", padding: 20 }}>
-                  <p style={{ color: BRAND_COLOR, fontSize: 11, fontWeight: 900, letterSpacing: "0.08em", marginBottom: 12, textTransform: "uppercase" }}>
-                    {post.readTime}
-                  </p>
-                  <h2 style={{ fontSize: 20, fontWeight: 900, lineHeight: 1.25, margin: "0 0 12px" }}>{post.title}</h2>
-                  <p style={{ color: "#7F7F7F", fontSize: 14, lineHeight: 1.65, margin: "0 0 20px" }}>{post.desc}</p>
-                  <span style={{ alignItems: "center", color: BRAND_COLOR, display: "inline-flex", fontSize: 13, fontWeight: 900, gap: 8, marginTop: "auto" }}>
-                    Xem chi tiết <ArrowRight size={16} strokeWidth={2.4} />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <TreatmentPostGrid posts={treatmentPosts} />
         </section>
 
         <section style={{ backgroundColor: "#FFFFFF", borderTop: "1px solid #EAEAEA", padding: "44px 20px 58px" }}>

@@ -79,7 +79,7 @@ function seedToBlogPost(seed: (typeof seedBlogPosts)[number]): BlogPost {
 /* Public reads (dùng trong server components của /blog, /blog/[slug])  */
 /* -------------------------------------------------------------------- */
 
-/** Chỉ bài đã published. Fallback về seed nếu chưa cấu hình Supabase hoặc lỗi/rỗng. */
+/** Chỉ bài đã published. Bổ sung seed khi DB thiếu bài. */
 export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
   const supabase = getSupabaseServerClient();
   if (!supabase) return [];
@@ -94,10 +94,12 @@ export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
     console.error('[blog-posts] getPublishedBlogPosts lỗi, dùng seed:', error.message);
     return [];
   }
-  if (!data || data.length === 0) {
-    return [];
-  }
-  return data.map((row) => rowToBlogPost(row as BlogPostRow));
+  const published = (data ?? []).map((row) => rowToBlogPost(row as BlogPostRow));
+  const existingSlugs = new Set(published.map((post) => post.slug));
+  return [
+    ...published,
+    ...seedBlogPosts.filter((post) => !existingSlugs.has(post.slug)).map(seedToBlogPost),
+  ];
 }
 
 /** 1 bài published theo slug. Fallback về seed nếu không tìm thấy trong DB. */
