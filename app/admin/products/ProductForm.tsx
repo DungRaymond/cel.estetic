@@ -11,6 +11,7 @@ import { createProductAction, updateProductAction, type ProductFormState } from 
 type Props = { mode: 'create' | 'edit'; originalSlug?: string; initialProduct?: ProductData; assets?: UploadcareAsset[] };
 const initialState: ProductFormState = null;
 const inputClass = 'w-full rounded-xl border border-[#BFBFBF] bg-white px-3 py-2.5 text-sm text-[#080400] outline-none transition focus:border-[#9B704D] focus:ring-2 focus:ring-[#EAEAEA]';
+const editorClass = inputClass + ' px-4 py-3';
 
 export function ProductForm({ mode, originalSlug, initialProduct, assets = [] }: Props) {
   const action = mode === 'create' ? createProductAction : updateProductAction.bind(null, originalSlug as string);
@@ -34,15 +35,15 @@ export function ProductForm({ mode, originalSlug, initialProduct, assets = [] }:
         <input type="hidden" name="imgLink" value={image} required />
       </Field>
       <Field label="Subtitle"><input name="subtitle" defaultValue={initialProduct?.subtitle} className={inputClass} /></Field>
-      <Field label="Mô tả"><textarea name="description" defaultValue={initialProduct?.description} rows={4} className={inputClass} /></Field>
-      <Field label="Kết quả"><textarea name="result" defaultValue={initialProduct?.result} rows={3} className={inputClass} /></Field>
+      <Field label="Mô tả"><textarea name="description" defaultValue={initialProduct?.description} rows={4} className={editorClass} /></Field>
+      <Field label="Kết quả"><textarea name="result" defaultValue={initialProduct?.result} rows={3} className={editorClass} /></Field>
 
       <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
-        <Field label="Công dụng — mỗi dòng một mục"><textarea name="usage" defaultValue={initialProduct?.usage.join('\n')} rows={8} className={inputClass} /></Field>
-        <Field label="Hướng dẫn — mỗi dòng một bước"><textarea name="application" defaultValue={initialProduct?.application.join('\n')} rows={8} className={inputClass} /></Field>
+        <Field label="Công dụng — mỗi dòng một mục"><textarea name="usage" defaultValue={initialProduct?.usage.join('\n')} rows={8} className={editorClass} /></Field>
+        <Field label="Hướng dẫn — mỗi dòng một bước"><textarea name="application" defaultValue={initialProduct?.application.join('\n')} rows={8} className={editorClass} /></Field>
       </div>
 
-      <Field label="Ingredients — JSON array"><textarea name="ingredients" value={ingredients} onChange={(event) => setIngredients(event.target.value)} rows={12} className={`${inputClass} font-mono`} /></Field>
+      <Field label="Ingredients — JSON array"><textarea name="ingredients" value={ingredients} onChange={(event) => setIngredients(event.target.value)} rows={12} className={editorClass + ' font-mono'} /></Field>
 
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}><SubmitButton mode={mode} /></div>
     </form>
