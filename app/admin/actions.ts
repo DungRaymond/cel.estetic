@@ -1,7 +1,8 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { CACHE_TAGS } from '@/lib/cache-tags';
 import { saveHomeProductSystems, type HomeProductSystem } from '@/lib/home-product-systems';
 
 export async function saveHomeProductSystemsAction(_previous: { error?: string } | null, formData: FormData) {
@@ -15,6 +16,7 @@ export async function saveHomeProductSystemsAction(_previous: { error?: string }
   } catch (error) {
     return { error: error instanceof Error ? error.message : 'Không lưu được.' };
   }
+  updateTag(CACHE_TAGS.homeProductSystems);
   revalidatePath('/');
   revalidatePath('/admin/home-products');
   redirect('/admin/home-products?saved=1');

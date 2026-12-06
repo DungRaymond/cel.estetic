@@ -1,4 +1,6 @@
 import 'server-only';
+import { unstable_cache } from 'next/cache';
+import { CACHE_TAGS, PUBLIC_CACHE_REVALIDATE_SECONDS } from './cache-tags';
 import { getSupabaseAdminClient, getSupabaseServerClient } from './supabase/server';
 
 export type ProductSystemProduct = { name: string; href: string; missing?: boolean };
@@ -21,12 +23,27 @@ export const defaultHomeProductSystems: HomeProductSystem[] = [
 
 const TABLE = 'home_product_systems';
 
+const getCachedHomeProductSystems = unstable_cache(
+  async (): Promise<HomeProductSystem[]> => {
+    const supabase = getSupabaseServerClient();
+    if (!supabase) throw new Error('Supabase is not configured.');
+    const { data, error } = await supabase.from(TABLE).select('systems').eq('id', 1).maybeSingle();
+    if (error) throw new Error(error.message);
+    if (!Array.isArray(data?.systems) || data.systems.length !== 3) return defaultHomeProductSystems;
+    return data.systems as HomeProductSystem[];
+  },
+  ['home-product-systems'],
+  { tags: [CACHE_TAGS.homeProductSystems], revalidate: PUBLIC_CACHE_REVALIDATE_SECONDS }
+);
+
 export async function getHomeProductSystems(): Promise<HomeProductSystem[]> {
-  const supabase = getSupabaseServerClient();
-  if (!supabase) return defaultHomeProductSystems;
-  const { data, error } = await supabase.from(TABLE).select('systems').eq('id', 1).maybeSingle();
-  if (error || !Array.isArray(data?.systems) || data.systems.length !== 3) return defaultHomeProductSystems;
-  return data.systems as HomeProductSystem[];
+  if (!getSupabaseServerClient()) return defaultHomeProductSystems;
+  try {
+    return await getCachedHomeProductSystems();
+  } catch (error) {
+    console.error('[home-product-systems] read failed:', error instanceof Error ? error.message : error);
+    return defaultHomeProductSystems;
+  }
 }
 
 export async function saveHomeProductSystems(systems: HomeProductSystem[]) {

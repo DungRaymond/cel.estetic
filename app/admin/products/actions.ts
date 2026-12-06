@@ -1,9 +1,10 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import type { ProductCategory } from '@/app/data/products';
 import { createProduct, deleteProduct, updateProduct, type ProductInput } from '@/lib/admin-products';
+import { CACHE_TAGS } from '@/lib/cache-tags';
 
 export type ProductFormState = { ok: boolean; error?: string } | null;
 
@@ -38,6 +39,7 @@ function inputFromFormData(formData: FormData): ProductInput {
 }
 
 function revalidateProductPaths(oldSlug: string, newSlug?: string) {
+  updateTag(CACHE_TAGS.products);
   revalidatePath('/');
   revalidatePath('/san-pham');
   revalidatePath('/api/products');

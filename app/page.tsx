@@ -8,9 +8,14 @@ import { getHeroBanners } from "@/lib/hero-banners";
 import { getHomeProductSystems } from "@/lib/home-product-systems";
 
 export default async function HomePage() {
-  const heroBanners = await getHeroBanners();
-  const productSystems = await getHomeProductSystems();
-  const products: HomeProduct[] = (await getProducts())
+  const [heroBanners, productSystems, allProducts, blogPosts] = await Promise.all([
+    getHeroBanners(),
+    getHomeProductSystems(),
+    getProducts(),
+    getPublishedBlogPosts(),
+  ]);
+
+  const products: HomeProduct[] = allProducts
     .slice(0, 8)
     .map((product) => ({
       slug: product.slug,
@@ -21,7 +26,6 @@ export default async function HomePage() {
       usage: product.usage.slice(0, 1),
     }));
 
-  const blogPosts = await getPublishedBlogPosts();
   const posts: HomeBlogPost[] = blogPosts.map((post) => ({
     slug: post.slug,
     tag: post.tag,

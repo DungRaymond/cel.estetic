@@ -2,6 +2,7 @@
 
 import { useCallback, useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import CoverImage from "@/app/components/CoverImage";
 import Header from "@/app/components/Header";
 import HamburgerDrawer from "@/app/components/HamburgerDrawer";
@@ -29,6 +30,15 @@ export type HomeBlogPost = {
 // ─── CONSTANTS ──────────────────────────────────────────────────────────────
 const BRAND_COLOR = "#080400";
 // const BRAND_ORANGE = "#FFFFFF";
+const PREFETCH_ROUTES = [
+  "/san-pham",
+  "/blog",
+  "/lieu-trinh",
+  "/kien-thuc-cham-da",
+  "/gioi-thieu",
+  "/gaia-cosmetics-vietnam",
+  "/lien-he",
+] as const;
 
 export type HomeHeroBanner = {
   id: string;
@@ -579,6 +589,7 @@ type HomeClientProps = {
 };
 
 export default function HomeClient({ products, blogPosts, heroBanners, productSystems }: HomeClientProps) {
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [dotIndex, setDotIndex] = useState(0);
   const [blogIndex, setBlogIndex] = useState(0);
@@ -623,6 +634,22 @@ export default function HomeClient({ products, blogPosts, heroBanners, productSy
     window.addEventListener("scroll", updateScroll, { passive: true });
     return () => window.removeEventListener("scroll", updateScroll);
   }, []);
+
+  useEffect(() => {
+    const prefetchAll = () => {
+      for (const route of PREFETCH_ROUTES) {
+        router.prefetch(route);
+      }
+    };
+
+    if (typeof window.requestIdleCallback === "function") {
+      const idleId = window.requestIdleCallback(prefetchAll);
+      return () => window.cancelIdleCallback(idleId);
+    }
+
+    const timerId = window.setTimeout(prefetchAll, 300);
+    return () => window.clearTimeout(timerId);
+  }, [router]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(min-width: 960px)");

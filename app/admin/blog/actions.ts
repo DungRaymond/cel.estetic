@@ -1,9 +1,10 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createBlogPost, getBlogPostById, updateBlogPost, type SaveResult } from '@/lib/blog-posts';
 import type { BlogSection, BlogStatus } from '@/lib/blog-post-schema';
+import { CACHE_TAGS } from '@/lib/cache-tags';
 
 export type FormState = {
   ok: boolean;
@@ -41,6 +42,7 @@ function inputFromFormData(formData: FormData) {
 }
 
 function revalidateBlogPaths(slug?: string) {
+  updateTag(CACHE_TAGS.blogPosts);
   revalidatePath('/');
   revalidatePath('/blog');
   revalidatePath('/kien-thuc-cham-da');

@@ -1,5 +1,7 @@
 import 'server-only';
+import { unstable_cache } from 'next/cache';
 import type { ProductData } from '@/app/data/products';
+import { CACHE_TAGS, PUBLIC_CACHE_REVALIDATE_SECONDS } from './cache-tags';
 import { getSupabaseServerClient } from './supabase/server';
 
 const TABLE = 'products';
@@ -34,22 +36,33 @@ export function rowToProduct(row: ProductRow): ProductData {
   };
 }
 
+const getCachedProducts = unstable_cache(
+  async (): Promise<ProductData[]> => {
+    const supabase = getSupabaseServerClient();
+    if (!supabase) throw new Error('Supabase is not configured.');
+
+    const { data, error } = await supabase
+      .from(TABLE)
+      .select('slug,img_link,product_name,category,subtitle,volume,description,result,usage,ingredients,application')
+      .order('created_at', { ascending: true });
+
+    if (error) throw new Error(error.message);
+    return (data ?? []).map((row) => rowToProduct(row as ProductRow));
+  },
+  ['products'],
+  { tags: [CACHE_TAGS.products], revalidate: PUBLIC_CACHE_REVALIDATE_SECONDS }
+);
+
 export async function getProducts(): Promise<ProductData[]> {
-  const supabase = getSupabaseServerClient();
-  if (!supabase) {
+  if (!getSupabaseServerClient()) {
     console.error("[products] Supabase is not configured.");
     return [];
   }
 
-  const { data, error } = await supabase
-    .from(TABLE)
-    .select('slug,img_link,product_name,category,subtitle,volume,description,result,usage,ingredients,application')
-    .order('created_at', { ascending: true });
-
-  if (error) {
-    console.error("[products] Supabase read failed:", error.message);
+  try {
+    return await getCachedProducts();
+  } catch (error) {
+    console.error("[products] Supabase read failed:", error instanceof Error ? error.message : error);
     return [];
   }
-
-  return (data ?? []).map((row) => rowToProduct(row as ProductRow));
 }

@@ -1,4 +1,6 @@
 import 'server-only';
+import { unstable_cache } from 'next/cache';
+import { CACHE_TAGS, PUBLIC_CACHE_REVALIDATE_SECONDS } from './cache-tags';
 import {
   getSupabaseServerClient,
   getSupabaseAdminClient,
@@ -79,39 +81,40 @@ function seedToBlogPost(seed: (typeof seedBlogPosts)[number]): BlogPost {
 /* Public reads (dùng trong server components của /blog, /blog/[slug])  */
 /* -------------------------------------------------------------------- */
 
+const getCachedPublishedBlogPosts = unstable_cache(
+  async (): Promise<BlogPost[]> => {
+    const supabase = getSupabaseServerClient();
+    if (!supabase) throw new Error('Supabase is not configured.');
+
+    const { data, error } = await supabase
+      .from(TABLE)
+      .select('*')
+      .eq('status', 'published')
+      .order('published_at', { ascending: false });
+
+    if (error) throw new Error(error.message);
+    return (data ?? []).map((row) => rowToBlogPost(row as BlogPostRow));
+  },
+  ['published-blog-posts'],
+  { tags: [CACHE_TAGS.blogPosts], revalidate: PUBLIC_CACHE_REVALIDATE_SECONDS }
+);
+
 /** Chỉ trả về bài published có trong Supabase. */
 export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
-  const supabase = getSupabaseServerClient();
-  if (!supabase) return [];
+  if (!getSupabaseServerClient()) return [];
 
-  const { data, error } = await supabase
-    .from(TABLE)
-    .select('*')
-    .eq('status', 'published')
-    .order('published_at', { ascending: false });
-
-  if (error) {
-    console.error('[blog-posts] getPublishedBlogPosts lỗi:', error.message);
+  try {
+    return await getCachedPublishedBlogPosts();
+  } catch (error) {
+    console.error('[blog-posts] getPublishedBlogPosts lỗi:', error instanceof Error ? error.message : error);
     return [];
   }
-  return (data ?? []).map((row) => rowToBlogPost(row as BlogPostRow));
 }
 
-/** Một bài published theo slug từ Supabase. */
+/** Một bài published theo slug từ danh sách đã cache. */
 export async function getPublishedBlogPostBySlug(slug: string): Promise<BlogPost | null> {
-  const supabase = getSupabaseServerClient();
-  if (!supabase) return null;
-
-  const { data, error } = await supabase
-    .from(TABLE)
-    .select('*')
-    .eq('slug', slug)
-    .eq('status', 'published')
-    .maybeSingle();
-
-  if (error) console.error('[blog-posts] getPublishedBlogPostBySlug lỗi:', error.message);
-  if (data) return rowToBlogPost(data as BlogPostRow);
-  return null;
+  const posts = await getPublishedBlogPosts();
+  return posts.find((post) => post.slug === slug) ?? null;
 }
 
 /* -------------------------------------------------------------------- */

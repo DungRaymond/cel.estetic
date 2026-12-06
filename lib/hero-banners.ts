@@ -1,4 +1,6 @@
 import 'server-only';
+import { unstable_cache } from 'next/cache';
+import { CACHE_TAGS, PUBLIC_CACHE_REVALIDATE_SECONDS } from './cache-tags';
 import { getSupabaseAdminClient, getSupabaseServerClient } from './supabase/server';
 
 const TABLE = 'hero_banners';
@@ -43,19 +45,30 @@ function toHeroBanner(row: HeroRow): HeroBanner {
 
 const select = 'id,sort_order,image_url,href,eyebrow,title,description,cta_label,active';
 
+const getCachedHeroBanners = unstable_cache(
+  async (): Promise<HeroBanner[]> => {
+    const supabase = getSupabaseServerClient();
+    if (!supabase) throw new Error('Supabase is not configured.');
+    const { data, error } = await supabase
+      .from(TABLE)
+      .select(select)
+      .eq('active', true)
+      .order('sort_order', { ascending: true });
+    if (error) throw new Error(error.message);
+    return (data ?? []).map((row) => toHeroBanner(row as HeroRow));
+  },
+  ['hero-banners'],
+  { tags: [CACHE_TAGS.heroBanners], revalidate: PUBLIC_CACHE_REVALIDATE_SECONDS }
+);
+
 export async function getHeroBanners(): Promise<HeroBanner[]> {
-  const supabase = getSupabaseServerClient();
-  if (!supabase) return [];
-  const { data, error } = await supabase
-    .from(TABLE)
-    .select(select)
-    .eq('active', true)
-    .order('sort_order', { ascending: true });
-  if (error) {
-    console.error('[hero-banners] read failed:', error.message);
+  if (!getSupabaseServerClient()) return [];
+  try {
+    return await getCachedHeroBanners();
+  } catch (error) {
+    console.error('[hero-banners] read failed:', error instanceof Error ? error.message : error);
     return [];
   }
-  return (data ?? []).map((row) => toHeroBanner(row as HeroRow));
 }
 
 export async function getAllHeroBannersForAdmin(): Promise<HeroBanner[]> {
