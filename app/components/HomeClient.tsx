@@ -8,6 +8,7 @@ import Header from "@/app/components/Header";
 import HamburgerDrawer from "@/app/components/HamburgerDrawer";
 import SiteFooter from "@/app/components/SiteFooter";
 import awardsData from "../../celestetic-awards.json";
+import { MAIN_NAV } from "@/app/data/site";
 import type { HomeProductSystem } from "@/lib/home-product-systems";
 
 export type HomeProduct = {
@@ -296,26 +297,45 @@ const DesktopProductCard = ({ product }: { product: HomeProduct }) => {
 
 const ProductSystemProducts = ({ products }: { products: HomeProductSystem["products"] }) => (
   <>
-    {products.map((product) => (
-      <Link
-        key={product.name}
-        href={product.href}
-        style={{
-          backgroundColor: product.missing ? "#FFF1E6" : "#FFFFFF",
-          border: `1px solid ${product.missing ? "#D97706" : "rgba(8, 4, 0, 0.22)"}`,
-          borderRadius: 999,
-          color: product.missing ? "#C15D18" : "inherit",
-          display: "inline-block",
-          fontSize: 12,
-          lineHeight: 1.2,
-          margin: "2px 5px 2px 0",
-          padding: "7px 10px",
-          textDecoration: "none",
-        }}
-      >
-        {product.name}
-      </Link>
-    ))}
+    {products.map((product) =>
+      product.missing ? (
+        <span
+          key={product.name}
+          style={{
+            backgroundColor: "#F6F3F0",
+            border: "1px solid #EAEAEA",
+            borderRadius: 999,
+            color: "#7F7F7F",
+            display: "inline-block",
+            fontSize: 12,
+            lineHeight: 1.2,
+            margin: "2px 5px 2px 0",
+            padding: "7px 10px",
+          }}
+        >
+          {product.name}
+        </span>
+      ) : (
+        <Link
+          key={product.name}
+          href={product.href}
+          style={{
+            backgroundColor: "#FFFFFF",
+            border: "1px solid rgba(8, 4, 0, 0.22)",
+            borderRadius: 999,
+            color: "#080400",
+            display: "inline-block",
+            fontSize: 12,
+            lineHeight: 1.2,
+            margin: "2px 5px 2px 0",
+            padding: "7px 10px",
+            textDecoration: "none",
+          }}
+        >
+          {product.name}
+        </Link>
+      ),
+    )}
   </>
 );
 
@@ -363,18 +383,12 @@ const DesktopHome = ({
         <Link href="/" style={{ color: "#FFFFFF", fontSize: 26, fontWeight: 400, letterSpacing: "-0.06em", textDecoration: "none" }}>
           cel.estetic
         </Link>
-        <nav style={{ alignItems: "center", display: "flex", gap: 30 }}>
-          {[
-            { label: "Trang chủ", href: "/" },
-            { label: "Giới thiệu", href: "/gioi-thieu" },
-            { label: "Sản phẩm", href: "/san-pham" },
-            { label: "Liệu trình", href: "/lieu-trinh" },
-            { label: "Kiến thức", href: "/blog" },
-          ].map((item) => (
+        <nav style={{ alignItems: "center", display: "flex", gap: 26 }}>
+          {MAIN_NAV.map((item) => (
             <Link
               key={`${item.href}-${item.label}`}
               href={item.href}
-              style={{ color: "#FFFFFF", fontSize: 14, fontWeight: 800, letterSpacing: "0.04em", textDecoration: "none", textTransform: "uppercase" }}
+              style={{ color: "#FFFFFF", fontSize: 13, fontWeight: 800, letterSpacing: "0.04em", textDecoration: "none", textTransform: "uppercase", whiteSpace: "nowrap" }}
             >
               {item.label}
             </Link>
@@ -431,7 +445,7 @@ const DesktopHome = ({
                 KHÁM PHÁ SẢN PHẨM
               </Link>
               <Link
-                href="/gioi-thieu"
+                href="/gaia-cosmetics-vietnam"
                 style={{ border: "1px solid #080400", color: "#080400", fontSize: 13, fontWeight: 900, padding: "14px 24px", textDecoration: "none", textTransform: "uppercase" }}
               >
                 VỀ GAIA VIỆT NAM
@@ -440,51 +454,55 @@ const DesktopHome = ({
           </div>
 
           <div style={{ backgroundColor: BRAND_COLOR, minHeight: 620, overflow: "hidden", position: "relative" }}>
-            <div
-              style={{
-                display: "flex",
-                height: "100%",
-                inset: 0,
-                position: "absolute",
-                transform: `translateX(-${activeHeroIndex * (100 / heroBanners.length)}%)`,
-                transition: "transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
-                width: `${heroBanners.length * 100}%`,
-              }}
-            >
-              {heroBanners.map((banner, index) => (
-                <Link
-                  key={banner.id}
-                  href={banner.href}
+            {heroBanners.length > 0 && (
+              <>
+                <div
                   style={{
-                    display: "block",
-                    flex: "0 0 auto",
+                    display: "flex",
                     height: "100%",
-                    position: "relative",
-                    width: `${100 / heroBanners.length}%`,
+                    inset: 0,
+                    position: "absolute",
+                    transform: `translateX(-${activeHeroIndex * (100 / heroBanners.length)}%)`,
+                    transition: "transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+                    width: `${heroBanners.length * 100}%`,
                   }}
                 >
-                  <CoverImage src={banner.imageUrl} alt="Sản phẩm Celestetic nổi bật" sizes="(min-width: 960px) 55vw, 100vw" eager={index === 0} containerStyle={{ height: "100%", width: "100%" }} imageStyle={{ objectFit: "cover" }} /><HeroContent banner={banner} />
-                </Link>
-              ))}
-            </div>
-            <div style={{ bottom: 34, display: "flex", gap: 10, left: 36, position: "absolute", zIndex: 2 }}>
-              {heroBanners.map((_, index) => (
-                <button
-                  key={index}
-                  type="button"
-                  aria-label={`Chọn banner ${index + 1}`}
-                  onClick={() => onHeroDotClick(index)}
-                  style={{
-                    backgroundColor: index === activeHeroIndex ? "#FFFFFF" : "rgba(255,255,255,0.48)",
-                    border: "none",
-                    cursor: "pointer",
-                    height: 4,
-                    padding: 0,
-                    width: index === activeHeroIndex ? 42 : 24,
-                  }}
-                />
-              ))}
-            </div>
+                  {heroBanners.map((banner, index) => (
+                    <Link
+                      key={banner.id}
+                      href={banner.href}
+                      style={{
+                        display: "block",
+                        flex: "0 0 auto",
+                        height: "100%",
+                        position: "relative",
+                        width: `${100 / heroBanners.length}%`,
+                      }}
+                    >
+                      <CoverImage src={banner.imageUrl} alt="Sản phẩm Celestetic nổi bật" sizes="(min-width: 960px) 55vw, 100vw" eager={index === 0} containerStyle={{ height: "100%", width: "100%" }} imageStyle={{ objectFit: "cover" }} /><HeroContent banner={banner} />
+                    </Link>
+                  ))}
+                </div>
+                <div style={{ bottom: 34, display: "flex", gap: 10, left: 36, position: "absolute", zIndex: 2 }}>
+                  {heroBanners.map((_, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      aria-label={`Chọn banner ${index + 1}`}
+                      onClick={() => onHeroDotClick(index)}
+                      style={{
+                        backgroundColor: index === activeHeroIndex ? "#FFFFFF" : "rgba(255,255,255,0.48)",
+                        border: "none",
+                        cursor: "pointer",
+                        height: 4,
+                        padding: 0,
+                        width: index === activeHeroIndex ? 42 : 24,
+                      }}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         </section>
 
@@ -524,6 +542,7 @@ const DesktopHome = ({
           </div>
         </section>
 
+        {activeBlog && (
         <section id="kien-thuc" style={{ padding: "86px 56px 96px" }}>
           <div style={{ margin: "0 auto", maxWidth: 1240 }}>
             <div style={{ alignItems: "end", display: "flex", justifyContent: "space-between", marginBottom: 30 }}>
@@ -573,6 +592,7 @@ const DesktopHome = ({
             </div>
           </div>
         </section>
+        )}
       </main>
 
       <RecognitionCarousel /><SiteFooter />
@@ -607,6 +627,7 @@ export default function HomeClient({ products, blogPosts, heroBanners, productSy
   const toggleMenu = () => setMenuOpen((o) => !o);
 
   const goToSlide = (i: number) => {
+    if (heroBanners.length === 0) return;
     const clamped = Math.max(0, Math.min(heroBanners.length - 1, i));
     setDotIndex(clamped);
     setDragOffset(0);
@@ -614,11 +635,11 @@ export default function HomeClient({ products, blogPosts, heroBanners, productSy
 
   const resetTimer = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);
-    if (reducedMotion || !pageVisible) return;
+    if (reducedMotion || !pageVisible || heroBanners.length <= 1) return;
     timerRef.current = setInterval(() => {
       setDotIndex((prev) => (prev + 1) % heroBanners.length);
     }, 4000);
-  }, [pageVisible, reducedMotion]);
+  }, [heroBanners.length, pageVisible, reducedMotion]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -674,16 +695,18 @@ export default function HomeClient({ products, blogPosts, heroBanners, productSy
   const handleDotClick = (i: number) => { goToSlide(i); resetTimer(); };
   const resetBlogTimer = useCallback(() => {
     if (blogTimerRef.current) clearInterval(blogTimerRef.current);
-    if (reducedMotion || !pageVisible) return;
+    if (reducedMotion || !pageVisible || blogPosts.length <= 1) return;
     blogTimerRef.current = setInterval(() => {
       setBlogIndex((prev) => (prev + 1) % blogPosts.length);
     }, 5000);
   }, [blogPosts.length, pageVisible, reducedMotion]);
   const goToPreviousPost = () => {
+    if (blogPosts.length === 0) return;
     setBlogIndex((prev) => (prev === 0 ? blogPosts.length - 1 : prev - 1));
     resetBlogTimer();
   };
   const goToNextPost = () => {
+    if (blogPosts.length === 0) return;
     setBlogIndex((prev) => (prev + 1) % blogPosts.length);
     resetBlogTimer();
   };
@@ -760,6 +783,7 @@ export default function HomeClient({ products, blogPosts, heroBanners, productSy
       </div>
 
       {/* 3. Hero Banner — Slide carousel */}
+      {heroBanners.length > 0 && (
       <section
         style={{
           width: "100%",
@@ -795,7 +819,7 @@ export default function HomeClient({ products, blogPosts, heroBanners, productSy
                 position: "relative",
               }}
             >
-              <CoverImage src={banner.imageUrl} alt="Sản phẩm Celestetic nổi bật" sizes="100vw" eager={i === 0} containerStyle={{ height: "100%", width: "100%" }} imageStyle={{ objectFit: "contain" }} /> <HeroContent banner={banner} />
+              <CoverImage src={banner.imageUrl} alt="Sản phẩm Celestetic nổi bật" sizes="100vw" eager={i === 0} containerStyle={{ height: "100%", width: "100%" }} imageStyle={{ objectFit: "cover" }} /> <HeroContent banner={banner} />
             </Link>
           ))}
         </div>
@@ -817,14 +841,18 @@ export default function HomeClient({ products, blogPosts, heroBanners, productSy
           }}
         >
           {heroBanners.map((_, i) => (
-            <div
+            <button
               key={i}
+              type="button"
+              aria-label={`Chọn banner ${i + 1}`}
               onClick={() => handleDotClick(i)}
               style={{
                 width: i === dotIndex ? 22 : 7,
                 height: 7,
+                border: "none",
                 borderRadius: 4,
                 backgroundColor: i === dotIndex ? "#FFFFFF" : "rgba(255,255,255,0.5)",
+                padding: 0,
                 transition: "width 0.35s ease-out",
                 cursor: "pointer",
               }}
@@ -832,6 +860,7 @@ export default function HomeClient({ products, blogPosts, heroBanners, productSy
           ))}
         </div>
       </section>
+      )}
 
       {/* 4. Các Liệu Trình Chuyên Sâu */}
       <section style={{ padding: "0 3.5vw" }}>
@@ -909,6 +938,7 @@ export default function HomeClient({ products, blogPosts, heroBanners, productSy
       </section>
 
       {/* 6. Kiến Thức Chăm Da (Carousel) */}
+      {blogPosts.length > 0 && (
       <section style={{ padding: "0 3.5vw 60px" }}>
         <SectionTitle>KIẾN THỨC CHĂM DA</SectionTitle>
         <div style={{ position: "relative" }}>
@@ -1005,6 +1035,8 @@ export default function HomeClient({ products, blogPosts, heroBanners, productSy
           </div>
         </div>
       </section>
+
+      )}
 
       {/* 7. Footer */}
       <RecognitionCarousel /><SiteFooter />

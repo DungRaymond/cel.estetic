@@ -43,17 +43,6 @@ function isAuthorized(request: NextRequest): boolean {
   const expectedUser = process.env.ADMIN_BASIC_AUTH_USER;
   const expectedPass = process.env.ADMIN_BASIC_AUTH_PASSWORD;
 
-  // ---- DEBUG TẠM THỜI: xóa khối này sau khi xác định xong nguyên nhân ----
-  console.log('[admin-auth-debug]', {
-    envUserLoaded: expectedUser !== undefined,
-    envPassLoaded: expectedPass !== undefined,
-    envUserValue: JSON.stringify(expectedUser), // in ra để lộ khoảng trắng/ký tự lạ nếu có
-    receivedUser: JSON.stringify(user),
-    userMatches: user === expectedUser,
-    passMatches: pass === expectedPass,
-  });
-  // ---- HẾT DEBUG ----
-
   if (!expectedUser || !expectedPass) {
     // Chưa cấu hình env => chặn hết, tránh mở admin công khai vì thiếu config.
     return false;

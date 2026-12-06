@@ -36,6 +36,7 @@ export default function HeaderWithMenu({
         drawerZIndex={drawerZIndex}
       />
       <Header
+        activeLabel={activeLabel}
         menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen(true)}
         lineColor={lineColor}

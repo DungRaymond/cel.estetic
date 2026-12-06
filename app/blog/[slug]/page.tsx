@@ -107,9 +107,14 @@ export default async function BlogPostPage({ params }: Props) {
             <h2 style={{ color: BRAND_COLOR, fontSize: 19, fontWeight: 900, lineHeight: 1.3, margin: "0 0 10px" }}>
               {section.heading}
             </h2>
+            {section.image && (
+              <img
+                src={section.image}
+                alt={section.heading}
+                style={{ borderRadius: 8, display: "block", height: "auto", margin: "0 0 14px", width: "100%" }}
+              />
+            )}
             <p style={{ color: "#444", fontSize: 15, lineHeight: 1.8, margin: 0 }}>
-              {section.image && <img src={section.image} alt={section.heading} />}
-              {section.image && <img src={section.image} alt={section.heading} />}
               {section.body}
             </p>
           </section>

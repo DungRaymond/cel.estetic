@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FFFFFFfff;
+  --background: #FFFFFF;
   --foreground: #080400;
   color-scheme: light;
 }
@@ -52,11 +52,20 @@ input:focus-visible {
 }
 
 .catalog-container,
+.product-detail-container,
 .product-related {
   margin-left: auto;
   margin-right: auto;
   max-width: 1180px;
   width: 100%;
+}
+
+.site-header-desktop-nav {
+  display: none;
+}
+
+details[open] .accordion-chevron {
+  transform: rotate(180deg);
 }
 
 .product-grid,
@@ -73,8 +82,8 @@ input:focus-visible {
 .product-contact-actions a,
 .footer-contact-link {
   align-items: center;
-  background: #72383d;
-  border: 1px solid #72383d;
+  background: #080400;
+  border: 1px solid #080400;
   border-radius: 4px;
   color: #FFFFFF;
   display: inline-flex;
@@ -89,7 +98,7 @@ input:focus-visible {
 
 .product-contact-actions a:first-child {
   background: #FFFFFF;
-  color: #72383d;
+  color: #080400;
 }
 
 .site-footer {
@@ -119,7 +128,7 @@ input:focus-visible {
 }
 
 .support-hero > p {
-  color: #72383d;
+  color: #9B704D;
   font-size: 12px;
   font-weight: 900;
   letter-spacing: 0;
@@ -152,7 +161,7 @@ input:focus-visible {
 }
 
 .support-content h2 {
-  color: #72383d;
+  color: #9B704D;
   font-size: 20px;
   margin-bottom: 10px;
 }
@@ -172,6 +181,30 @@ input:focus-visible {
 }
 
 @media (min-width: 960px) {
+  .site-header-hamburger {
+    display: none !important;
+  }
+
+  .site-header-desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .site-header-logo {
+    flex: 0 0 auto !important;
+    justify-content: flex-start !important;
+  }
+
+  .about-value-card {
+    border-right: 1px solid rgba(255, 255, 255, 0.18);
+    padding-right: 24px;
+  }
+
+  .about-value-card:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
   .desktop-home {
     display: block;
   }

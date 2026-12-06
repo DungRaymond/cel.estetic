@@ -2,12 +2,17 @@ import type { MetadataRoute } from "next";
 import { blogPosts } from "@/app/data/blog-posts";
 import { SITE_URL } from "@/app/data/site";
 import { supportPages } from "@/app/data/support-pages";
+import { getPublishedBlogPosts } from "@/lib/blog-posts";
 import { getProducts } from "@/lib/products";
 
 const LAST_MODIFIED = new Date("2026-07-14");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const products = await getProducts();
+  const [products, publishedPosts] = await Promise.all([
+    getProducts(),
+    getPublishedBlogPosts(),
+  ]);
+  const postsForSitemap = publishedPosts.length > 0 ? publishedPosts : blogPosts;
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: SITE_URL,
@@ -67,7 +72,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     images: [product["img-link"]],
   }));
 
-  const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+  const blogRoutes: MetadataRoute.Sitemap = postsForSitemap.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
     lastModified: LAST_MODIFIED,
     changeFrequency: "monthly",

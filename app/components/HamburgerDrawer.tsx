@@ -76,7 +76,6 @@ export default function HamburgerDrawer({
   return (
     <>
       <div
-        ref={drawerRef}
         aria-hidden="true"
         onClick={onClose}
         style={{
@@ -90,6 +89,7 @@ export default function HamburgerDrawer({
       />
 
       <div
+        ref={drawerRef}
         id="site-navigation-drawer"
         role="dialog"
         aria-modal="true"

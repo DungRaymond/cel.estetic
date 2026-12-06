@@ -1,7 +1,10 @@
+import { Suspense } from "react";
 import { Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import HeaderWithMenu from "@/app/components/HeaderWithMenu";
 import SiteFooter from "@/app/components/SiteFooter";
 import { COMPANY } from "@/app/data/site";
+import { getProducts } from "@/lib/products";
+import ContactProductBanner from "./ContactProductBanner";
 
 const BRAND_COLOR = "#080400";
 
@@ -25,7 +28,12 @@ const contactItems = [
   },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const products = (await getProducts()).map((product) => ({
+    slug: product.slug,
+    name: product["product-name"],
+  }));
+
   return (
     <div style={{ backgroundColor: "#FFFFFF", color: "#080400", fontFamily: "var(--font-be-vietnam-pro), sans-serif", minHeight: "100vh" }}>
       <HeaderWithMenu activeLabel="LIÊN HỆ" />
@@ -47,6 +55,9 @@ export default function ContactPage() {
 
         <section style={{ padding: "34px 20px 62px" }}>
           <div style={{ display: "grid", gap: 18, margin: "0 auto", maxWidth: 980 }}>
+            <Suspense fallback={null}>
+              <ContactProductBanner products={products} />
+            </Suspense>
             <div style={{ backgroundColor: "#FFFFFF", border: "1px solid #EAEAEA", borderRadius: 8, padding: 24 }}>
               <ShieldCheck color={BRAND_COLOR} size={28} strokeWidth={2.2} />
               <h2 style={{ fontSize: 24, fontWeight: 900, margin: "14px 0 6px" }}>{COMPANY.legalName}</h2>

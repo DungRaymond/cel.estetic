@@ -7,7 +7,7 @@ import CoverImage from "@/app/components/CoverImage";
 import Header from "@/app/components/Header";
 import HamburgerDrawer from "@/app/components/HamburgerDrawer";
 import SiteFooter from "@/app/components/SiteFooter";
-import type { ProductCategory, ProductData } from "@/app/data/products";
+import { PRODUCT_CATEGORIES, type ProductCategory, type ProductData } from "@/app/data/products";
 
 const BRAND_COLOR = "#080400";
 const SOFT_BG = "#EAEAEA";
@@ -18,6 +18,13 @@ const filters: { label: string; value: "all" | ProductCategory }[] = [
   { label: "Peel", value: "Peel" },
   { label: "Ampoule", value: "Ampoule" },
 ];
+
+function parseCategoryParam(raw: string | null): "all" | ProductCategory {
+  if (!raw) return "all";
+  const normalized = raw.trim().toLowerCase();
+  const matched = PRODUCT_CATEGORIES.find((cat) => cat.toLowerCase() === normalized);
+  return matched ?? "all";
+}
 
 const ProductCard = ({ product }: { product: ProductData }) => {
   const name = product["product-name"];
@@ -92,9 +99,19 @@ const ProductCard = ({ product }: { product: ProductData }) => {
 
 export default function ProductsClient({ initialProducts }: { initialProducts: ProductData[] }) {
   const searchParams = useSearchParams();
+  const searchKey = searchParams.toString();
+  const [prevSearchKey, setPrevSearchKey] = useState(searchKey);
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState(() => searchParams.get("q") ?? "");
-  const [activeFilter, setActiveFilter] = useState<"all" | ProductCategory>("all");
+  const [activeFilter, setActiveFilter] = useState<"all" | ProductCategory>(() =>
+    parseCategoryParam(searchParams.get("category")),
+  );
+
+  if (searchKey !== prevSearchKey) {
+    setPrevSearchKey(searchKey);
+    setQuery(searchParams.get("q") ?? "");
+    setActiveFilter(parseCategoryParam(searchParams.get("category")));
+  }
 
   const visibleProducts = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -129,6 +146,7 @@ export default function ProductsClient({ initialProducts }: { initialProducts: P
     >
       <HamburgerDrawer open={menuOpen} onClose={() => setMenuOpen(false)} activeLabel="SẢN PHẨM" />
       <Header
+        activeLabel="SẢN PHẨM"
         menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen((open) => !open)}
         lineColor={BRAND_COLOR}
@@ -158,7 +176,7 @@ export default function ProductsClient({ initialProducts }: { initialProducts: P
           </p>
         </section>
 
-        <section style={{ padding: "18px 16px 12px" }}>
+        <section className="catalog-container" style={{ padding: "18px 16px 12px" }}>
           <label
             htmlFor="product-search"
             style={{

@@ -30,7 +30,7 @@ type BlogPostRow = {
   image_url: string;
   read_time: string;
   intro: string;
-  sections: { heading: string; body: string }[];
+  sections: { heading: string; body: string; image?: string }[];
   status: BlogStatus;
   published_at: string | null;
   created_at: string;

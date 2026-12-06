@@ -144,6 +144,7 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
 
       {/* ── BREADCRUMB ───────────────────────────────────────────────────── */}
       <div
+        className="product-detail-container"
         style={{
           padding: "12px 16px",
           fontSize: 11,
@@ -209,7 +210,7 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
       </div>
 
       {/* ── ACCORDION ─────────────────────────────────────────────────────── */}
-      <section style={{ padding: "16px 16px 8px" }}>
+      <section className="product-detail-container" style={{ padding: "16px 16px 8px" }}>
         {[
           {
             key: "ingredients",
@@ -284,11 +285,13 @@ export default async function ProductSlugPage({ params }: ProductSlugPageProps) 
             >
               {label}
               <span
+                className="accordion-chevron"
                 style={{
                   fontSize: 16,
                   color: "#7F7F7F",
                   display: "inline-block",
                   lineHeight: 1,
+                  transition: "transform 200ms ease",
                 }}
               >
                 ﹀
