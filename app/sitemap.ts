@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/app/data/blog-posts";
+import { PRODUCT_SYSTEM_PAGES } from "@/app/data/product-systems";
 import { SITE_URL } from "@/app/data/site";
 import { supportPages } from "@/app/data/support-pages";
 import { getPublishedBlogPosts } from "@/lib/blog-posts";
@@ -87,5 +88,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.4,
   }));
 
-  return [...staticRoutes, ...productRoutes, ...blogRoutes, ...supportRoutes];
+  const systemRoutes: MetadataRoute.Sitemap = PRODUCT_SYSTEM_PAGES.map((system) => ({
+    url: `${SITE_URL}/he-thong-san-pham/${system.slug}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: "monthly",
+    priority: 0.85,
+    images: [system.image],
+  }));
+
+  return [...staticRoutes, ...systemRoutes, ...productRoutes, ...blogRoutes, ...supportRoutes];
 }

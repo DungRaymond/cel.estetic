@@ -44,6 +44,7 @@ function revalidateProductPaths(oldSlug: string, newSlug?: string) {
   revalidatePath('/san-pham');
   revalidatePath('/api/products');
   revalidatePath('/san-pham/[slug]', 'page');
+  revalidatePath('/he-thong-san-pham/[slug]', 'page');
   revalidatePath('/sitemap.xml');
   revalidatePath(`/san-pham/${oldSlug}`);
   if (newSlug) revalidatePath(`/san-pham/${newSlug}`);

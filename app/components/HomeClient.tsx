@@ -32,6 +32,9 @@ export type HomeBlogPost = {
 const BRAND_COLOR = "#080400";
 // const BRAND_ORANGE = "#FFFFFF";
 const PREFETCH_ROUTES = [
+  "/he-thong-san-pham/cham-soc-da-tai-nha",
+  "/he-thong-san-pham/peel-chuyen-nghiep",
+  "/he-thong-san-pham/vi-kim-tai-tao",
   "/san-pham",
   "/blog",
   "/lieu-trinh",
